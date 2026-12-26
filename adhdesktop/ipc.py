@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import logging
 import os
@@ -20,6 +21,30 @@ def default_socket_path() -> Path:
     if runtime:
         return Path(runtime) / "adhdesktop.sock"
     return Path.home() / ".cache" / "adhdesktop" / "adhdesktop.sock"
+
+
+def default_lock_path() -> Path:
+    runtime = os.environ.get("XDG_RUNTIME_DIR")
+    if runtime:
+        return Path(runtime) / "adhdesktop.lock"
+    return Path.home() / ".cache" / "adhdesktop" / "adhdesktop.lock"
+
+
+def acquire_instance_lock(lock_path: Path | None = None):
+    """Acquire a non-blocking flock lock to prevent two simultaneous daemon instances."""
+    path = lock_path or default_lock_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        fh.close()
+        return None
+    fh.seek(0)
+    fh.truncate()
+    fh.write(f"{os.getpid()}\n")
+    fh.flush()
+    return fh
 
 
 class IPCServer:

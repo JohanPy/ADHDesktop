@@ -26,8 +26,8 @@
     </p>
   </description>
   <launchable type="desktop-id">org.adhdesktop.ADHDesktop.desktop</launchable>
-  <url type="homepage">https://github.com/adhdesktop/adhdesktop</url>
-  <url type="bugtracker">https://github.com/adhdesktop/adhdesktop/issues</url>
+  <url type="homepage">https://github.com/JohanPy/ADHDesktop</url>
+  <url type="bugtracker">https://github.com/JohanPy/ADHDesktop/issues</url>
   <developer id="org.adhdesktop">
     <name>ADHDesktop Contributors</name>
   </developer>

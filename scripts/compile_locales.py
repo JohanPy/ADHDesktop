@@ -75,7 +75,7 @@ def write_po_file(
         'msgid ""',
         'msgstr ""',
         '"Project-Id-Version: ADHDesktop 1.0.0\\n"',
-        '"Report-Msgid-Bugs-To: https://github.com/adhdesktop/adhdesktop/issues\\n"',
+        '"Report-Msgid-Bugs-To: https://github.com/JohanPy/ADHDesktop/issues\\n"',
         '"POT-Creation-Date: 2026-12-26 12:00+0000\\n"',
     ]
     if lang:

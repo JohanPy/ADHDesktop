@@ -13,7 +13,7 @@
     "License": "GPL-3.0-or-later",
     "Name": "ADHDesktop",
     "Version": "1.0.0",
-    "Website": "https://github.com/adhdesktop/adhdesktop"
+    "Website": "https://github.com/JohanPy/ADHDesktop"
   },
   "X-Plasma-API-Minimum-Version": "6.0"
 }

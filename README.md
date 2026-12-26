@@ -53,7 +53,7 @@ Select **System default** (`auto`) or any language directly in **Preferences →
 ### 2. Install ADHDesktop
 
 ```bash
-git clone https://github.com/adhdesktop/adhdesktop.git
+git clone https://github.com/JohanPy/ADHDesktop.git
 cd adhdesktop
 ./scripts/install.sh --autostart
 ```

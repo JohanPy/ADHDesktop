@@ -45,9 +45,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/adhdesktop/adhdesktop"
-Repository = "https://github.com/adhdesktop/adhdesktop"
-Issues = "https://github.com/adhdesktop/adhdesktop/issues"
+Homepage = "https://github.com/JohanPy/ADHDesktop"
+Repository = "https://github.com/JohanPy/ADHDesktop"
+Issues = "https://github.com/JohanPy/ADHDesktop/issues"
 
 [project.scripts]
 adhdesktop = "adhdesktop.cli:main"

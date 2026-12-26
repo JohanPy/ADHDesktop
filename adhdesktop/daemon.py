@@ -69,7 +69,7 @@ from adhdesktop.day_plan import (
     upcoming_coupure_warning,
 )
 from adhdesktop.discovery import DISCOVERY_STEPS, DiscoveryEngine, load_discovery_state
-from adhdesktop.ipc import IPCServer
+from adhdesktop.ipc import IPCServer, acquire_instance_lock, default_lock_path
 from adhdesktop.notes_bridge import append_inbox_line, clear_inbox, ensure_notes_dir, export_overview, scan_inbox
 from adhdesktop.preferences_ui import PreferencesWindow
 from adhdesktop.reservoir import ReservoirEngine, load_reservoir
@@ -86,30 +86,6 @@ from adhdesktop.time_log import TimeLogStore
 from adhdesktop.tray import TrayIcon
 
 logger = logging.getLogger("adhdesktop")
-
-
-def default_lock_path() -> Path:
-    runtime = os.environ.get("XDG_RUNTIME_DIR")
-    if runtime:
-        return Path(runtime) / "adhdesktop.lock"
-    return Path.home() / ".cache" / "adhdesktop" / "adhdesktop.lock"
-
-
-def acquire_instance_lock(lock_path: Path | None = None):
-    """Acquiert un verrou flock non bloquant pour empêcher deux instances simultanées."""
-    path = lock_path or default_lock_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fh = path.open("a+", encoding="utf-8")
-    try:
-        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        fh.close()
-        return None
-    fh.seek(0)
-    fh.truncate()
-    fh.write(f"{os.getpid()}\n")
-    fh.flush()
-    return fh
 
 
 class _ParkingTitleAdapter:

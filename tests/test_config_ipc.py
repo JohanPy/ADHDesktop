@@ -17,8 +17,7 @@ from adhdesktop.config import (
     save_config,
     server_url_from_caldav,
 )
-from adhdesktop.daemon import acquire_instance_lock
-from adhdesktop.ipc import IPCServer, send_command
+from adhdesktop.ipc import IPCServer, acquire_instance_lock, send_command
 
 
 def test_config_roundtrip_and_permissions_600(tmp_path):
