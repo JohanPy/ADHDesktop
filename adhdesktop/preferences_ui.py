@@ -59,6 +59,8 @@ class PreferencesWindow(Gtk.Window):
         initial_tab: int = 0,
         get_discovery_summary: Callable[[], dict] | None = None,
         on_reset_discovery: Callable[[], None] | None = None,
+        on_guide_feature: Callable[[str], None] | None = None,
+        on_restart_onboarding: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(title=_("ADHDesktop — Dashboard & Preferences"))
         self.set_default_size(720, 620)
@@ -79,6 +81,8 @@ class PreferencesWindow(Gtk.Window):
         self._on_sync = on_sync
         self._get_discovery_summary = get_discovery_summary
         self._on_reset_discovery = on_reset_discovery
+        self._on_guide_feature = on_guide_feature
+        self._on_restart_onboarding = on_restart_onboarding
         self._syncing_features = False
         self._disc_status_pills: dict[str, Gtk.Label] = {}
         self._login_cancel: threading.Event | None = None
@@ -769,10 +773,14 @@ class PreferencesWindow(Gtk.Window):
         b_all.connect("clicked", lambda *_: self._apply_feature_pack("all"))
         self._disc_reset_btn = Gtk.Button(label=_("↺ Reset skipped"))
         self._disc_reset_btn.connect("clicked", self._handle_reset_discovery)
+        self._disc_restart_btn = Gtk.Button(label=_("↺ Restart Day 1"))
+        self._disc_restart_btn.set_tooltip_text(_("Turn off progressive features and replay the Day 1 onboarding"))
+        self._disc_restart_btn.connect("clicked", self._handle_restart_onboarding)
 
         packs_row.pack_end(b_all, False, False, 0)
         packs_row.pack_end(b_foc, False, False, 0)
         packs_row.pack_end(b_ess, False, False, 0)
+        packs_row.pack_end(self._disc_restart_btn, False, False, 0)
         packs_row.pack_end(self._disc_reset_btn, False, False, 0)
         prog_card.pack_start(packs_row, False, False, 2)
         box.pack_start(prog_card, False, False, 0)
@@ -793,20 +801,24 @@ class PreferencesWindow(Gtk.Window):
             sw.set_active(bool(getattr(feat, step.feature_key, False)))
             sw.connect("state-set", self._handle_feature_switch_toggled, step)
             self._feat_switches[step.feature_key] = sw
+            guide_btn = Gtk.Button(label=_("▶ Guide"))
+            guide_btn.set_tooltip_text(_("Open a short guided try for this feature"))
+            guide_btn.connect("clicked", lambda *_, k=step.feature_key: self._handle_guide_click(k))
             hdr.pack_start(num_pill, False, False, 0)
             hdr.pack_start(lbl, True, True, 0)
             hdr.pack_start(status_pill, False, False, 0)
             hdr.pack_end(sw, False, False, 0)
+            hdr.pack_end(guide_btn, False, False, 0)
             card.pack_start(hdr, False, False, 0)
 
-            why = Gtk.Label(label=step.why_adhd, xalign=0)
+            why = Gtk.Label(label=step.short_pitch, xalign=0)
             why.set_line_wrap(True)
             why.get_style_context().add_class("dim-label")
             card.pack_start(why, False, False, 0)
 
             exp = Gtk.Expander(label=_("How it works"))
             det = Gtk.Label(
-                label=f"{step.how_it_works}\n{_('Try today:')} {step.try_today_tip}",
+                label=f"{step.why_adhd}\n\n{step.how_it_works}\n{_('Try today:')} {step.try_today_tip}",
                 xalign=0,
             )
             det.set_line_wrap(True)
@@ -874,6 +886,38 @@ class PreferencesWindow(Gtk.Window):
             )
         )
 
+    def _handle_guide_click(self, feature_key: str) -> None:
+        if self._on_guide_feature is not None:
+            self._on_guide_feature(feature_key)
+
+    def _handle_restart_onboarding(self, *_) -> None:
+        if self._on_restart_onboarding is None:
+            return
+        dlg = Gtk.MessageDialog(
+            transient_for=self,
+            flags=0,
+            message_type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.YES_NO,
+            text=_("Restart Day 1 onboarding?"),
+        )
+        dlg.format_secondary_text(
+            _("All 9 progressive options will be turned off and discovery will restart from Day 1. "
+              "Your tasks, Nextcloud settings, and calendar stay untouched.")
+        )
+        resp = dlg.run()
+        dlg.destroy()
+        if resp == Gtk.ResponseType.YES:
+            self._on_restart_onboarding()
+            self._syncing_features = True
+            try:
+                for sw in self._feat_switches.values():
+                    sw.set_active(False)
+                self._guided_switch.set_active(True)
+            finally:
+                self._syncing_features = False
+            self._refresh_discovery_progress()
+            self._set_feedback(_("Discovery reset to Day 1."))
+
     def _handle_reset_discovery(self, *_) -> None:
         if self._on_reset_discovery is not None:
             self._on_reset_discovery()
@@ -890,12 +934,13 @@ class PreferencesWindow(Gtk.Window):
         summary = self._get_discovery_summary() if self._get_discovery_summary else None
         status_by_key = {row["step"].feature_key: row for row in (summary["steps"] if summary else [])}
         if summary:
-            self._disc_meta_lbl.set_text(
-                _("{days} active day(s) · {logs}/3 calibration logs").format(
-                    days=summary["active_days_count"],
-                    logs=summary["completed_logs"],
-                )
+            meta = _("{days} active day(s) · {logs}/3 calibration logs").format(
+                days=summary["active_days_count"],
+                logs=summary["completed_logs"],
             )
+            if summary.get("simulated_day_offset"):
+                meta += f" · 🧪 +{summary['simulated_day_offset']}d ({summary.get('effective_date', '')})"
+            self._disc_meta_lbl.set_text(meta)
             self._disc_reset_btn.set_visible(bool(summary.get("has_skipped")))
         else:
             self._disc_meta_lbl.set_text("")
@@ -920,6 +965,9 @@ class PreferencesWindow(Gtk.Window):
                     sc.add_class("badge-ready")
                 elif st == "dismissed":
                     pill.set_text(_("✕ Hidden"))
+                    sc.add_class("badge-muted")
+                elif st == "deferred_today":
+                    pill.set_text(_("🕒 Tomorrow"))
                     sc.add_class("badge-muted")
                 elif st == "snoozed":
                     pill.set_text(f"⏸ {row.get('snoozed_until') or _('snoozed')}")

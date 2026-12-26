@@ -94,6 +94,11 @@ class DayPlanWindow(Gtk.Window):
         on_set_subtasks: Callable[[str, str], None] | None = None,
         on_open_discovery: Callable[[], None] | None = None,
         get_discovery_summary: Callable[[], dict] | None = None,
+        should_show_welcome: Callable[[], bool] | None = None,
+        on_welcome_action: Callable[[str], None] | None = None,
+        on_guide_feature: Callable[[str], None] | None = None,
+        is_test_bar_visible: Callable[[], bool] | None = None,
+        on_sim_action: Callable[[str], None] | None = None,
     ) -> None:
         super().__init__(title="Plan du jour — ADHDesktop")
         self.set_default_size(720, 680)
@@ -137,7 +142,13 @@ class DayPlanWindow(Gtk.Window):
         self._on_set_subtasks = on_set_subtasks
         self._on_open_discovery = on_open_discovery
         self._get_discovery_summary = get_discovery_summary
+        self._should_show_welcome = should_show_welcome
+        self._on_welcome_action = on_welcome_action
+        self._on_guide_feature = on_guide_feature
+        self._is_test_bar_visible = is_test_bar_visible
+        self._on_sim_action = on_sim_action
         self._last_cal_minutes: int | None = None
+        self._highlighted_widgets: list[Gtk.Widget] = []
 
         # Fingerprints anti-scintillement pour les ticks 10 s du daemon
         self._tasks_fp: tuple | None = None
@@ -145,6 +156,9 @@ class DayPlanWindow(Gtk.Window):
         self._carry_fp: tuple | None = None
         self._routines_fp: tuple | None = None
         self._disc_toast_text: str | None = None
+        self._disc_toast_feature: str | None = None
+        self._disc_toast_action_label: str | None = None
+        self._disc_toast_action_cb: Callable[[], None] | None = None
         self._active_hero_task_id: str | None = None
         self._active_hero_is_paused: bool = False
 
@@ -159,42 +173,107 @@ class DayPlanWindow(Gtk.Window):
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.add(root)
 
-        # Bandeau discret repliable : Découverte guidée (Phase 2/3)
+        # Barre de test des délais (visible uniquement en mode test)
+        self._test_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        self._test_bar.get_style_context().add_class("test-bar")
+        self._test_bar_lbl = Gtk.Label(xalign=0)
+        self._test_bar.pack_start(self._test_bar_lbl, True, True, 0)
+        for lbl_t, act in (
+            (_("⏩ +1 d"), "advance_1"),
+            (_("⏩ +2 d"), "advance_2"),
+            (_("📊 +3 logs"), "seed_logs"),
+            (_("↺ Day 1"), "reset_day1"),
+        ):
+            tb_sim = Gtk.Button(label=lbl_t)
+            tb_sim.connect("clicked", lambda *_, a=act: self._handle_sim_action(a))
+            self._test_bar.pack_start(tb_sim, False, False, 0)
+        tb_close = Gtk.Button(label="✕")
+        tb_close.set_tooltip_text(_("Hide test bar"))
+        tb_close.connect("clicked", lambda *_: self._handle_sim_action("close_bar"))
+        self._test_bar.pack_end(tb_close, False, False, 0)
+        root.pack_start(self._test_bar, False, False, 0)
+
+        # Bandeau d'accueil Jour 1 (zéro doc)
+        self._welcome_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self._welcome_box.get_style_context().add_class("welcome-banner")
+        w_title = Gtk.Label(xalign=0)
+        w_title.set_markup(f"<b>{GLib.markup_escape_text(_('👋 Welcome to ADHDesktop — the essentials in 20 s'))}</b>")
+        w_body = Gtk.Label(xalign=0)
+        w_body.set_line_wrap(True)
+        w_body.set_markup(
+            f"<small>"
+            f"• {GLib.markup_escape_text(_('Breaks: protected automatically — no task ever pushes them back.'))}\n"
+            f"• {GLib.markup_escape_text(_('Day Plan: pick 1 to 5 tasks against your real free time (or start a quick timer).'))}\n"
+            f"• {GLib.markup_escape_text(_('Transition Sas: park where you left off and switch calmly.'))}"
+            f"</small>"
+        )
+        w_btns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        w_try = Gtk.Button(label=_("▶ Quick try (1 task)"))
+        w_try.get_style_context().add_class("suggested-action")
+        w_try.connect("clicked", lambda *_: self._handle_welcome("quick_try"))
+        w_later = Gtk.Button(label=_("🕒 Later"))
+        w_later.connect("clicked", lambda *_: self._handle_welcome("defer_today"))
+        w_ok = Gtk.Button(label=_("✓ Got it"))
+        w_ok.connect("clicked", lambda *_: self._handle_welcome("complete"))
+        w_nc = Gtk.Button(label=_("⚙️ Connect Nextcloud (optional)"))
+        w_nc.connect("clicked", lambda *_: self._handle_welcome("open_nextcloud"))
+        w_btns.pack_start(w_try, False, False, 0)
+        w_btns.pack_start(w_later, False, False, 0)
+        w_btns.pack_start(w_ok, False, False, 0)
+        w_btns.pack_end(w_nc, False, False, 0)
+        self._welcome_box.pack_start(w_title, False, False, 0)
+        self._welcome_box.pack_start(w_body, False, False, 0)
+        self._welcome_box.pack_start(w_btns, False, False, 0)
+        root.pack_start(self._welcome_box, False, False, 0)
+
+        # Bandeau discret repliable : Découverte guidée (Phase 2/3 — 2 niveaux concis)
         self._disc_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self._disc_box.get_style_context().add_class("discovery-banner")
         self._disc_lbl = Gtk.Label(xalign=0)
         self._disc_lbl.set_line_wrap(True)
-        self._disc_more = Gtk.Expander(label="En savoir plus")
+        self._disc_more = Gtk.Expander(label=_("How does it work? (15 s)"))
         self._disc_more_lbl = Gtk.Label(xalign=0)
         self._disc_more_lbl.set_line_wrap(True)
         self._disc_more.add(self._disc_more_lbl)
         disc_btns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        self._disc_enable_btn = Gtk.Button(label="✨ Activer et essayer")
+        self._disc_enable_btn = Gtk.Button(label=_("✨ Enable & try"))
         self._disc_enable_btn.get_style_context().add_class("suggested-action")
-        self._disc_snooze_btn = Gtk.Button(label="Plus tard (+4 j)")
-        self._disc_dismiss_btn = Gtk.Button(label="Pas pour moi")
+        self._disc_now_btn = Gtk.Button(label=_("🕒 Not now"))
+        self._disc_snooze2_btn = Gtk.Button(label=_("📅 +2 d"))
+        self._disc_snooze7_btn = Gtk.Button(label=_("📅 +7 d"))
+        self._disc_dismiss_btn = Gtk.Button(label=_("✕ Not for me"))
         self._disc_key: str | None = None
         self._disc_last_tip: str | None = None
         self._disc_enable_btn.connect("clicked", lambda *_: self._handle_disc("enable"))
-        self._disc_snooze_btn.connect("clicked", lambda *_: self._handle_disc("snooze"))
+        self._disc_now_btn.connect("clicked", lambda *_: self._handle_disc("defer_today"))
+        self._disc_snooze2_btn.connect("clicked", lambda *_: self._handle_disc("snooze_2"))
+        self._disc_snooze7_btn.connect("clicked", lambda *_: self._handle_disc("snooze_7"))
         self._disc_dismiss_btn.connect("clicked", lambda *_: self._handle_disc("dismiss"))
         disc_btns.pack_start(self._disc_enable_btn, False, False, 0)
-        disc_btns.pack_start(self._disc_snooze_btn, False, False, 0)
-        disc_btns.pack_start(self._disc_dismiss_btn, False, False, 0)
+        disc_btns.pack_start(self._disc_now_btn, False, False, 0)
+        disc_btns.pack_start(self._disc_snooze2_btn, False, False, 0)
+        disc_btns.pack_start(self._disc_snooze7_btn, False, False, 0)
+        disc_btns.pack_end(self._disc_dismiss_btn, False, False, 0)
         self._disc_box.pack_start(self._disc_lbl, False, False, 0)
         self._disc_box.pack_start(self._disc_more, False, False, 0)
         self._disc_box.pack_start(disc_btns, False, False, 0)
         root.pack_start(self._disc_box, False, False, 0)
 
-        # Toast vert de confirmation après activation guidée
+        # Toast vert de confirmation après activation guidée (avec action + annulation 1 clic)
         self._disc_toast_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self._disc_toast_box.get_style_context().add_class("discovery-toast")
         self._disc_toast_lbl = Gtk.Label(xalign=0)
         self._disc_toast_lbl.set_line_wrap(True)
-        toast_close = Gtk.Button(label="OK")
+        self._disc_toast_action_btn = Gtk.Button(label=_("▶ Try now"))
+        self._disc_toast_action_btn.connect("clicked", self._handle_disc_toast_action)
+        self._disc_toast_undo_btn = Gtk.Button(label=_("↩️ Turn off"))
+        self._disc_toast_undo_btn.connect("clicked", self._handle_disc_toast_undo)
+        toast_close = Gtk.Button(label=_("OK"))
         toast_close.connect("clicked", self._dismiss_disc_toast)
         self._disc_toast_box.pack_start(self._disc_toast_lbl, True, True, 0)
         self._disc_toast_box.pack_end(toast_close, False, False, 0)
+        self._disc_toast_box.pack_end(self._disc_toast_undo_btn, False, False, 0)
+        self._disc_toast_box.pack_end(self._disc_toast_action_btn, False, False, 0)
         root.pack_start(self._disc_toast_box, False, False, 0)
 
         # Carte héro de la tâche active / en pause
@@ -578,16 +657,102 @@ class DayPlanWindow(Gtk.Window):
         elif self._title_entry.get_text().strip():
             self._handle_add(start_now=True)
 
+    def _clear_highlights(self) -> None:
+        for w in self._highlighted_widgets:
+            w.get_style_context().remove_class("guided-highlight")
+        self._highlighted_widgets.clear()
+
+    def _highlight(self, widget: Gtk.Widget) -> None:
+        widget.get_style_context().add_class("guided-highlight")
+        if widget not in self._highlighted_widgets:
+            self._highlighted_widgets.append(widget)
+
+    def _handle_sim_action(self, action: str) -> None:
+        if self._on_sim_action:
+            self._on_sim_action(action)
+        self.refresh()
+
+    def _handle_welcome(self, action: str) -> None:
+        if action == "quick_try":
+            if self._on_welcome_action:
+                self._on_welcome_action("complete")
+            self._set_duration_value(15)
+            self._title_entry.set_placeholder_text(_("E.g. Try a 15-minute focus block"))
+            self._highlight(self._title_entry)
+            self._title_entry.grab_focus()
+        elif self._on_welcome_action:
+            self._on_welcome_action(action)
+        self.refresh()
+
+    def guide_feature(
+        self,
+        feature_key: str,
+        message: str,
+        action_label: str | None = None,
+        action_cb: Callable[[], None] | None = None,
+    ) -> None:
+        """Apply contextual spotlight + toast with 1-click undo after feature activation."""
+        self._clear_highlights()
+        self._disc_toast_text = message
+        self._disc_toast_feature = feature_key
+        self._disc_toast_action_label = action_label
+        self._disc_toast_action_cb = action_cb
+
+        if feature_key == "ignition_5min":
+            self._btn_add_ignition.set_visible(True)
+            self._highlight(self._btn_add_ignition)
+            self._title_entry.set_placeholder_text(_("Write a dreaded task, then click '🚀 Just 5 min'"))
+            self._title_entry.grab_focus()
+        elif feature_key == "subtasks_tunnel":
+            self._steps_expander.set_visible(True)
+            self._steps_expander.set_expanded(True)
+            self._highlight(self._steps_expander)
+            buf = self._steps_view.get_buffer()
+            if not buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False).strip():
+                buf.set_text(_("Open the file\nWrite the outline\nSend a quick check"))
+            self._steps_view.grab_focus()
+        elif feature_key == "routines_bar":
+            self._highlight(self._routines_box)
+        elif feature_key == "time_calibration":
+            self._highlight(self._dur_spin)
+
+        self.refresh()
+
     def _handle_disc(self, action: str) -> None:
         if self._disc_key and self._on_discovery_action:
+            key = self._disc_key
             tip = self._disc_last_tip
-            self._on_discovery_action(action, self._disc_key)
-            if action == "enable" and tip:
-                self._disc_toast_text = f"✨ Activée ! Essai du jour : {tip}"
+            self._on_discovery_action(action, key)
+            if action == "enable" and not self._disc_toast_text and tip:
+                self._disc_toast_text = _("✨ Enabled! Try today: {tip}").format(tip=tip)
+                self._disc_toast_feature = key
+                self._disc_toast_action_label = None
+                self._disc_toast_action_cb = None
+        self.refresh()
+
+    def _handle_disc_toast_action(self, *_) -> None:
+        if self._disc_toast_action_cb is not None:
+            self._disc_toast_action_cb()
+        elif self._disc_toast_feature and self._on_guide_feature:
+            self._on_guide_feature(self._disc_toast_feature)
+
+    def _handle_disc_toast_undo(self, *_) -> None:
+        key = self._disc_toast_feature
+        self._clear_highlights()
+        self._disc_toast_text = None
+        self._disc_toast_feature = None
+        self._disc_toast_action_label = None
+        self._disc_toast_action_cb = None
+        if key and self._on_discovery_action:
+            self._on_discovery_action("undo", key)
         self.refresh()
 
     def _dismiss_disc_toast(self, *_) -> None:
+        self._clear_highlights()
         self._disc_toast_text = None
+        self._disc_toast_feature = None
+        self._disc_toast_action_label = None
+        self._disc_toast_action_cb = None
         self._disc_toast_box.set_visible(False)
 
     def _handle_hero_step_done(self, *_) -> None:
@@ -713,20 +878,42 @@ class DayPlanWindow(Gtk.Window):
         st = status or self._get_status()
         budget = st.get("budget", {})
 
-        # Découverte guidée
-        offer = self._get_discovery_offer() if self._get_discovery_offer else None
+        # Barre de test des délais (mode test uniquement)
+        dsum = self._get_discovery_summary() if self._get_discovery_summary else None
+        show_test = bool(self._is_test_bar_visible and self._is_test_bar_visible())
+        self._test_bar.set_visible(show_test)
+        if show_test and dsum:
+            off = dsum.get("simulated_day_offset", 0)
+            off_txt = f" (+{off}d)" if off else ""
+            self._test_bar_lbl.set_markup(
+                f"<b>{_('🧪 Delay test')}</b> · "
+                + _("Day #{day} · {date}{off} · {logs}/3 logs").format(
+                    day=dsum["active_days_count"],
+                    date=dsum.get("effective_date", ""),
+                    off=off_txt,
+                    logs=dsum["completed_logs"],
+                )
+            )
+
+        # Accueil Jour 1 (prioritaire, jamais empilé avec une étape découverte)
+        show_welcome = bool(self._should_show_welcome and self._should_show_welcome())
+        self._welcome_box.set_visible(show_welcome)
+
+        # Découverte guidée (2 niveaux ultra-concis)
+        offer = None if show_welcome else (self._get_discovery_offer() if self._get_discovery_offer else None)
         if offer is not None:
             if self._disc_key != offer.feature_key:
                 self._disc_more.set_expanded(False)
             self._disc_key = offer.feature_key
             self._disc_last_tip = offer.try_today_tip
+            hdr = _("✨ Discovery · Step {n}/9 — {title}").format(n=offer.order, title=offer.title)
             self._disc_lbl.set_markup(
-                f"<b>✨ Découverte · Étape {offer.order}/9 — {GLib.markup_escape_text(offer.title)}</b>\n"
-                f"<small>{GLib.markup_escape_text(offer.why_adhd)}</small>"
+                f"<b>{GLib.markup_escape_text(hdr)}</b>\n"
+                f"<small>{GLib.markup_escape_text(offer.short_pitch)}</small>"
             )
             self._disc_more_lbl.set_markup(
                 f"<small>{GLib.markup_escape_text(offer.how_it_works)}\n"
-                f"<b>Essai du jour :</b> {GLib.markup_escape_text(offer.try_today_tip)}</small>"
+                f"<b>{GLib.markup_escape_text(_('10s try:'))}</b> {GLib.markup_escape_text(offer.try_today_tip)}</small>"
             )
             self._disc_box.set_visible(True)
         else:
@@ -736,14 +923,19 @@ class DayPlanWindow(Gtk.Window):
 
         if self._disc_toast_text:
             self._disc_toast_lbl.set_text(self._disc_toast_text)
+            if self._disc_toast_action_label:
+                self._disc_toast_action_btn.set_label(self._disc_toast_action_label)
+                self._disc_toast_action_btn.set_visible(True)
+            else:
+                self._disc_toast_action_btn.set_visible(False)
+            self._disc_toast_undo_btn.set_visible(bool(self._disc_toast_feature))
             self._disc_toast_box.set_visible(True)
         else:
             self._disc_toast_box.set_visible(False)
 
-        if self._get_discovery_summary and self._on_open_discovery:
-            dsum = self._get_discovery_summary()
+        if dsum and self._on_open_discovery:
             self._disc_footer_btn.set_label(
-                f"✨ Découverte ({dsum['enabled_count']}/{dsum['total_count']})"
+                _("✨ Discovery ({on}/{total})").format(on=dsum["enabled_count"], total=dsum["total_count"])
             )
             self._disc_footer_btn.set_visible(True)
         else:

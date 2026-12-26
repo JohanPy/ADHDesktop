@@ -277,6 +277,20 @@ class ReservoirWindow(Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_border_width(10)
 
+        tip_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        tip_box.get_style_context().add_class("banner-allday")
+        tip_lbl = Gtk.Label(
+            label=_("💡 Dump tasks here — each morning, pick only 3 to 5 suggestions in the Day Plan."),
+            xalign=0,
+        )
+        tip_lbl.set_line_wrap(True)
+        tip_close = Gtk.Button(label="✕")
+        tip_close.set_relief(Gtk.ReliefStyle.NONE)
+        tip_close.connect("clicked", lambda *_: tip_box.set_visible(False))
+        tip_box.pack_start(tip_lbl, True, True, 0)
+        tip_box.pack_end(tip_close, False, False, 0)
+        box.pack_start(tip_box, False, False, 0)
+
         filters = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._res_status_cb = Gtk.ComboBoxText()
         for k, lbl in (

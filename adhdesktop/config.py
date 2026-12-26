@@ -607,6 +607,76 @@ def ensure_default_config(path: Path = DEFAULT_CONFIG_PATH) -> Path:
     return path
 
 
+def _write_json_atomic(path: Path, payload: dict) -> None:
+    import json
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".reset-", suffix=".json.tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
+def reset_discovery_only(
+    config_path: Path = DEFAULT_CONFIG_PATH,
+    discovery_path: Path = DISCOVERY_STATE_PATH,
+) -> Path:
+    """Turn off progressive feature flags and reset discovery to Day 1 without losing tasks or settings."""
+    cfg = load_config(config_path) if config_path.exists() else Config()
+    cfg.features = FeaturesConfig(guided_discovery=True)
+    save_config(cfg, config_path)
+    _write_json_atomic(
+        discovery_path,
+        {
+            "active_days": [],
+            "dismissed_features": [],
+            "snoozed_until": {},
+            "deferred_today_by_feature": {},
+            "last_prompted_date": None,
+            "welcome_completed": False,
+            "welcome_deferred_date": None,
+            "simulated_day_offset": 0,
+        },
+    )
+    return discovery_path
+
+
+def reset_full_with_backup(
+    config_dir: Path = DEFAULT_CONFIG_DIR,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    cache_dir: Path = DEFAULT_CACHE_DIR,
+) -> Path:
+    """Back up existing config/data/cache files and reset ADHDesktop to a clean fresh install."""
+    from datetime import datetime
+
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup_dir = data_dir / "backups" / f"reset-{stamp}"
+    backup_dir.mkdir(parents=True, exist_ok=True)
+
+    targets = [
+        config_dir / "config.toml",
+        data_dir / "tasks.json",
+        data_dir / "discovery_state.json",
+        data_dir / "time_log.jsonl",
+        cache_dir / "day_plan.json",
+        cache_dir / "events.json",
+        cache_dir / "busy_events.json",
+        cache_dir / "state.json",
+    ]
+    for path in targets:
+        if path.exists():
+            shutil.copy2(path, backup_dir / path.name)
+            path.unlink()
+
+    save_config(Config(), config_dir / "config.toml")
+    return backup_dir
+
+
 def server_url_from_caldav(caldav_url: str) -> str:
     """Extract the root Nextcloud URL from a CalDAV URL."""
     parsed = urlparse(caldav_url.strip())

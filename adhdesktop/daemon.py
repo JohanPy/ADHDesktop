@@ -11,20 +11,26 @@ import logging
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import threading
 
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GLib, Gtk
 
 from adhdesktop.actions import (
     DryRunActions,
     SystemActions,
     get_idle_seconds,
 )
-from adhdesktop.desktop_env import subscribe_screensaver_signals
+from adhdesktop.desktop_env import (
+    detect_desktop_env,
+    keyboard_settings_command,
+    subscribe_screensaver_signals,
+)
 from adhdesktop.i18n import _, set_language
 from adhdesktop.calendar_sync import (
     fetch_busy_events,
@@ -37,17 +43,23 @@ from adhdesktop.calendar_sync import (
 from adhdesktop.config import (
     BUSY_EVENTS_CACHE_PATH,
     DAY_PLAN_CACHE_PATH,
+    DEFAULT_CACHE_DIR,
+    DEFAULT_CONFIG_DIR,
     DEFAULT_CONFIG_PATH,
+    DEFAULT_DATA_DIR,
     DISCOVERY_STATE_PATH,
     EVENTS_CACHE_PATH,
     STATE_CACHE_PATH,
     TASKS_DATA_PATH,
     TIME_LOG_PATH,
     Config,
+    FeaturesConfig,
     RoutinePreset,
     ensure_default_config,
     load_config,
     migrate_legacy_paths,
+    reset_discovery_only,
+    reset_full_with_backup,
     save_config,
 )
 from adhdesktop.day_plan import (
@@ -124,8 +136,9 @@ class _ParkingTitleAdapter:
 
 
 class CoupureDaemon:
-    def __init__(self, dry_run: bool = False) -> None:
+    def __init__(self, dry_run: bool = False, test_discovery: bool = False) -> None:
         self.dry_run = dry_run
+        self._test_discovery_bar = bool(test_discovery)
         migrate_legacy_paths()
         ensure_default_config(DEFAULT_CONFIG_PATH)
         self.config: Config = load_config(DEFAULT_CONFIG_PATH)
@@ -766,16 +779,193 @@ class CoupureDaemon:
     def _handle_discovery_action(self, action: str, feature_key: str) -> None:
         if action == "enable":
             self._set_feature(feature_key, True)
-            if feature_key == "reservoir":
-                self._open_reservoir(1)
-            elif feature_key == "templates_recurrences":
-                self._open_reservoir(2)
-            elif feature_key == "notes_bridge":
-                self._open_reservoir(0)
-        elif action == "snooze":
-            self.discovery.snooze_feature(feature_key)
+            self._guide_feature(feature_key)
+        elif action == "defer_today":
+            self.discovery.defer_feature_today(feature_key)
+        elif action in ("snooze", "snooze_2"):
+            self.discovery.snooze_feature(feature_key, days=2)
+        elif action == "snooze_7":
+            self.discovery.snooze_feature(feature_key, days=7)
         elif action == "dismiss":
             self.discovery.dismiss_feature(feature_key)
+        elif action == "undo":
+            self._set_feature(feature_key, False)
+            self.discovery.mark_deactivated_undo(feature_key)
+        self._refresh_ui()
+
+    def _copy_text_and_open_kbd(self, cmd: str) -> None:
+        cb = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+        cb.set_text(cmd, -1)
+        cb.store()
+        kcmd = keyboard_settings_command(detect_desktop_env())
+        if kcmd:
+            subprocess.Popen(kcmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.backend.notify(_("Shortcut copied"), cmd, urgency="low")
+
+    def _open_notes_dir(self) -> None:
+        nd = ensure_notes_dir(self.config)
+        subprocess.Popen(["xdg-open", str(nd)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _guide_feature(self, feature_key: str) -> None:
+        """Hands-on guided launch for every progressive feature."""
+        if not bool(getattr(self.config.features, feature_key, False)):
+            self._set_feature(feature_key, True)
+
+        msg = _("✨ Enabled! Try it right now.")
+        action_label: str | None = None
+        action_cb = None
+
+        if feature_key == "ignition_5min":
+            msg = _("🚀 'Just 5 min' ready — enter a task below and click the highlighted button.")
+            self._open_plan()
+        elif feature_key == "subtasks_tunnel":
+            msg = _("🎯 Steps unfolded below — write 1 per line, then check '✅ Step done' from the tray.")
+            self._open_plan()
+        elif feature_key == "quick_capture":
+            msg = _("⚡ Quick capture ready — bind `adhdesktop capture` to a global shortcut.")
+            action_label = _("⌨️ Configure shortcut")
+            action_cb = lambda: self._copy_text_and_open_kbd("adhdesktop capture")
+            self._open_plan()
+            self._open_capture(urgent=False)
+        elif feature_key == "reservoir":
+            msg = _("🗂️ Backlog ready — dump tasks there and pick 3–5 suggestions in Day Plan.")
+            action_label = _("🗂️ Open Backlog")
+            action_cb = lambda: self._open_reservoir(1)
+            self._open_reservoir(1)
+        elif feature_key == "notes_bridge":
+            inbox_path = Path(self.config.reservoir.notes_dir) / self.config.reservoir.inbox_filename
+            msg = _("📥 Notes bridge ready — add a line in {path}").format(path=inbox_path)
+            action_label = _("📂 Open folder")
+            action_cb = self._open_notes_dir
+            self._open_reservoir(0)
+        elif feature_key == "templates_recurrences":
+            msg = _("♻️ Templates ready — create a multi-step task in 1 click from the Templates tab.")
+            action_label = _("♻️ Open Templates")
+            action_cb = lambda: self._open_reservoir(2)
+            self._open_reservoir(2)
+        elif feature_key == "routines_bar":
+            msg = _("🔁 Routines bar visible below (also in tray) — 1 click for Meal, Break, or Tidy.")
+            self._open_plan()
+        elif feature_key == "evening_recap":
+            msg = _("🌅 Evening recap ready — offered quietly before your end-of-day break.")
+            action_label = _("👁️ Preview now")
+            action_cb = self._open_recap
+            self._open_plan()
+        elif feature_key == "time_calibration":
+            n = self.time_log.completed_count()
+            msg = _("📏 Time calibration active ({n}/3 logged tasks — hints appear under Duration once ≥3).").format(n=n)
+            self._open_plan()
+
+        if self._plan_win is not None:
+            self._plan_win.guide_feature(feature_key, msg, action_label=action_label, action_cb=action_cb)
+
+    def _seed_demo_logs(self) -> int:
+        from datetime import timedelta
+
+        now = datetime.now().astimezone()
+        samples = [
+            ("sim-demo-1", "Demo Work Task", "Work", 30, 40.0, 2),
+            ("sim-demo-2", "Demo Deep Work", "Deep Work", 45, 55.0, 1),
+            ("sim-demo-3", "Demo Admin Check", "Admin", 30, 35.0, 0),
+        ]
+        added = 0
+        for key, title, cat, est, act, days_ago in samples:
+            if self.time_log.record_completion(
+                log_key=key,
+                title=title,
+                category=cat,
+                profile="focus",
+                estimated_minutes=est,
+                actual_minutes=act,
+                now=now - timedelta(days=days_ago),
+            ):
+                added += 1
+        return added
+
+    def _handle_sim_action(self, action: str) -> None:
+        if action == "advance_1":
+            self.discovery.advance_simulated_days(1, record_active=True)
+        elif action == "advance_2":
+            self.discovery.advance_simulated_days(2, record_active=True)
+        elif action == "seed_logs":
+            self._seed_demo_logs()
+        elif action == "reset_day1":
+            self._reset_discovery_live()
+            return
+        elif action == "close_bar":
+            self._test_discovery_bar = False
+        self._refresh_ui()
+
+    def _reset_discovery_live(self) -> None:
+        reset_discovery_only(DEFAULT_CONFIG_PATH, DISCOVERY_STATE_PATH)
+        self.config.features = FeaturesConfig(guided_discovery=True)
+        save_config(self.config, DEFAULT_CONFIG_PATH)
+        self.discovery.reset_all()
+        self._refresh_ui()
+        self._open_plan()
+
+    def _close_secondary_windows(self) -> None:
+        for attr in (
+            "_plan_win",
+            "_sas_win",
+            "_quick_task_win",
+            "_reservoir_win",
+            "_capture_win",
+            "_recap_win",
+            "_prefs_win",
+        ):
+            win = getattr(self, attr, None)
+            if win is not None:
+                win.destroy()
+                setattr(self, attr, None)
+
+    def _reset_full_live(self) -> Path:
+        self._close_secondary_windows()
+        self._restore_display()
+        backup_dir = reset_full_with_backup(DEFAULT_CONFIG_DIR, DEFAULT_DATA_DIR, DEFAULT_CACHE_DIR)
+        self.config = load_config(DEFAULT_CONFIG_PATH)
+        set_language(self.config.language)
+        self.tray.refresh_labels()
+        if isinstance(self.backend, SystemActions):
+            self.backend.config = self.config
+        self.discovery.state = load_discovery_state(DISCOVERY_STATE_PATH)
+        self.reservoir.state = load_reservoir(TASKS_DATA_PATH)
+        self.reservoir.update_config(self.config)
+        self.time_log = TimeLogStore(path=TIME_LOG_PATH)
+        dp_state = load_day_plan(DAY_PLAN_CACHE_PATH, default_isolation=self.config.day_plan.isolation_enabled_default)
+        self.day_plan.state = dp_state
+        self.day_plan.update_config(self.config)
+        self.scheduler.state = load_state(STATE_CACHE_PATH)
+        self.scheduler.set_events([], None)
+        self.scheduler.update_config(self.config)
+        self.day_plan.set_calendar_context(
+            coupure_events=[],
+            busy_timed_events=[],
+            busy_all_day_events=[],
+            busy_last_sync=None,
+        )
+        self._refresh_ui()
+        self._open_plan()
+        return backup_dir
+
+    def _should_show_welcome(self) -> bool:
+        c_active, f_active = self._coupure_flags()
+        suppressed = (
+            c_active
+            or f_active
+            or self._screensaver_active
+            or self.day_plan.state.free_day
+            or (self.day_plan.get_active_task() is not None)
+        )
+        return self.config.features.guided_discovery and self.discovery.should_show_welcome(suppressed=suppressed)
+
+    def _handle_welcome_action(self, action: str) -> None:
+        if action == "complete":
+            self.discovery.complete_welcome()
+        elif action == "defer_today":
+            self.discovery.defer_welcome_today()
+        elif action == "open_nextcloud":
+            self._open_prefs(1)
         self._refresh_ui()
 
     def _get_discovery_offer(self):
@@ -1015,6 +1205,11 @@ class CoupureDaemon:
             ),
             on_open_discovery=lambda: self._open_prefs(4),
             get_discovery_summary=self._get_discovery_summary,
+            should_show_welcome=self._should_show_welcome,
+            on_welcome_action=self._handle_welcome_action,
+            on_guide_feature=self._guide_feature,
+            is_test_bar_visible=lambda: self._test_discovery_bar,
+            on_sim_action=self._handle_sim_action,
         )
         self._plan_win.connect("destroy", on_close)
 
@@ -1138,6 +1333,8 @@ class CoupureDaemon:
             initial_tab=initial_tab,
             get_discovery_summary=self._get_discovery_summary,
             on_reset_discovery=lambda: (self.discovery.reset_dismissed_and_snoozes(), self._refresh_ui()),
+            on_guide_feature=self._guide_feature,
+            on_restart_onboarding=self._reset_discovery_live,
         )
         self._prefs_win.connect("destroy", on_close)
 
@@ -1332,6 +1529,55 @@ class CoupureDaemon:
             tab = int(req.get("tab", 0))
             self._open_prefs(tab)
             return {"ok": True, "message": _("Preferences window opened.")}
+        if cmd == "discovery_sim":
+            sub = str(req.get("action", "status"))
+            if sub == "advance":
+                days = max(1, int(req.get("days", 2)))
+                info = self.discovery.advance_simulated_days(days, record_active=True)
+                self._test_discovery_bar = True
+                self._refresh_ui()
+                return {
+                    "ok": True,
+                    "message": _("Simulated +{d} day(s) → {date} (active day #{n}).").format(
+                        d=days, date=info["effective_date"], n=info["active_days_count"]
+                    ),
+                    "summary": self._get_discovery_summary(),
+                }
+            if sub == "seed_logs":
+                n = self._seed_demo_logs()
+                self._test_discovery_bar = True
+                self._refresh_ui()
+                return {
+                    "ok": True,
+                    "message": _("Seeded {n} demo task log(s) (total: {tot}/3).").format(
+                        n=n, tot=self.time_log.completed_count()
+                    ),
+                    "summary": self._get_discovery_summary(),
+                }
+            if sub == "bar":
+                self._test_discovery_bar = bool(req.get("enabled", True))
+                self._refresh_ui()
+                if self._test_discovery_bar:
+                    self._open_plan()
+                return {
+                    "ok": True,
+                    "message": _("Delay test bar: {state}.").format(state=_("ON") if self._test_discovery_bar else _("OFF")),
+                }
+            if sub == "reset":
+                self._reset_discovery_live()
+                return {"ok": True, "message": _("Discovery reset to Day 1.")}
+            summary = self._get_discovery_summary()
+            return {"ok": True, "summary": {k: v for k, v in summary.items() if k not in ("steps", "next_offer")}, "next_offer": summary["next_offer"].feature_key if summary["next_offer"] else None}
+        if cmd == "reset_discovery":
+            self._reset_discovery_live()
+            return {"ok": True, "message": _("Discovery reset to Day 1 (Day 1 welcome ready in Day Plan).")}
+        if cmd == "reset_full":
+            backup_dir = self._reset_full_live()
+            return {
+                "ok": True,
+                "message": _("Full reset complete. Previous files backed up to: {path}").format(path=backup_dir),
+                "backup_dir": str(backup_dir),
+            }
         if cmd == "reload_config":
             self._apply_new_config(load_config(DEFAULT_CONFIG_PATH))
             return {"ok": True, "message": _("Configuration reloaded.")}
@@ -1371,6 +1617,7 @@ class CoupureDaemon:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ADHDesktop daemon (multi-desktop tray + focus & breaks)")
     parser.add_argument("--dry-run", action="store_true", help="Simulate lock and warm filter without system side effects")
+    parser.add_argument("--test-discovery", action="store_true", help="Show the delay-testing bar in Day Plan")
     parser.add_argument("--debug", action="store_true", help="Verbose logging")
     args = parser.parse_args(argv)
 
@@ -1388,7 +1635,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
     try:
-        daemon = CoupureDaemon(dry_run=args.dry_run)
+        daemon = CoupureDaemon(dry_run=args.dry_run, test_discovery=args.test_discovery)
         daemon.run()
     finally:
         if lock_fh is not None:

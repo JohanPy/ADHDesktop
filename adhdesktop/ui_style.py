@@ -38,6 +38,24 @@ _APP_CSS = b"""
     border-radius: 8px;
     padding: 8px 12px;
 }
+.welcome-banner {
+    background-color: rgba(28, 113, 216, 0.10);
+    border: 1px solid rgba(28, 113, 216, 0.32);
+    border-left: 4px solid #1c71d8;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.guided-highlight {
+    border: 2px solid #9141ac;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px rgba(145, 65, 172, 0.25);
+}
+.test-bar {
+    background-color: rgba(230, 97, 0, 0.12);
+    border: 1px dashed rgba(230, 97, 0, 0.45);
+    border-radius: 6px;
+    padding: 5px 10px;
+}
 .budget-ok progressbar progress, progressbar.budget-ok progress {
     background-color: #26a269;
 }

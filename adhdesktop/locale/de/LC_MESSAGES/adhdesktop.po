@@ -57,23 +57,20 @@ msgstr "+{m} Min. auf „{title}“{suffix}."
 msgid "1-line quick capture"
 msgstr "1-zeilige Schnellerfassung"
 
+msgid "10s try:"
+msgstr "10s-Test:"
+
 msgid "5m Ignition + Tunnel subtasks + Quick capture"
 msgstr "5m-Start + Tunnel-Unteraufgaben + Schnellerfassung"
-
-msgid "A 1-line bar (bindable to a desktop shortcut: `adhdesktop capture` or `adhdesktop urgent`) sends an idea to your idea parking file, saves for tomorrow, or inserts an urgent interrupt with an impact preview."
-msgstr "Eine 1-zeilige Leiste (per Tastenkürzel: `adhdesktop capture` oder `adhdesktop urgent`) speichert Ideen im Ideenparkplatz, legt Aufgaben für morgen an oder fügt eine dringende Unterbrechung mit Auswirkungsvorschau ein."
-
-msgid "A compact bar in the Day Plan (and a tray submenu) starts 🍽️ Meal (45m), ☕ Break (15m), or 🧹 Quick Tidy (20m) in a single click."
-msgstr "Eine kompakte Leiste im Tagesplan (und im Tray-Untermenü) startet 🍽️ Mahlzeit (45m), ☕ Pause (15m) oder 🧹 Kurz aufräumen (20m) mit einem Klick."
-
-msgid "ADHDesktop passively records completed task durations in `time_log.jsonl` and shows a median range (P25–P75) per theme after 3 comparable samples."
-msgstr "ADHDesktop protokolliert erledigte Aufgabendauern passiv in `time_log.jsonl` und zeigt nach 3 vergleichbaren Einträgen eine neutrale Median-Spanne (P25–P75) je Thema."
 
 msgid "ADHDesktop — Dashboard & Preferences"
 msgstr "ADHDesktop — Übersicht & Einstellungen"
 
 msgid "ADHDesktop — starting…"
 msgstr "ADHDesktop — wird gestartet…"
+
+msgid "Active day #{d} · effective date {dt} (offset +{off}d) · {on}/{tot} enabled · {logs}/3 logs · next: {nxt}"
+msgstr "Aktiver Tag #{d} · Datum {dt} (+{off}T) · {on}/{tot} aktiv · {logs}/3 Logs · nächste: {nxt}"
 
 msgid "Active task:"
 msgstr "Aktive Aufgabe:"
@@ -111,6 +108,9 @@ msgstr "Admin- & E-Mail-Block"
 msgid "After break '{summary}' ({time})"
 msgstr "Nach Pause „{summary}“ ({time})"
 
+msgid "All 9 progressive options will be turned off and discovery will restart from Day 1. Your tasks, Nextcloud settings, and calendar stay untouched."
+msgstr "Alle 9 progressiven Optionen werden ausgeschaltet und die Entdeckung startet bei Tag 1. Aufgaben, Nextcloud und Kalender bleiben erhalten."
+
 msgid "All steps for '{title}' are done!"
 msgstr "Alle Schritte für „{title}“ sind erledigt!"
 
@@ -138,14 +138,17 @@ msgstr "Nicht-Dringendes parken oder archivieren"
 msgid "Auto-detected per desktop"
 msgstr "Automatisch je Desktop erkannt"
 
+msgid "Back up and reset ALL ADHDesktop config, tasks, logs, and cache to a fresh install? [y/N] "
+msgstr "ALLE ADHDesktop-Config, Aufgaben, Logs und Cache sichern und zurücksetzen? [j/N] "
+
+msgid "Back up and reset config, data, and cache to a fresh install"
+msgstr "Sichern und Config, Daten sowie Cache zurücksetzen"
+
 msgid "Backlog by theme"
 msgstr "Aufgabenspeicher nach Thema"
 
 msgid "Backlog window opened."
 msgstr "Aufgabenspeicher-Fenster geöffnet."
-
-msgid "Before your end-of-day break, a quiet notification offers a factual summary (no scores), 1-click defer to tomorrow, and a quick line to your idea parking file."
-msgstr "Vor der Abendpause bietet eine ruhige Benachrichtigung eine sachliche Zusammenfassung (ohne Wertung), 1-Klick-Verschieben auf morgen und eine schnelle Zeile in den Ideenparkplatz."
 
 msgid "Bind `adhdesktop capture` to a keyboard shortcut in Preferences → Planning & Contexts."
 msgstr "Weise `adhdesktop capture` unter Einstellungen → Planung & Kontexte einem Tastenkürzel zu."
@@ -192,6 +195,9 @@ msgstr "Pausenfenster wird erneut gesperrt"
 msgid "Break your next task into 3 simple lines and check the first one from the tray."
 msgstr "Teile deine nächste Aufgabe in 3 einfache Zeilen und hake die erste im Tray ab."
 
+msgid "Breaks: protected automatically — no task ever pushes them back."
+msgstr "Pausen: automatisch geschützt — keine Aufgabe verschiebt sie."
+
 msgid "Browse…"
 msgstr "Durchsuchen…"
 
@@ -231,6 +237,9 @@ msgstr "Film-Modus beenden und Schutz aktivieren"
 msgid "Canceled."
 msgstr "Abgebrochen."
 
+msgid "Capture tasks from your phone into a plain Markdown inbox."
+msgstr "Erfasse Aufgaben vom Handy in einer einfachen Markdown-Inbox."
+
 msgid "Check current step"
 msgstr "Aktuellen Schritt abhaken"
 
@@ -251,6 +260,9 @@ msgstr "Klicke nach deinem nächsten Fokusblock auf „☕ Pause (15m)“."
 
 msgid "Close"
 msgstr "Schließen"
+
+msgid "Close open loops in 30 s before your evening break."
+msgstr "Schließe offene Punkte in 30 s vor deiner Abendpause."
 
 msgid "Complete the active task"
 msgstr "Aktive Aufgabe abschließen"
@@ -300,17 +312,26 @@ msgstr "Aktuelle (nicht wechseln)"
 msgid "Dashboard"
 msgstr "Übersicht"
 
+msgid "Day #{day} · {date}{off} · {logs}/3 logs"
+msgstr "Tag #{day} · {date}{off} · {logs}/3 Logs"
+
 msgid "Day Plan ({date}): {n} task(s), net free {free} min, isolation={iso}{tag}"
 msgstr "Tagesplan ({date}): {n} Aufgabe(n), netto frei {free} Min., Isolation={iso}{tag}"
 
 msgid "Day Plan opened."
 msgstr "Tagesplan geöffnet."
 
+msgid "Day Plan: pick 1 to 5 tasks against your real free time (or start a quick timer)."
+msgstr "Tagesplan: wähle 1–5 Aufgaben passend zu deiner freien Zeit (oder Kurz-Timer)."
+
 msgid "Day buffer margin (%):"
 msgstr "Tages-Pufferanteil (%):"
 
 msgid "Day ended (after 18:30)"
 msgstr "Tag beendet (nach 18:30)"
+
+msgid "Days for 'advance', or 'on'/'off' for 'bar'"
+msgstr "Tage für 'advance' oder 'on'/'off' für 'bar'"
 
 msgid "Deep Work"
 msgstr "Fokusarbeit"
@@ -327,6 +348,9 @@ msgstr "Auf morgen verschoben"
 msgid "Define 1 clear outcome"
 msgstr "1 klares Ergebnis festlegen"
 
+msgid "Delay test bar: {state}."
+msgstr "Zeittest-Leiste: {state}."
+
 msgid "Dependency enabled automatically: {deps} (required by {key})."
 msgstr "Abhängigkeit automatisch aktiviert: {deps} (benötigt von {key})."
 
@@ -336,20 +360,29 @@ msgstr "Arbeitsfläche {n}"
 msgid "Disable progressive options (core Day Plan)"
 msgstr "Progressive Optionen deaktivieren (einfacher Tagesplan)"
 
+msgid "Discovery reset to Day 1 (Day 1 welcome ready in Day Plan)."
+msgstr "Entdeckung auf Tag 1 zurückgesetzt (Willkommen im Tagesplan bereit)."
+
+msgid "Discovery reset to Day 1 (daemon stopped — start it to see the Day 1 welcome)."
+msgstr "Entdeckung auf Tag 1 zurückgesetzt (Daemon gestoppt — starten für Willkommen)."
+
+msgid "Discovery reset to Day 1."
+msgstr "Entdeckung auf Tag 1 zurückgesetzt."
+
 msgid "Dismissed and snoozed steps reset."
 msgstr "Ausgeblendete oder verschobene Schritte zurückgesetzt."
 
 msgid "Due {date}"
 msgstr "Fällig {date}"
 
-msgid "Dump everything into the Backlog by theme (Work, Projects, Admin, Personal, Home) with energy 🧠/⚙️ and optional dates; the Day Plan offers a short filtered suggestion list."
-msgstr "Lege alles nach Thema (Arbeit, Projekte, Admin, Privat, Haushalt) mit Energie 🧠/⚙️ und optionalen Daten in den Speicher; der Tagesplan zeigt eine kurze gefilterte Auswahl."
-
 msgid "Dump loose thoughts into your idea parking file before locking ({summary})."
 msgstr "Schreibe offene Gedanken vor dem Sperren in den Ideenparkplatz ({summary})."
 
 msgid "Duration in minutes (default: 25)"
 msgstr "Dauer in Minuten (Standard: 25)"
+
+msgid "E.g. Try a 15-minute focus block"
+msgstr "Z. B. 15-Min.-Fokusblock testen"
 
 msgid "Eating, resting, or tidying often get skipped during hyperfocus when you have to type a title and pick a duration."
 msgstr "Essen, Pause oder Aufräumen fallen im Hyperfokus oft weg, wenn man erst Titel und Dauer tippen muss."
@@ -441,8 +474,17 @@ msgstr "Fokus-Paket"
 msgid "Fri"
 msgstr "Fr"
 
+msgid "Full reset complete."
+msgstr "Komplett-Reset abgeschlossen."
+
+msgid "Full reset complete. Previous files backed up to: {path}"
+msgstr "Komplett-Reset fertig. Backup gespeichert unter: {path}"
+
 msgid "General"
 msgstr "Allgemein"
+
+msgid "Gentle duration hints based on your own real times."
+msgstr "Neutrale Dauerhinweise auf Basis deiner echten Zeiten."
 
 msgid "Groceries"
 msgstr "Einkauf"
@@ -453,11 +495,17 @@ msgstr "Hinweise zur geführten Entdeckung:"
 msgid "Handle urgent replies first"
 msgstr "Dringende Antworten zuerst bearbeiten"
 
+msgid "Hide test bar"
+msgstr "Testleiste ausblenden"
+
 msgid "Hint '{cat}' (n={n}): typically ~{sug}m ({lo}m–{hi}m)"
 msgstr "Richtwert „{cat}“ (n={n}): meist ~{sug}m ({lo}m–{hi}m)"
 
 msgid "Home"
 msgstr "Haushalt"
+
+msgid "How does it work? (15 s)"
+msgstr "Wie funktioniert es? (15 s)"
 
 msgid "How it works"
 msgstr "So funktioniert es"
@@ -513,8 +561,8 @@ msgstr "Befehl für isoliertes Browserfenster:"
 msgid "JSON output"
 msgstr "JSON-Ausgabe"
 
-msgid "Just write a line in `inbox-tasks.md` (Nextcloud Notes). ADHDesktop imports it safely into 'To triage' with no conflicts and exports a read-only `tasks-overview.md`."
-msgstr "Schreibe einfach eine Zeile in `inbox-tasks.md` (Nextcloud Notes). ADHDesktop importiert sie konfliktfrei nach „Sortieren“ und exportiert `tasks-overview.md` schreibgeschützt."
+msgid "Keep long lists out of sight; pick only 3–5 suggestions today."
+msgstr "Halte lange Listen aus dem Blick; wähle heute nur 3–5 Vorschläge."
 
 msgid "Keyboard settings tool not found for this desktop."
 msgstr "Tastatureinstellungen für diesen Desktop nicht gefunden."
@@ -530,6 +578,9 @@ msgstr "Letzte Synchronisation: nie"
 
 msgid "Last sync: {ts}"
 msgstr "Letzte Synchronisation: {ts}"
+
+msgid "Launch Meal, Break, or Quick Tidy in one click."
+msgstr "Starte Mahlzeit, Pause oder Kurz-Aufräumen mit einem Klick."
 
 msgid "Launch on session startup:"
 msgstr "Beim Anmelden starten:"
@@ -654,11 +705,17 @@ msgstr "Hinweis: Der Daemon läuft noch nicht."
 msgid "OFF"
 msgstr "AUS"
 
+msgid "OK"
+msgstr "OK"
+
 msgid "ON"
 msgstr "AN"
 
 msgid "Off-screen time"
 msgstr "Zeit abseits des Bildschirms"
+
+msgid "One-line bar to park ideas, save for tomorrow, or handle urgencies."
+msgstr "1-Zeilen-Leiste: Ideen parken, für morgen speichern oder Dringendes starten."
 
 msgid "One-time grace"
 msgstr "Einmalige Gnadenfrist"
@@ -674,6 +731,9 @@ msgstr "Einstellungen & Übersicht öffnen"
 
 msgid "Open Sas"
 msgstr "Schleuse öffnen"
+
+msgid "Open a short guided try for this feature"
+msgstr "Kurzen geführten Test öffnen"
 
 msgid "Open idea parking"
 msgstr "Ideenparkplatz öffnen"
@@ -698,6 +758,9 @@ msgstr "Übergangsschleuse öffnen"
 
 msgid "Open the evening micro-recap (30 s)"
 msgstr "Abend-Rückblick (30 s) öffnen"
+
+msgid "Open the file\nWrite the outline\nSend a quick check"
+msgstr "Datei öffnen\nGliederung schreiben\nKurze Rückmeldung senden"
 
 msgid "Open this URL manually: {url}"
 msgstr "Öffne diese URL manuell: {url}"
@@ -774,6 +837,9 @@ msgstr "Einstellungen & Übersicht…"
 msgid "Preferences window opened."
 msgstr "Einstellungsfenster geöffnet."
 
+msgid "Prefilled routines and chores that never pile up overdue."
+msgstr "Vorlagen und Routinen, die nie überfällig auflaufen."
+
 msgid "Prepare your stopping point."
 msgstr "Bereite deinen Stopppunkt vor."
 
@@ -834,6 +900,12 @@ msgstr "tasks-overview.md jetzt neu erstellen"
 msgid "Repeating chores pile up into guilt-inducing 'overdue' lists, and breaking down recurring work each time drains initiation energy."
 msgstr "Wiederkehrende Aufgaben türmen sich zu belastenden „Überfällig“-Listen auf, und sie jedes Mal neu aufzuteilen kostet Startenergie."
 
+msgid "Reset onboarding (or full fresh install with --full)"
+msgstr "Entdeckung zurücksetzen (oder Komplett-Reset mit --full)"
+
+msgid "Restart Day 1 onboarding?"
+msgstr "Tag-1-Einführung neu starten?"
+
 msgid "Resume"
 msgstr "Wiederaufnahme"
 
@@ -879,6 +951,12 @@ msgstr "Offene Notizen und Eingang prüfen"
 msgid "Schedule a local quick break without editing Nextcloud"
 msgstr "Lokale Kurzpause ohne Nextcloud planen"
 
+msgid "See only the current step in the tray — hide the rest."
+msgstr "Zeige im Tray nur den aktuellen Schritt — blende den Rest aus."
+
+msgid "Seeded {n} demo task log(s) (total: {tot}/3)."
+msgstr "{n} Demo-Log(s) ergänzt (gesamt: {tot}/3)."
+
 msgid "Seeing 40 tasks at once paralyzes decisions. Separating the backlog (external memory) from today's menu (3 to 5 tasks) cuts mental load."
 msgstr "40 Aufgaben gleichzeitig blockieren Entscheidungen. Den Speicher (externes Gedächtnis) vom Tagesmenü (3–5 Aufgaben) zu trennen entlastet."
 
@@ -890,6 +968,9 @@ msgstr "Server-URL, Benutzername und App-Passwort sind erforderlich."
 
 msgid "Settings saved (config.toml mode 600) and applied."
 msgstr "Einstellungen gespeichert (config.toml Modus 600) und angewandt."
+
+msgid "Shortcut copied"
+msgstr "Kürzel kopiert"
 
 msgid "Show countdown horizon (h):"
 msgstr "Countdown-Horizont (Std.):"
@@ -911,6 +992,12 @@ msgstr "Tagesplan-Copilot simulieren"
 
 msgid "Simulate Tunnel, 5m, Urgent, Calibration & Recap"
 msgstr "Tunnel, 5m, Dringend, Kalibrierung & Rückblick simulieren"
+
+msgid "Simulated +{d} day(s) → {date} (active day #{n})."
+msgstr "+{d} Tag(e) simuliert → {date} (aktiver Tag #{n})."
+
+msgid "Skip interactive confirmation"
+msgstr "Interaktive Bestätigung überspringen"
 
 msgid "Snooze (+15 min)"
 msgstr "Verschieben (+15 Min.)"
@@ -938,6 +1025,9 @@ msgstr "Start"
 
 msgid "Start a bounded routine (e.g. meal, break, tidy)"
 msgstr "Begrenzte Routine starten (z. B. Essen, Pause, Aufräumen)"
+
+msgid "Start a dreaded task with zero pressure: 5 min, then decide."
+msgstr "Starte eine schwere Aufgabe ohne Druck: 5 Min., dann entscheiden."
 
 msgid "Start a quick task timer"
 msgstr "Schnellen Aufgaben-Timer starten"
@@ -1020,23 +1110,20 @@ msgstr "Aufgabentitel"
 msgid "Template"
 msgstr "Vorlage"
 
-msgid "Templates pre-fill theme, duration, and 3 micro-steps. Recurrences never create duplicates and restart from the date you actually finished them."
-msgstr "Vorlagen füllen Thema, Dauer und 3 Mikroschritte vor. Wiederholungen vermeiden Duplikate und zählen ab dem echten Abschlussdatum."
-
 msgid "Test (3 s)"
 msgstr "Testen (3 s)"
 
 msgid "Test CalDAV connection"
 msgstr "CalDAV-Verbindung testen"
 
+msgid "Test progressive discovery delays live"
+msgstr "Entdeckungs-Verzögerungen live testen"
+
 msgid "Testing CalDAV connection…"
 msgstr "CalDAV-Verbindung wird getestet…"
 
 msgid "Text/Markdown editor:"
 msgstr "Text-/Markdown-Editor:"
-
-msgid "The 'Just 5 min' button starts a low-friction contract without changing the task estimate. After 5 minutes, a calm notification lets you continue — and with no click, the timer keeps going silently."
-msgstr "„Nur 5 Min.“ startet ein kleines Versprechen ohne die Schätzung zu ändern. Nach 5 Min. bietet eine ruhige Meldung das Weitermachen — ohne Klick läuft es leise weiter."
 
 msgid "The ADHDesktop daemon does not appear to be running (socket not found)."
 msgstr "Der ADHDesktop-Daemon scheint nicht zu laufen (Socket nicht gefunden)."
@@ -1083,6 +1170,9 @@ msgstr "Übergangsschleuse geöffnet."
 msgid "Transition Sas — ADHDesktop"
 msgstr "Übergangsschleuse — ADHDesktop"
 
+msgid "Transition Sas: park where you left off and switch calmly."
+msgstr "Übergangs-Sas: Stand notieren und ruhig wechseln."
+
 msgid "Transition buffer (min):"
 msgstr "Übergangspuffer (Min.):"
 
@@ -1097,6 +1187,12 @@ msgstr "Heute testen:"
 
 msgid "Tue"
 msgstr "Di"
+
+msgid "Turn off progressive features and replay the Day 1 onboarding"
+msgstr "Schaltet progressive Optionen aus und startet Tag-1-Einführung neu"
+
+msgid "Turn off progressive options and restart Day 1 onboarding"
+msgstr "Progressive Optionen ausschalten und Tag 1 neu starten"
 
 msgid "Unable to apply warm filter on {de} (check RGB gamma or display backend)."
 msgstr "Warmfilter auf {de} nicht anwendbar (RGB-Gamma oder Backend prüfen)."
@@ -1197,8 +1293,8 @@ msgstr "Arbeitsflächen-Isolation: {state}"
 msgid "Workspace isolation: {state}."
 msgstr "Arbeitsflächen-Isolation: {state}."
 
-msgid "Write 1 step per line. The tray shows only the active step (e.g. 1/4) with a '✅ Step done' button and syncs remaining steps back to the Backlog."
-msgstr "Schreibe 1 Schritt pro Zeile. Das Tray zeigt nur den aktiven Schritt (z. B. 1/4) mit „✅ Schritt erledigt“ und synchronisiert den Rest in den Speicher."
+msgid "Write a dreaded task, then click '🚀 Just 5 min'"
+msgstr "Aufgabe eintragen und auf '🚀 Nur 5 Min.' klicken"
 
 msgid "Write a short resume note"
 msgstr "Kurze Wiedereinstiegsnotiz schreiben"
@@ -1244,6 +1340,9 @@ msgstr "keine Aufgaben geplant"
 
 msgid "no upcoming deadlines"
 msgstr "keine baldigen Fristen"
+
+msgid "none"
+msgstr "keine"
 
 msgid "not enough short estimates"
 msgstr "zu wenige kurze Schätzungen"
@@ -1314,17 +1413,62 @@ msgstr "{summary} — Sitzung gesperrt. (Film-Modus / Schlummern beim Entsperren
 msgid "{total}/{total} steps completed — what would you like to do next?"
 msgstr "{total}/{total} Schritte erledigt — was möchtest du jetzt tun?"
 
+msgid "• A compact row appears in Day Plan and in the tray menu.\n• One click starts 🍽️ Meal (45m), ☕ Break (15m), or 🧹 Quick Tidy (20m).\n• Routines are excluded from focus calibration stats."
+msgstr "• Eine kompakte Leiste erscheint im Tagesplan und im Tray.\n• Ein Klick startet 🍽️ Mahlzeit (45m), ☕ Pause (15m) oder 🧹 Aufräumen (20m).\n• Routinen sind von Fokus-Statistiken ausgenommen."
+
+msgid "• Add a plain line to `inbox-tasks.md` in Nextcloud Notes.\n• ADHDesktop imports it safely into 'To triage' with no conflicts.\n• A read-only `tasks-overview.md` stays synced for mobile viewing."
+msgstr "• Schreibe eine Zeile in `inbox-tasks.md` in Nextcloud Notes.\n• ADHDesktop importiert sie konfliktfrei nach 'Zu sortieren'.\n• `tasks-overview.md` bleibt schreibgeschützt synchronisiert."
+
+msgid "• Bind `adhdesktop capture` to a global keyboard shortcut.\n• Send an idea to parking, defer to tomorrow, or start an urgent block.\n• Urgent interrupts preview which lower-priority task shifts."
+msgstr "• Verknüpfe `adhdesktop capture` mit einem globalen Tastenkürzel.\n• Idee parken, auf morgen legen oder dringenden Block starten.\n• Dringende Unterbrechungen zeigen die Verschiebung vorab."
+
+msgid "• Click '🚀 Just 5 min' next to Start in Day Plan or Sas.\n• Your full task estimate stays untouched.\n• At T=0, a calm alert checks in — ignore it to keep flowing."
+msgstr "• Klicke auf '🚀 Nur 5 Min.' neben Start im Tagesplan oder Sas.\n• Deine gesamte Schätzung bleibt erhalten.\n• Bei T=0 meldet sich ein ruhiger Hinweis — ignoriere ihn für Flow."
+
+msgid "• Completed tasks log passively into `time_log.jsonl`.\n• After 3 comparable tasks, a median range (P25–P75) appears.\n• Click 'Apply' to use it, or ignore it completely."
+msgstr "• Erledigte Aufgaben landen passiv in `time_log.jsonl`.\n• Ab 3 vergleichbaren Aufgaben erscheint ein Bereich (P25–P75).\n• Klicke 'Übernehmen' oder ignoriere es einfach."
+
+msgid "• Offered quietly before your end-of-day break (never forces a popup).\n• Factual summary with zero scores or guilt.\n• Defer remaining tasks to tomorrow in 1 click."
+msgstr "• Ruhig vor der Abendpause angeboten (kein Zwangs-Popup).\n• Sachliche Übersicht ohne Punkte oder Schuldgefühl.\n• Offene Aufgaben mit 1 Klick auf morgen verschieben."
+
+msgid "• Store everything by theme (Work, Projects, Admin, Personal, Home).\n• Tag energy (🧠 fresh / ⚙️ autopilot) and optional dates.\n• Day Plan surfaces a calm filtered suggestion list."
+msgstr "• Sammle alles nach Thema (Arbeit, Projekte, Admin, Privat, Haushalt).\n• Markiere Energie (🧠 frisch / ⚙️ Autopilot) und optionale Daten.\n• Der Tagesplan zeigt eine kurze, gefilterte Vorschlagsliste."
+
+msgid "• Templates prefill theme, duration, and 3 micro-steps in 1 click.\n• Recurrences create at most one active copy (zero duplicates).\n• Next interval counts from the day you actually finish it."
+msgstr "• Vorlagen füllen Thema, Dauer und 3 Schritte mit 1 Klick aus.\n• Wiederholungen erzeugen höchstens eine aktive Kopie.\n• Das nächste Intervall startet ab dem echten Abschlussdatum."
+
+msgid "• Write 1 short step per line when adding a task.\n• The tray shows only step 1/N with a '✅ Step done' action.\n• Remaining steps sync back if you continue tomorrow."
+msgstr "• Schreibe 1 kurzen Schritt pro Zeile beim Anlegen.\n• Das Tray zeigt nur Schritt 1/N mit '✅ Schritt erledigt'.\n• Offene Schritte werden für morgen zurückgesynced."
+
 msgid "↩ Cancel Film"
 msgstr "↩ Film beenden"
 
 msgid "↩️ Parked for later today: {title}"
 msgstr "↩️ Für später heute geparkt: {title}"
 
+msgid "↩️ Turn off"
+msgstr "↩️ Deaktivieren"
+
+msgid "↺ Day 1"
+msgstr "↺ Tag 1"
+
 msgid "↺ Reset skipped"
 msgstr "↺ Übersprungene zurücksetzen"
 
+msgid "↺ Restart Day 1"
+msgstr "↺ Tag 1 neu starten"
+
+msgid "⌨️ Configure shortcut"
+msgstr "⌨️ Kürzel einrichten"
+
 msgid "⌨️ Open keyboard settings ({de})"
 msgstr "⌨️ Tastatureinstellungen öffnen ({de})"
+
+msgid "⏩ +1 d"
+msgstr "⏩ +1 T"
+
+msgid "⏩ +2 d"
+msgstr "⏩ +2 T"
 
 msgid "⏭️ Block finished (to continue): {title}"
 msgstr "⏭️ Block beendet (später weiter): {title}"
@@ -1347,8 +1491,17 @@ msgstr "▶ Weiter ({m}m)"
 msgid "▶ Continuing '{title}' ({m} min left)."
 msgstr "▶ Weiter mit „{title}“ ({m} Min. übrig)."
 
+msgid "▶ Guide"
+msgstr "▶ Anleitung"
+
 msgid "▶ Let's go: {title}"
 msgstr "▶ Los geht's: {title}"
+
+msgid "▶ Quick try (1 task)"
+msgstr "▶ Kurz testen (1 Aufgabe)"
+
+msgid "▶ Try now"
+msgstr "▶ Jetzt testen"
 
 msgid "☕ Break"
 msgstr "☕ Pause"
@@ -1361,6 +1514,15 @@ msgstr "☕ {m}-Min.-Puffer — danach: {title}"
 
 msgid "♻️ 1-click Templates & Singleton Recurrences"
 msgstr "♻️ 1-Klick-Vorlagen & Einzel-Wiederholungen"
+
+msgid "♻️ Open Templates"
+msgstr "♻️ Vorlagen öffnen"
+
+msgid "♻️ Templates ready — create a multi-step task in 1 click from the Templates tab."
+msgstr "♻️ Vorlagen bereit — Aufgabe mit 1 Klick im Tab Vorlagen erstellen."
+
+msgid "⚙️ Connect Nextcloud (optional)"
+msgstr "⚙️ Nextcloud verbinden (opt.)"
 
 msgid "⚠ Break '{summary}' at {time} (in {m} min, before estimated {task} min end)."
 msgstr "⚠ Pause „{summary}“ um {time} (in {m} Min., vor geschätztem Ende nach {task} Min.)."
@@ -1388,6 +1550,9 @@ msgstr "⚡ Kurzpause (in 20 Min.)"
 
 msgid "⚡ Quick capture & Urgent interrupt"
 msgstr "⚡ Schnellerfassung & Dringende Unterbrechung"
+
+msgid "⚡ Quick capture ready — bind `adhdesktop capture` to a global shortcut."
+msgstr "⚡ Schnellerfassung bereit — `adhdesktop capture` einem Kürzel zuweisen."
 
 msgid "⚡ Quick capture…"
 msgstr "⚡ Schnellerfassung…"
@@ -1422,14 +1587,35 @@ msgstr "✓ Angemeldet als {user}. Konfiguration gespeichert (Modus 600)."
 msgid "✓ Daemon reloaded and sync triggered."
 msgstr "✓ Daemon neu geladen und Sync gestartet."
 
+msgid "✓ Got it"
+msgstr "✓ Verstanden"
+
 msgid "✕ Hidden"
 msgstr "✕ Ausgeblendet"
+
+msgid "✕ Not for me"
+msgstr "✕ Nichts für mich"
 
 msgid "✨ Discovery"
 msgstr "✨ Entdeckung"
 
+msgid "✨ Discovery ({on}/{total})"
+msgstr "✨ Entdeckung ({on}/{total})"
+
+msgid "✨ Discovery · Step {n}/9 — {title}"
+msgstr "✨ Entdeckung · Schritt {n}/9 — {title}"
+
+msgid "✨ Enable & try"
+msgstr "✨ Aktivieren & testen"
+
 msgid "✨ Enable all"
 msgstr "✨ Alle aktivieren"
+
+msgid "✨ Enabled! Try it right now."
+msgstr "✨ Aktiviert! Gleich testen."
+
+msgid "✨ Enabled! Try today: {tip}"
+msgstr "✨ Aktiviert! Heute testen: {tip}"
 
 msgid "✨ Ready"
 msgstr "✨ Bereit"
@@ -1448,6 +1634,9 @@ msgstr "🌅 30s-Rückblick"
 
 msgid "🌅 Evening micro-recap (30 s)"
 msgstr "🌅 Abend-Rückblick (30 s)"
+
+msgid "🌅 Evening recap ready — offered quietly before your end-of-day break."
+msgstr "🌅 Abendrückblick bereit — ruhig vor dem Feierabend angeboten."
 
 msgid "🌅 Evening recap…"
 msgstr "🌅 Abend-Rückblick…"
@@ -1470,8 +1659,29 @@ msgstr "🎬 Film-Modus"
 msgid "🎯 Essential"
 msgstr "🎯 Basis"
 
+msgid "🎯 Steps unfolded below — write 1 per line, then check '✅ Step done' from the tray."
+msgstr "🎯 Schritte unten geöffnet — 1 pro Zeile, dann '✅ Schritt erledigt' im Tray."
+
 msgid "🎯 Tunnel-mode subtasks"
 msgstr "🎯 Unteraufgaben im Tunnelmodus"
+
+msgid "👁️ Preview now"
+msgstr "👁️ Vorschau"
+
+msgid "👋 Welcome to ADHDesktop — the essentials in 20 s"
+msgstr "👋 Willkommen bei ADHDesktop — das Wichtigste in 20 s"
+
+msgid "💡 Dump tasks here — each morning, pick only 3 to 5 suggestions in the Day Plan."
+msgstr "💡 Aufgaben hier ablegen — morgens nur 3–5 Vorschläge im Tagesplan wählen."
+
+msgid "📂 Open folder"
+msgstr "📂 Ordner öffnen"
+
+msgid "📅 +2 d"
+msgstr "📅 +2 T"
+
+msgid "📅 +7 d"
+msgstr "📅 +7 T"
 
 msgid "📅 Defer remaining"
 msgstr "📅 Rest verschieben"
@@ -1481,6 +1691,9 @@ msgstr "📅 Auf morgen verschoben: {title}"
 
 msgid "📅 {n} task(s) deferred to tomorrow."
 msgstr "📅 {n} Aufgabe(n) auf morgen verschoben."
+
+msgid "📊 +3 logs"
+msgstr "📊 +3 Logs"
 
 msgid "📋 Copy"
 msgstr "📋 Kopieren"
@@ -1497,6 +1710,9 @@ msgstr "📋 Tagesplan öffnen"
 msgid "📏 Neutral time calibration"
 msgstr "📏 Neutrale Zeitkalibrierung"
 
+msgid "📏 Time calibration active ({n}/3 logged tasks — hints appear under Duration once ≥3)."
+msgstr "📏 Kalibrierung aktiv ({n}/3 Einträge — Hinweise ab ≥3 unter Dauer)."
+
 msgid "📝 Idea → idea parking"
 msgstr "📝 Idee → Ideenparkplatz"
 
@@ -1509,6 +1725,9 @@ msgstr "📝 Ideen"
 msgid "📥 Nextcloud Notes bridge (mobile / away)"
 msgstr "📥 Nextcloud-Notes-Brücke (mobil / unterwegs)"
 
+msgid "📥 Notes bridge ready — add a line in {path}"
+msgstr "📥 Notizen-Brücke bereit — Zeile in {path} hinzufügen"
+
 msgid "🔀 Open Sas"
 msgstr "🔀 Schleuse öffnen"
 
@@ -1520,6 +1739,9 @@ msgstr "🔁 1-Klick-Routinenleiste"
 
 msgid "🔁 Routines"
 msgstr "🔁 Routinen"
+
+msgid "🔁 Routines bar visible below (also in tray) — 1 click for Meal, Break, or Tidy."
+msgstr "🔁 Routinenleiste unten sichtbar (auch im Tray) — 1 Klick für Mahlzeit, Pause, Aufräumen."
 
 msgid "🔄 Sync"
 msgstr "🔄 Sync"
@@ -1536,6 +1758,15 @@ msgstr "🔒 Benötigt {dep}"
 msgid "🔔 Follow-up"
 msgstr "🔔 Nachfassen"
 
+msgid "🕒 Later"
+msgstr "🕒 Später"
+
+msgid "🕒 Not now"
+msgstr "🕒 Nicht jetzt"
+
+msgid "🕒 Tomorrow"
+msgstr "🕒 Morgen"
+
 msgid "🖥️ Workspace isolation"
 msgstr "🖥️ Arbeitsflächen-Isolation"
 
@@ -1545,11 +1776,20 @@ msgstr "🗂️ Speicher & Eingang{badge}…"
 msgid "🗂️ Backlog & Inbox…"
 msgstr "🗂️ Speicher & Eingang…"
 
+msgid "🗂️ Backlog ready — dump tasks there and pick 3–5 suggestions in Day Plan."
+msgstr "🗂️ Backlog bereit — sammeln und 3–5 Vorschläge im Tagesplan wählen."
+
+msgid "🗂️ Open Backlog"
+msgstr "🗂️ Backlog öffnen"
+
 msgid "🗂️ Task Backlog & Suggestions View"
 msgstr "🗂️ Aufgabenspeicher & Vorschläge"
 
 msgid "🚀 'Just 5 min' Ignition"
 msgstr "🚀 Startimpuls „Nur 5 Min.“"
+
+msgid "🚀 'Just 5 min' ready — enter a task below and click the highlighted button."
+msgstr "🚀 'Nur 5 Min.' bereit — Aufgabe eingeben und markierte Taste klicken."
 
 msgid "🚀 Focus Pack"
 msgstr "🚀 Fokus-Paket"
@@ -1559,6 +1799,9 @@ msgstr "🚀 Startimpuls {m} Min.: {title}"
 
 msgid "🚀 {m} min spent on '{title}' — you're rolling!"
 msgstr "🚀 {m} Min. an „{title}“ — du bist drin!"
+
+msgid "🧪 Delay test"
+msgstr "🧪 Zeittest"
 
 msgid "🧹 Clear inbox-tasks.md"
 msgstr "🧹 inbox-tasks.md leeren"

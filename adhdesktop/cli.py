@@ -7,11 +7,17 @@ import json
 import sys
 
 from adhdesktop.config import (
+    DEFAULT_CACHE_DIR,
+    DEFAULT_CONFIG_DIR,
     DEFAULT_CONFIG_PATH,
+    DEFAULT_DATA_DIR,
+    DISCOVERY_STATE_PATH,
     TIME_LOG_PATH,
     ensure_default_config,
     load_config,
     migrate_legacy_paths,
+    reset_discovery_only,
+    reset_full_with_backup,
     save_config,
     server_url_from_caldav,
 )
@@ -210,6 +216,13 @@ def build_parser() -> argparse.ArgumentParser:
         ],
     )
     sub.add_parser("export-overview", help=_("Regenerate tasks-overview.md now"))
+    sub.add_parser("reset-discovery", help=_("Turn off progressive options and restart Day 1 onboarding"))
+    p_reset = sub.add_parser("reset", help=_("Reset onboarding (or full fresh install with --full)"))
+    p_reset.add_argument("--full", action="store_true", help=_("Back up and reset config, data, and cache to a fresh install"))
+    p_reset.add_argument("--yes", "-y", action="store_true", help=_("Skip interactive confirmation"))
+    p_dsim = sub.add_parser("discovery-sim", help=_("Test progressive discovery delays live"))
+    p_dsim.add_argument("action", choices=["status", "+1d", "+2d", "+7d", "advance", "seed-logs", "bar", "reset"])
+    p_dsim.add_argument("value", nargs="?", default=None, help=_("Days for 'advance', or 'on'/'off' for 'bar'"))
 
     sub.add_parser("sync", help=_("Trigger CalDAV sync now"))
     sub.add_parser("open-parking", help=_("Open your idea parking file"))
@@ -269,6 +282,63 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "login":
         return _cmd_login(args)
+    if args.command == "reset-discovery" or (args.command == "reset" and not args.full):
+        try:
+            resp = send_command("reset_discovery")
+            print(resp.get("message", _("Discovery reset to Day 1.")))
+            return 0 if resp.get("ok") else 1
+        except ConnectionError:
+            reset_discovery_only(DEFAULT_CONFIG_PATH, DISCOVERY_STATE_PATH)
+            print(_("Discovery reset to Day 1 (daemon stopped — start it to see the Day 1 welcome)."))
+            return 0
+    if args.command == "reset" and args.full:
+        if not args.yes:
+            reply = input(
+                _("Back up and reset ALL ADHDesktop config, tasks, logs, and cache to a fresh install? [y/N] ")
+            ).strip().lower()
+            if reply not in ("y", "yes", "o", "oui"):
+                print(_("Canceled."))
+                return 0
+        try:
+            resp = send_command("reset_full")
+            print(resp.get("message", _("Full reset complete.")))
+            return 0 if resp.get("ok") else 1
+        except ConnectionError:
+            backup_dir = reset_full_with_backup(DEFAULT_CONFIG_DIR, DEFAULT_DATA_DIR, DEFAULT_CACHE_DIR)
+            print(_("Full reset complete. Previous files backed up to: {path}").format(path=backup_dir))
+            return 0
+    if args.command == "discovery-sim":
+        payload: dict = {"action": args.action}
+        if args.action in ("+1d", "+2d", "+7d"):
+            payload = {"action": "advance", "days": int(args.action[1:-1])}
+        elif args.action == "advance":
+            payload = {"action": "advance", "days": int(args.value or 2)}
+        elif args.action == "seed-logs":
+            payload = {"action": "seed_logs"}
+        elif args.action == "bar":
+            payload = {"action": "bar", "enabled": (args.value or "on").lower() in ("on", "1", "true", "yes")}
+        try:
+            resp = send_command("discovery_sim", payload)
+        except ConnectionError as exc:
+            print(_("Error: {error}").format(error=exc), file=sys.stderr)
+            return 1
+        if args.action == "status" and resp.get("ok"):
+            s = resp.get("summary", {})
+            print(
+                _("Active day #{d} · effective date {dt} (offset +{off}d) · {on}/{tot} enabled · {logs}/3 logs · next: {nxt}").format(
+                    d=s.get("active_days_count", 0),
+                    dt=s.get("effective_date", ""),
+                    off=s.get("simulated_day_offset", 0),
+                    on=s.get("enabled_count", 0),
+                    tot=s.get("total_count", 9),
+                    logs=s.get("completed_logs", 0),
+                    nxt=resp.get("next_offer") or _("none"),
+                )
+            )
+            return 0
+        if resp.get("message"):
+            print(resp["message"])
+        return 0 if resp.get("ok") else 1
 
     try:
         if args.command == "status":
