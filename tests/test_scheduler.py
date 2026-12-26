@@ -173,7 +173,8 @@ def test_quick_cutoff_survives_caldav_sync_and_sync_error_exposed():
     base, _, _, backend, sched = _make_setup()
     ok, msg = sched.add_quick_cutoff(in_minutes=15, duration_minutes=20, now=base)
     assert ok
-    assert "18:15" in msg
+    expected_hhmm = (base + timedelta(minutes=15)).astimezone().strftime("%H:%M")
+    assert expected_hhmm in msg
 
     # Une synchro CalDAV ne doit pas écraser la coupure rapide locale
     sched.set_events([], base + timedelta(minutes=1))
