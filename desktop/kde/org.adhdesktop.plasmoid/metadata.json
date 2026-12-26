@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "ADHDesktop Contributors"
+      }
+    ],
+    "Category": "System Information",
+    "Description": "ADHD-friendly focus blocks, breaks, and day-plan companion for KDE Plasma",
+    "Icon": "preferences-system-time",
+    "Id": "org.adhdesktop.plasmoid",
+    "License": "GPL-3.0-or-later",
+    "Name": "ADHDesktop",
+    "Version": "1.0.0",
+    "Website": "https://github.com/adhdesktop/adhdesktop"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

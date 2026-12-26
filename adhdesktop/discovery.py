@@ -1,0 +1,458 @@
+"""Progressive 'Guided Discovery' system (9 unified steps) — pure Python."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from datetime import date, datetime, timedelta
+import json
+import logging
+import os
+from pathlib import Path
+import tempfile
+from typing import Callable
+
+from adhdesktop.config import DISCOVERY_STATE_PATH, FeaturesConfig
+from adhdesktop.i18n import _
+
+logger = logging.getLogger(__name__)
+
+MIN_DAYS_BETWEEN_PROMPTS = 2
+DEFAULT_SNOOZE_DAYS = 4
+
+FEATURE_PACKS: dict[str, dict[str, bool]] = {
+    "essential": {
+        "ignition_5min": False,
+        "subtasks_tunnel": False,
+        "quick_capture": False,
+        "reservoir": False,
+        "notes_bridge": False,
+        "templates_recurrences": False,
+        "routines_bar": False,
+        "evening_recap": False,
+        "time_calibration": False,
+        "guided_discovery": True,
+    },
+    "focus": {
+        "ignition_5min": True,
+        "subtasks_tunnel": True,
+        "quick_capture": True,
+        "reservoir": False,
+        "notes_bridge": False,
+        "templates_recurrences": False,
+        "routines_bar": False,
+        "evening_recap": False,
+        "time_calibration": False,
+        "guided_discovery": True,
+    },
+    "all": {
+        "ignition_5min": True,
+        "subtasks_tunnel": True,
+        "quick_capture": True,
+        "reservoir": True,
+        "notes_bridge": True,
+        "templates_recurrences": True,
+        "routines_bar": True,
+        "evening_recap": True,
+        "time_calibration": True,
+        "guided_discovery": True,
+    },
+}
+
+
+@dataclass(frozen=True)
+class DiscoveryStep:
+    feature_key: str
+    title_msg: str
+    order: int
+    min_active_days_before_offer: int
+    requires: tuple[str, ...]
+    why_adhd_msg: str
+    how_it_works_msg: str
+    try_today_tip_msg: str
+    min_completed_logs_for_early_offer: int | None = None
+
+    @property
+    def title(self) -> str:
+        return _(self.title_msg)
+
+    @property
+    def why_adhd(self) -> str:
+        return _(self.why_adhd_msg)
+
+    @property
+    def how_it_works(self) -> str:
+        return _(self.how_it_works_msg)
+
+    @property
+    def try_today_tip(self) -> str:
+        return _(self.try_today_tip_msg)
+
+
+def _N(text: str) -> str:
+    """No-op marker for static translatable messages extracted by gettext."""
+    return text
+
+
+DISCOVERY_STEPS: tuple[DiscoveryStep, ...] = (
+    DiscoveryStep(
+        feature_key="ignition_5min",
+        title_msg=_N("🚀 'Just 5 min' Ignition"),
+        order=1,
+        min_active_days_before_offer=1,
+        requires=(),
+        why_adhd_msg=_N(
+            "The hardest part is rarely working for 45 minutes — it is getting through the first 2 minutes. "
+            "Committing to a tiny block lowers avoidance."
+        ),
+        how_it_works_msg=_N(
+            "The 'Just 5 min' button starts a low-friction contract without changing the task estimate. "
+            "After 5 minutes, a calm notification lets you continue — and with no click, the timer keeps going silently."
+        ),
+        try_today_tip_msg=_N("Start the task you resist most with '🚀 Just 5 min'."),
+    ),
+    DiscoveryStep(
+        feature_key="subtasks_tunnel",
+        title_msg=_N("🎯 Tunnel-mode subtasks"),
+        order=2,
+        min_active_days_before_offer=2,
+        requires=(),
+        why_adhd_msg=_N(
+            "An oversized task feels vague and blocks action. Showing only the current micro-step "
+            "keeps you from scattering attention across everything else."
+        ),
+        how_it_works_msg=_N(
+            "Write 1 step per line. The tray shows only the active step (e.g. 1/4) with a "
+            "'✅ Step done' button and syncs remaining steps back to the Backlog."
+        ),
+        try_today_tip_msg=_N("Break your next task into 3 simple lines and check the first one from the tray."),
+    ),
+    DiscoveryStep(
+        feature_key="quick_capture",
+        title_msg=_N("⚡ Quick capture & Urgent interrupt"),
+        order=3,
+        min_active_days_before_offer=3,
+        requires=(),
+        why_adhd_msg=_N(
+            "An idea or interruption during deep focus derails everything if you have to click through "
+            "multiple windows to jot it down or reschedule your day."
+        ),
+        how_it_works_msg=_N(
+            "A 1-line bar (bindable to a desktop shortcut: `adhdesktop capture` or `adhdesktop urgent`) "
+            "sends an idea to your idea parking file, saves for tomorrow, or inserts an urgent interrupt with an impact preview."
+        ),
+        try_today_tip_msg=_N("Bind `adhdesktop capture` to a keyboard shortcut in Preferences → Planning & Contexts."),
+    ),
+    DiscoveryStep(
+        feature_key="reservoir",
+        title_msg=_N("🗂️ Task Backlog & Suggestions View"),
+        order=4,
+        min_active_days_before_offer=4,
+        requires=(),
+        why_adhd_msg=_N(
+            "Seeing 40 tasks at once paralyzes decisions. Separating the backlog (external memory) "
+            "from today's menu (3 to 5 tasks) cuts mental load."
+        ),
+        how_it_works_msg=_N(
+            "Dump everything into the Backlog by theme (Work, Projects, Admin, Personal, Home) "
+            "with energy 🧠/⚙️ and optional dates; the Day Plan offers a short filtered suggestion list."
+        ),
+        try_today_tip_msg=_N("Add 2 non-today tasks to the Backlog, then pull 1 in via '+ Today'."),
+    ),
+    DiscoveryStep(
+        feature_key="notes_bridge",
+        title_msg=_N("📥 Nextcloud Notes bridge (mobile / away)"),
+        order=5,
+        min_active_days_before_offer=6,
+        requires=("reservoir",),
+        why_adhd_msg=_N(
+            "An idea that pops up away from your computer gets lost if it waits until evening "
+            "or requires a clunky mobile app."
+        ),
+        how_it_works_msg=_N(
+            "Just write a line in `inbox-tasks.md` (Nextcloud Notes). ADHDesktop imports it safely "
+            "into 'To triage' with no conflicts and exports a read-only `tasks-overview.md`."
+        ),
+        try_today_tip_msg=_N("Write a test line in `Notes/Tasks/inbox-tasks.md` and click 'Sync'."),
+    ),
+    DiscoveryStep(
+        feature_key="templates_recurrences",
+        title_msg=_N("♻️ 1-click Templates & Singleton Recurrences"),
+        order=6,
+        min_active_days_before_offer=7,
+        requires=("reservoir",),
+        why_adhd_msg=_N(
+            "Repeating chores pile up into guilt-inducing 'overdue' lists, and breaking down "
+            "recurring work each time drains initiation energy."
+        ),
+        how_it_works_msg=_N(
+            "Templates pre-fill theme, duration, and 3 micro-steps. Recurrences never create "
+            "duplicates and restart from the date you actually finished them."
+        ),
+        try_today_tip_msg=_N("Create a task in 1 click from 'Deep Work Session' in the Templates tab."),
+    ),
+    DiscoveryStep(
+        feature_key="routines_bar",
+        title_msg=_N("🔁 1-click Routines Bar"),
+        order=7,
+        min_active_days_before_offer=8,
+        requires=(),
+        why_adhd_msg=_N(
+            "Eating, resting, or tidying often get skipped during hyperfocus when you have "
+            "to type a title and pick a duration."
+        ),
+        how_it_works_msg=_N(
+            "A compact bar in the Day Plan (and a tray submenu) starts 🍽️ Meal (45m), "
+            "☕ Break (15m), or 🧹 Quick Tidy (20m) in a single click."
+        ),
+        try_today_tip_msg=_N("Click '☕ Break (15m)' after your next focus block."),
+    ),
+    DiscoveryStep(
+        feature_key="evening_recap",
+        title_msg=_N("🌅 Evening micro-recap (30 s)"),
+        order=8,
+        min_active_days_before_offer=9,
+        requires=(),
+        why_adhd_msg=_N(
+            "Stopping without parking unfinished items leaves open loops in your head "
+            "that make it hard to unwind in the evening."
+        ),
+        how_it_works_msg=_N(
+            "Before your end-of-day break, a quiet notification offers a factual summary "
+            "(no scores), 1-click defer to tomorrow, and a quick line to your idea parking file."
+        ),
+        try_today_tip_msg=_N("Open '🌅 Evening recap…' from the tray before your evening break."),
+    ),
+    DiscoveryStep(
+        feature_key="time_calibration",
+        title_msg=_N("📏 Neutral time calibration"),
+        order=9,
+        min_active_days_before_offer=5,
+        requires=(),
+        why_adhd_msg=_N(
+            "Time blindness makes estimates tricky. Hints grounded in your own real durations "
+            "replace guesswork without ever judging you."
+        ),
+        how_it_works_msg=_N(
+            "ADHDesktop passively records completed task durations in `time_log.jsonl` and shows "
+            "a median range (P25–P75) per theme after 3 comparable samples."
+        ),
+        try_today_tip_msg=_N("Run `adhdesktop stats` or watch the subtle hint under the duration when adding a task."),
+        min_completed_logs_for_early_offer=3,
+    ),
+)
+
+
+@dataclass
+class DiscoveryState:
+    active_days: list[str] = field(default_factory=list)
+    dismissed_features: list[str] = field(default_factory=list)
+    snoozed_until: dict[str, str] = field(default_factory=dict)
+    last_prompted_date: str | None = None
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "DiscoveryState":
+        return cls(
+            active_days=sorted({str(d) for d in data.get("active_days", []) if d}),
+            dismissed_features=sorted({str(f) for f in data.get("dismissed_features", []) if f}),
+            snoozed_until={str(k): str(v) for k, v in (data.get("snoozed_until") or {}).items() if v},
+            last_prompted_date=str(data["last_prompted_date"]) if data.get("last_prompted_date") else None,
+        )
+
+
+def save_discovery_state(state: DiscoveryState, path: Path = DISCOVERY_STATE_PATH) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".discovery-", suffix=".json.tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(state.to_dict(), fh, ensure_ascii=False, indent=2)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+    return path
+
+
+def load_discovery_state(path: Path = DISCOVERY_STATE_PATH) -> DiscoveryState:
+    if not path.exists():
+        return DiscoveryState()
+    try:
+        return DiscoveryState.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    except Exception as exc:
+        logger.warning("Unable to read discovery_state.json (%s): %s", path, exc)
+        return DiscoveryState()
+
+
+def _parse_iso_date(raw: str | None) -> date | None:
+    if not raw:
+        return None
+    try:
+        return date.fromisoformat(raw[:10])
+    except ValueError:
+        return None
+
+
+def _is_step_eligible_by_usage(step: DiscoveryStep, active_count: int, completed_logs: int) -> bool:
+    if step.min_completed_logs_for_early_offer is not None and completed_logs >= step.min_completed_logs_for_early_offer:
+        return True
+    return active_count >= step.min_active_days_before_offer
+
+
+class DiscoveryEngine:
+    """Orchestrates progressive feature discovery without nagging."""
+
+    def __init__(
+        self,
+        state: DiscoveryState | None = None,
+        state_path: Path | None = None,
+        steps: tuple[DiscoveryStep, ...] = DISCOVERY_STEPS,
+        wall_clock: Callable[[], datetime] | None = None,
+    ) -> None:
+        self.state = state if state is not None else DiscoveryState()
+        self.state_path = state_path
+        self.steps = tuple(sorted(steps, key=lambda s: s.order))
+        self.wall_clock = wall_clock or (lambda: datetime.now().astimezone())
+
+    def _today(self, now: datetime | None = None) -> date:
+        return (now or self.wall_clock()).date()
+
+    def _persist(self) -> None:
+        if self.state_path is not None:
+            save_discovery_state(self.state, self.state_path)
+
+    def record_active_day(self, now: datetime | None = None) -> bool:
+        today_str = self._today(now).isoformat()
+        if today_str in self.state.active_days:
+            return False
+        self.state.active_days.append(today_str)
+        self.state.active_days.sort()
+        self._persist()
+        return True
+
+    def get_next_offer(
+        self,
+        features: FeaturesConfig,
+        now: datetime | None = None,
+        suppressed: bool = False,
+        completed_logs: int = 0,
+    ) -> DiscoveryStep | None:
+        """Return at most one eligible step while respecting anti-nag cooldown."""
+        if not features.guided_discovery or suppressed:
+            return None
+        today = self._today(now)
+
+        last_dt = _parse_iso_date(self.state.last_prompted_date)
+        if last_dt is not None and (today - last_dt).days < MIN_DAYS_BETWEEN_PROMPTS:
+            return None
+
+        active_count = len(self.state.active_days)
+        for step in self.steps:
+            if bool(getattr(features, step.feature_key, False)):
+                continue
+            if step.feature_key in self.state.dismissed_features:
+                continue
+            if any(not bool(getattr(features, req, False)) for req in step.requires):
+                continue
+            if not _is_step_eligible_by_usage(step, active_count, completed_logs):
+                continue
+            snooze_dt = _parse_iso_date(self.state.snoozed_until.get(step.feature_key))
+            if snooze_dt is not None and snooze_dt > today:
+                continue
+            return step
+        return None
+
+    def snooze_feature(
+        self,
+        feature_key: str,
+        days: int = DEFAULT_SNOOZE_DAYS,
+        now: datetime | None = None,
+    ) -> None:
+        today = self._today(now)
+        self.state.snoozed_until[feature_key] = (today + timedelta(days=max(1, int(days)))).isoformat()
+        self.state.last_prompted_date = today.isoformat()
+        self._persist()
+
+    def dismiss_feature(self, feature_key: str, now: datetime | None = None) -> None:
+        today = self._today(now)
+        if feature_key not in self.state.dismissed_features:
+            self.state.dismissed_features.append(feature_key)
+            self.state.dismissed_features.sort()
+        self.state.snoozed_until.pop(feature_key, None)
+        self.state.last_prompted_date = today.isoformat()
+        self._persist()
+
+    def mark_activated(self, feature_key: str, now: datetime | None = None) -> None:
+        today = self._today(now)
+        self.state.dismissed_features = [f for f in self.state.dismissed_features if f != feature_key]
+        self.state.snoozed_until.pop(feature_key, None)
+        self.state.last_prompted_date = today.isoformat()
+        self._persist()
+
+    def reset_dismissed_and_snoozes(self) -> None:
+        """Clear dismissed and snoozed features so they can be rediscovered."""
+        self.state.dismissed_features = []
+        self.state.snoozed_until = {}
+        self.state.last_prompted_date = None
+        self._persist()
+
+    def get_progress_summary(
+        self,
+        features: FeaturesConfig,
+        now: datetime | None = None,
+        completed_logs: int = 0,
+    ) -> dict:
+        rows = self.list_steps_status(features, now=now, completed_logs=completed_logs)
+        enabled_count = sum(1 for r in rows if r["enabled"])
+        has_skipped = bool(self.state.dismissed_features or self.state.snoozed_until)
+        return {
+            "enabled_count": enabled_count,
+            "total_count": len(rows),
+            "active_days_count": len(self.state.active_days),
+            "completed_logs": int(completed_logs),
+            "has_skipped": has_skipped,
+            "next_offer": self.get_next_offer(features, now=now, completed_logs=completed_logs),
+            "steps": rows,
+        }
+
+    def list_steps_status(
+        self,
+        features: FeaturesConfig,
+        now: datetime | None = None,
+        completed_logs: int = 0,
+    ) -> list[dict]:
+        today = self._today(now)
+        active_count = len(self.state.active_days)
+        rows: list[dict] = []
+        for step in self.steps:
+            enabled = bool(getattr(features, step.feature_key, False))
+            dismissed = step.feature_key in self.state.dismissed_features
+            snooze_raw = self.state.snoozed_until.get(step.feature_key)
+            snooze_dt = _parse_iso_date(snooze_raw)
+            snoozed = snooze_dt is not None and snooze_dt > today
+            req_ok = all(bool(getattr(features, req, False)) for req in step.requires)
+            usage_ok = _is_step_eligible_by_usage(step, active_count, completed_logs)
+
+            if enabled:
+                status = "active"
+            elif dismissed:
+                status = "dismissed"
+            elif snoozed:
+                status = "snoozed"
+            elif req_ok and usage_ok:
+                status = "ready"
+            else:
+                status = "locked"
+
+            rows.append(
+                {
+                    "step": step,
+                    "enabled": enabled,
+                    "status": status,
+                    "snoozed_until": snooze_raw if snoozed else None,
+                    "days_remaining": 0 if usage_ok else max(0, step.min_active_days_before_offer - active_count),
+                }
+            )
+        return rows

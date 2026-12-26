@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Validate and compile gettext catalogs
+        run: python scripts/compile_locales.py --check
+
+      - name: Check Python syntax
+        run: python -m py_compile adhdesktop/*.py tests/*.py scripts/compile_locales.py
+
+      - name: Run unit tests
+        run: python -m pytest -v
+
+      - name: Run headless simulations
+        run: |
+          adhdesktop simulate --fast
+          adhdesktop simulate --day-plan --fast
+          adhdesktop simulate --phase2 --fast
+          adhdesktop simulate --phase3 --fast
+
+      - name: Validate JSON, XML, and desktop files
+        run: |
+          python -m json.tool desktop/gnome/adhdesktop@adhdesktop.org/metadata.json > /dev/null
+          python -m json.tool desktop/kde/org.adhdesktop.plasmoid/metadata.json > /dev/null
+          python -c "import xml.etree.ElementTree as ET; ET.parse('desktop/org.adhdesktop.ADHDesktop.metainfo.xml')"
+
+      - name: Check JS syntax (GNOME extension)
+        if: matrix.python-version == '3.12'
+        run: |
+          if command -v node >/dev/null 2>&1; then
+            node --input-type=module --check < desktop/gnome/adhdesktop@adhdesktop.org/extension.js
+          fi
+
+      - name: Anti-leak check
+        run: |
+          ! grep -rnI -E "imrcloud|killersky4|Documents/Perso|Coupure Oma" adhdesktop/ tests/ desktop/ scripts/ README* ARCHITECTURE.md pyproject.toml

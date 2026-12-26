@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.adhdesktop.ADHDesktop</id>
+  <name>ADHDesktop</name>
+  <summary>ADHD-friendly focus blocks, breaks, and day planning for Linux</summary>
+  <summary xml:lang="fr">Blocs de focus, coupures douces et plan du jour adaptés au TDAH sous Linux</summary>
+  <summary xml:lang="it">Blocchi di focus, pause dolci e piano del giorno pensati per l'ADHD su Linux</summary>
+  <summary xml:lang="es">Bloques de enfoque, pausas suaves y plan diario adaptados al TDAH en Linux</summary>
+  <summary xml:lang="de">ADHS-freundliche Fokusblöcke, Pausen und Tagesplanung für Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      ADHDesktop is a lightweight, calm Linux desktop companion designed for ADHD brains.
+      It protects breaks and evenings, helps you start tasks gently ("Just 5 min"), splits
+      work into tunnel-mode micro-steps, and offers progressive discovery without overwhelming you.
+    </p>
+    <p>
+      Works across Cinnamon, GNOME, and KDE Plasma (X11 and Wayland), with optional Nextcloud
+      Calendar and Notes integration.
+    </p>
+    <p xml:lang="fr">
+      ADHDesktop est un compagnon léger et sobre pour Linux pensé pour les profils TDAH.
+      Il protège vos pauses et soirées, facilite le démarrage (« Juste 5 min »), découpe les
+      tâches en micro-étapes mode tunnel et active ses options progressivement.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.adhdesktop.ADHDesktop.desktop</launchable>
+  <url type="homepage">https://github.com/adhdesktop/adhdesktop</url>
+  <url type="bugtracker">https://github.com/adhdesktop/adhdesktop/issues</url>
+  <developer id="org.adhdesktop">
+    <name>ADHDesktop Contributors</name>
+  </developer>
+  <provides>
+    <binary>adhdesktop</binary>
+    <binary>adhdesktop-daemon</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Office</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>First public release with Cinnamon, GNOME, and KDE Plasma support and 5 languages (en, fr, it, es, de).</p>
+      </description>
+    </release>
+  </releases>
+</component>

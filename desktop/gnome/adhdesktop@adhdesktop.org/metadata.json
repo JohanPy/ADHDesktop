@@ -1,0 +1,8 @@
+{
+  "name": "ADHDesktop",
+  "description": "Calm top-bar indicator and quick actions for ADHDesktop (focus blocks, breaks, Transition Sas, and quick capture).",
+  "uuid": "adhdesktop@adhdesktop.org",
+  "shell-version": ["45", "46", "47", "48"],
+  "url": "https://github.com/adhdesktop/adhdesktop",
+  "version": 1
+}

@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ADHDesktop
+GenericName=Focus & Break Companion
+GenericName[fr]=Compagnon focus & coupures
+GenericName[it]=Compagno focus e pause
+GenericName[es]=Asistente de enfoque y pausas
+GenericName[de]=Fokus- & Pausenbegleiter
+Comment=ADHD-friendly focus blocks, breaks, and day planning for Linux desktops
+Comment[fr]=Blocs de focus, coupures douces et plan du jour adaptés au TDAH sous Linux
+Comment[it]=Blocchi di focus, pause dolci e piano del giorno pensati per l'ADHD su Linux
+Comment[es]=Bloques de enfoque, pausas suaves y plan diario adaptados al TDAH en Linux
+Comment[de]=ADHS-freundliche Fokusblöcke, Pausen und Tagesplanung für Linux-Desktops
+Exec=adhdesktop-daemon
+TryExec=adhdesktop-daemon
+Icon=org.adhdesktop.ADHDesktop
+Terminal=false
+Categories=Utility;Office;Calendar;
+Keywords=ADHD;focus;timer;breaks;productivity;day-plan;nextcloud;caldav;
+Keywords[fr]=TDAH;focus;minuteur;pauses;coupures;productivité;nextcloud;caldav;
+Keywords[it]=ADHD;focus;timer;pause;produttività;nextcloud;caldav;
+Keywords[es]=TDAH;enfoque;temporizador;pausas;productividad;nextcloud;caldav;
+Keywords[de]=ADHS;Fokus;Timer;Pausen;Produktivität;Nextcloud;CalDAV;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel

@@ -1,0 +1,1567 @@
+# ADHDesktop gettext catalog
+# Copyright (C) 2026 ADHDesktop Contributors
+# This file is distributed under the same license as the ADHDesktop package (GPL-3.0-or-later).
+msgid ""
+msgstr ""
+"Project-Id-Version: ADHDesktop 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/adhdesktop/adhdesktop/issues\n"
+"POT-Creation-Date: 2026-12-26 12:00+0000\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "\n🎬 {media} detected — click 'Film Mode' if you are watching something or in a call."
+msgstr "\n🎬 {media} erkannt — klicke auf „Film-Modus“, wenn du gerade etwas anschaust oder in einem Anruf bist."
+
+msgid " (defer #{n})"
+msgstr " (Aufschub #{n})"
+
+msgid " (one-time grace used)"
+msgstr " (einmalige Gnadenfrist genutzt)"
+
+msgid " [🔋 Free day]"
+msgstr " [🔋 Freier Tag]"
+
+msgid " [🚀 ignition]"
+msgstr " [🚀 Startimpuls]"
+
+msgid " · defer #{n}"
+msgstr " · Aufschub #{n}"
+
+msgid " ⚠ Conflict(s): {files}"
+msgstr " ⚠ Konflikt(e): {files}"
+
+msgid "'{summary}' is already in Film Mode."
+msgstr "„{summary}“ ist bereits im Film-Modus."
+
+msgid "'{title}' was paused automatically."
+msgstr "„{title}“ wurde automatisch pausiert."
+
+msgid "+10 min"
+msgstr "+10 Min."
+
+msgid "+15 min"
+msgstr "+15 Min."
+
+msgid "+5 min (wrap up)"
+msgstr "+5 Min. (abschließen)"
+
+msgid "+{m} min off-screen credited to '{title}'."
+msgstr "+{m} Min. abseits des Bildschirms auf „{title}“ angerechnet."
+
+msgid "+{m} min on '{title}'{suffix}."
+msgstr "+{m} Min. auf „{title}“{suffix}."
+
+msgid "1-line quick capture"
+msgstr "1-zeilige Schnellerfassung"
+
+msgid "5m Ignition + Tunnel subtasks + Quick capture"
+msgstr "5m-Start + Tunnel-Unteraufgaben + Schnellerfassung"
+
+msgid "A 1-line bar (bindable to a desktop shortcut: `adhdesktop capture` or `adhdesktop urgent`) sends an idea to your idea parking file, saves for tomorrow, or inserts an urgent interrupt with an impact preview."
+msgstr "Eine 1-zeilige Leiste (per Tastenkürzel: `adhdesktop capture` oder `adhdesktop urgent`) speichert Ideen im Ideenparkplatz, legt Aufgaben für morgen an oder fügt eine dringende Unterbrechung mit Auswirkungsvorschau ein."
+
+msgid "A compact bar in the Day Plan (and a tray submenu) starts 🍽️ Meal (45m), ☕ Break (15m), or 🧹 Quick Tidy (20m) in a single click."
+msgstr "Eine kompakte Leiste im Tagesplan (und im Tray-Untermenü) startet 🍽️ Mahlzeit (45m), ☕ Pause (15m) oder 🧹 Kurz aufräumen (20m) mit einem Klick."
+
+msgid "ADHDesktop passively records completed task durations in `time_log.jsonl` and shows a median range (P25–P75) per theme after 3 comparable samples."
+msgstr "ADHDesktop protokolliert erledigte Aufgabendauern passiv in `time_log.jsonl` und zeigt nach 3 vergleichbaren Einträgen eine neutrale Median-Spanne (P25–P75) je Thema."
+
+msgid "ADHDesktop — Dashboard & Preferences"
+msgstr "ADHDesktop — Übersicht & Einstellungen"
+
+msgid "ADHDesktop — starting…"
+msgstr "ADHDesktop — wird gestartet…"
+
+msgid "Active task:"
+msgstr "Aktive Aufgabe:"
+
+msgid "Active task: {title} ({profile}, {m}m left)"
+msgstr "Aktive Aufgabe: {title} ({profile}, noch {m}m)"
+
+msgid "Active task: {title} ({profile}, ⏰ +{m}m)"
+msgstr "Aktive Aufgabe: {title} ({profile}, ⏰ +{m}m)"
+
+msgid "Add 2 non-today tasks to the Backlog, then pull 1 in via '+ Today'."
+msgstr "Lege 2 Aufgaben für später im Speicher an und ziehe 1 über „+ Heute“ herein."
+
+msgid "Add a task to the Day Plan"
+msgstr "Eine Aufgabe zum Tagesplan hinzufügen"
+
+msgid "Added for tomorrow"
+msgstr "Für morgen vorgemerkt"
+
+msgid "Added to 'To triage': {title}"
+msgstr "Zu „Sortieren“ hinzugefügt: {title}"
+
+msgid "Added to Day Plan: {title} ({m}m)."
+msgstr "Zum Tagesplan hinzugefügt: {title} ({m}m)."
+
+msgid "Added to idea parking: {txt}"
+msgstr "Im Ideenparkplatz gespeichert: {txt}"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Admin & Email Batch"
+msgstr "Admin- & E-Mail-Block"
+
+msgid "After break '{summary}' ({time})"
+msgstr "Nach Pause „{summary}“ ({time})"
+
+msgid "All steps for '{title}' are done!"
+msgstr "Alle Schritte für „{title}“ sind erledigt!"
+
+msgid "An idea or interruption during deep focus derails everything if you have to click through multiple windows to jot it down or reschedule your day."
+msgstr "Eine Idee oder Störung im Fokus reißt alles heraus, wenn du mehrere Fenster öffnen musst, um sie zu notieren oder den Tag umzuplanen."
+
+msgid "An idea that pops up away from your computer gets lost if it waits until evening or requires a clunky mobile app."
+msgstr "Eine Idee unterwegs geht verloren, wenn sie bis zum Abend warten muss oder eine umständliche App verlangt."
+
+msgid "An oversized task feels vague and blocks action. Showing only the current micro-step keeps you from scattering attention across everything else."
+msgstr "Eine zu große Aufgabe wirkt vage und blockiert den Start. Nur den aktuellen Mikroschritt zu zeigen verhindert Verzettelung."
+
+msgid "Anti-relapse relock (min):"
+msgstr "Anti-Rückfall-Sperre (Min.):"
+
+msgid "App password:"
+msgstr "App-Passwort:"
+
+msgid "Append a line to the 'To triage' inbox"
+msgstr "Eine Zeile zur Eingangsliste „Sortieren“ hinzufügen"
+
+msgid "Archive or defer non-urgent items"
+msgstr "Nicht-Dringendes parken oder archivieren"
+
+msgid "Auto-detected per desktop"
+msgstr "Automatisch je Desktop erkannt"
+
+msgid "Backlog by theme"
+msgstr "Aufgabenspeicher nach Thema"
+
+msgid "Backlog window opened."
+msgstr "Aufgabenspeicher-Fenster geöffnet."
+
+msgid "Before your end-of-day break, a quiet notification offers a factual summary (no scores), 1-click defer to tomorrow, and a quick line to your idea parking file."
+msgstr "Vor der Abendpause bietet eine ruhige Benachrichtigung eine sachliche Zusammenfassung (ohne Wertung), 1-Klick-Verschieben auf morgen und eine schnelle Zeile in den Ideenparkplatz."
+
+msgid "Bind `adhdesktop capture` to a keyboard shortcut in Preferences → Planning & Contexts."
+msgstr "Weise `adhdesktop capture` unter Einstellungen → Planung & Kontexte einem Tastenkürzel zu."
+
+msgid "Block '{title}' ends in {m} min"
+msgstr "Block „{title}“ endet in {m} Min."
+
+msgid "Block extended"
+msgstr "Block verlängert"
+
+msgid "Block in progress"
+msgstr "Block läuft"
+
+msgid "Break"
+msgstr "Pause"
+
+msgid "Break '{summary}' at {time}"
+msgstr "Pause „{summary}“ um {time}"
+
+msgid "Break active: {summary} (relock in {left})"
+msgstr "Pause aktiv: {summary} (Neusperre in {left})"
+
+msgid "Break active: {summary} until {end}"
+msgstr "Pause aktiv: {summary} bis {end}"
+
+msgid "Break duration in minutes (default: 30)"
+msgstr "Pausendauer in Minuten (Standard: 30)"
+
+msgid "Break in {m} min"
+msgstr "Pause in {m} Min."
+
+msgid "Break next milestone into 3 steps"
+msgstr "Nächsten Meilenstein in 3 Schritte teilen"
+
+msgid "Break snoozed"
+msgstr "Pause verschoben"
+
+msgid "Break window active"
+msgstr "Pausenfenster aktiv"
+
+msgid "Break window relock"
+msgstr "Pausenfenster wird erneut gesperrt"
+
+msgid "Break your next task into 3 simple lines and check the first one from the tray."
+msgstr "Teile deine nächste Aufgabe in 3 einfache Zeilen und hake die erste im Tray ab."
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
+
+msgid "Buffer active: {s}s before '{nxt}'"
+msgstr "Puffer aktiv: {s}s vor „{nxt}“"
+
+msgid "Busy"
+msgstr "Beschäftigt"
+
+msgid "Busy calendar (read-only):"
+msgstr "Belegt-Kalender (schreibgeschützt):"
+
+msgid "Busy calendar URL:"
+msgstr "Belegt-Kalender-URL:"
+
+msgid "Cached events: {n}"
+msgstr "Zwischengespeicherte Termine: {n}"
+
+msgid "CalDAV sync in progress…"
+msgstr "CalDAV-Synchronisation läuft…"
+
+msgid "CalDAV sync triggered."
+msgstr "CalDAV-Synchronisation gestartet."
+
+msgid "Calendar CalDAV URL:"
+msgstr "CalDAV-Kalender-URL:"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cancel Film Mode (re-arm)"
+msgstr "Film-Modus beenden (scharfschalten)"
+
+msgid "Cancel Film Mode and re-arm"
+msgstr "Film-Modus beenden und Schutz aktivieren"
+
+msgid "Canceled."
+msgstr "Abgebrochen."
+
+msgid "Check current step"
+msgstr "Aktuellen Schritt abhaken"
+
+msgid "Check pantry and write list"
+msgstr "Vorräte prüfen und Liste schreiben"
+
+msgid "Check the current step of the active task"
+msgstr "Aktuellen Schritt der aktiven Aufgabe abhaken"
+
+msgid "Choose idea parking file"
+msgstr "Ideenparkplatz-Datei wählen"
+
+msgid "Clear inbox-tasks.md (with mtime guard)"
+msgstr "inbox-tasks.md leeren (mit mtime-Schutz)"
+
+msgid "Click '☕ Break (15m)' after your next focus block."
+msgstr "Klicke nach deinem nächsten Fokusblock auf „☕ Pause (15m)“."
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Complete the active task"
+msgstr "Aktive Aufgabe abschließen"
+
+msgid "Configuration reloaded."
+msgstr "Konfiguration neu geladen."
+
+msgid "Connect Nextcloud via browser (Login Flow v2)"
+msgstr "Nextcloud im Browser verbinden (Login Flow v2)"
+
+msgid "Connect to Nextcloud first to list your calendars."
+msgstr "Verbinde zuerst Nextcloud, um deine Kalender zu laden."
+
+msgid "Connected as {user}. Saving automatically…"
+msgstr "Angemeldet als {user}. Wird automatisch gespeichert…"
+
+msgid "Connection OK — calendar '{name}' ({n} event(s) in the next 48 hours)."
+msgstr "Verbindung OK — Kalender „{name}“ ({n} Termin(e) in den nächsten 48 Stunden)."
+
+msgid "Connection canceled by user."
+msgstr "Verbindung vom Benutzer abgebrochen."
+
+msgid "Context"
+msgstr "Kontext"
+
+msgid "Context name (e.g. Deep Work)"
+msgstr "Kontextname (z. B. Fokusarbeit)"
+
+msgid "Contexts & virtual desktops (1-based)"
+msgstr "Kontexte & virtuelle Arbeitsflächen (ab 1)"
+
+msgid "Control ADHDesktop (status, snooze, Film Mode, day plan, sync, simulation)"
+msgstr "ADHDesktop steuern (Status, Schlummern, Film-Modus, Tagesplan, Sync, Simulation)"
+
+msgid "Copied: {text}"
+msgstr "Kopiert: {text}"
+
+msgid "Create a task in 1 click from 'Deep Work Session' in the Templates tab."
+msgstr "Erstelle eine Aufgabe mit 1 Klick aus „Fokus-Arbeitssitzung“ im Tab Vorlagen."
+
+msgid "Credentials are stored locally in ~/.config/adhdesktop/config.toml (mode 600)."
+msgstr "Zugangsdaten werden lokal in ~/.config/adhdesktop/config.toml (Modus 600) gespeichert."
+
+msgid "Current (do not switch)"
+msgstr "Aktuelle (nicht wechseln)"
+
+msgid "Dashboard"
+msgstr "Übersicht"
+
+msgid "Day Plan ({date}): {n} task(s), net free {free} min, isolation={iso}{tag}"
+msgstr "Tagesplan ({date}): {n} Aufgabe(n), netto frei {free} Min., Isolation={iso}{tag}"
+
+msgid "Day Plan opened."
+msgstr "Tagesplan geöffnet."
+
+msgid "Day buffer margin (%):"
+msgstr "Tages-Pufferanteil (%):"
+
+msgid "Day ended (after 18:30)"
+msgstr "Tag beendet (nach 18:30)"
+
+msgid "Deep Work"
+msgstr "Fokusarbeit"
+
+msgid "Deep Work Session"
+msgstr "Fokus-Arbeitssitzung"
+
+msgid "Default fallback (18:30)"
+msgstr "Standard-Ende (18:30)"
+
+msgid "Deferred to tomorrow"
+msgstr "Auf morgen verschoben"
+
+msgid "Define 1 clear outcome"
+msgstr "1 klares Ergebnis festlegen"
+
+msgid "Dependency enabled automatically: {deps} (required by {key})."
+msgstr "Abhängigkeit automatisch aktiviert: {deps} (benötigt von {key})."
+
+msgid "Desktop {n}"
+msgstr "Arbeitsfläche {n}"
+
+msgid "Disable progressive options (core Day Plan)"
+msgstr "Progressive Optionen deaktivieren (einfacher Tagesplan)"
+
+msgid "Dismissed and snoozed steps reset."
+msgstr "Ausgeblendete oder verschobene Schritte zurückgesetzt."
+
+msgid "Due {date}"
+msgstr "Fällig {date}"
+
+msgid "Dump everything into the Backlog by theme (Work, Projects, Admin, Personal, Home) with energy 🧠/⚙️ and optional dates; the Day Plan offers a short filtered suggestion list."
+msgstr "Lege alles nach Thema (Arbeit, Projekte, Admin, Privat, Haushalt) mit Energie 🧠/⚙️ und optionalen Daten in den Speicher; der Tagesplan zeigt eine kurze gefilterte Auswahl."
+
+msgid "Dump loose thoughts into your idea parking file before locking ({summary})."
+msgstr "Schreibe offene Gedanken vor dem Sperren in den Ideenparkplatz ({summary})."
+
+msgid "Duration in minutes (default: 25)"
+msgstr "Dauer in Minuten (Standard: 25)"
+
+msgid "Eating, resting, or tidying often get skipped during hyperfocus when you have to type a title and pick a duration."
+msgstr "Essen, Pause oder Aufräumen fallen im Hyperfokus oft weg, wenn man erst Titel und Dauer tippen muss."
+
+msgid "Elastic cap reached. No automatic reminders — timer keeps counting."
+msgstr "Elastische Grenze erreicht. Keine automatischen Erinnerungen — der Timer läuft weiter."
+
+msgid "Empty response from the ADHDesktop daemon."
+msgstr "Leere Antwort vom ADHDesktop-Daemon."
+
+msgid "Empty text."
+msgstr "Leerer Text."
+
+msgid "Enable (or cancel) Film Mode for the current break"
+msgstr "Film-Modus für die aktuelle Pause aktivieren (oder beenden)"
+
+msgid "Enable Day Plan:"
+msgstr "Tagesplan aktivieren:"
+
+msgid "Enable all"
+msgstr "Alle aktivieren"
+
+msgid "Enable or disable a progressive feature"
+msgstr "Eine progressive Funktion aktivieren oder deaktivieren"
+
+msgid "End"
+msgstr "Ende"
+
+msgid "Enter the CalDAV URL, username, and connect to Nextcloud first."
+msgstr "Bitte zuerst CalDAV-URL, Benutzername angeben und Nextcloud verbinden."
+
+msgid "Error: {error}"
+msgstr "Fehler: {error}"
+
+msgid "Essential"
+msgstr "Basis"
+
+msgid "Evening recap opened."
+msgstr "Abend-Rückblick geöffnet."
+
+msgid "Evening recap — ADHDesktop"
+msgstr "Abend-Rückblick — ADHDesktop"
+
+msgid "Event"
+msgstr "Termin"
+
+msgid "Fast run (~1 s)"
+msgstr "Schnelllauf (~1 s)"
+
+msgid "Feature '{key}': {state}."
+msgstr "Funktion „{key}“: {state}."
+
+msgid "Film Mode"
+msgstr "Film-Modus"
+
+msgid "Film Mode (skip this break)"
+msgstr "Film-Modus (diese Pause überspringen)"
+
+msgid "Film Mode canceled — protection re-armed."
+msgstr "Film-Modus beendet — Schutz wieder aktiv."
+
+msgid "Film Mode enabled for '{summary}' (until {end}). Re-arms automatically afterward."
+msgstr "Film-Modus für „{summary}“ aktiv (bis {end}). Aktiviert sich danach automatisch neu."
+
+msgid "Film Mode is not active."
+msgstr "Film-Modus ist nicht aktiv."
+
+msgid "Film Mode window (min before):"
+msgstr "Film-Modus-Fenster (Min. vorher):"
+
+msgid "Film Mode: {summary} (re-arms at {end})"
+msgstr "Film-Modus: {summary} (reaktiviert um {end})"
+
+msgid "Film Mode: {summary} (skipped, re-arms after {end})"
+msgstr "Film-Modus: {summary} (übersprungen, reaktiviert nach {end})"
+
+msgid "Filter intensity: {pct}%"
+msgstr "Filterintensität: {pct}%"
+
+msgid "Fits within buffer margin."
+msgstr "Passt in den Puffer."
+
+msgid "Fits within recommended budget (+{m} min)."
+msgstr "Passt ins empfohlene Budget (+{m} Min.)."
+
+msgid "Focus Pack"
+msgstr "Fokus-Paket"
+
+msgid "Fri"
+msgstr "Fr"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Groceries"
+msgstr "Einkauf"
+
+msgid "Guided discovery prompts:"
+msgstr "Hinweise zur geführten Entdeckung:"
+
+msgid "Handle urgent replies first"
+msgstr "Dringende Antworten zuerst bearbeiten"
+
+msgid "Hint '{cat}' (n={n}): typically ~{sug}m ({lo}m–{hi}m)"
+msgstr "Richtwert „{cat}“ (n={n}): meist ~{sug}m ({lo}m–{hi}m)"
+
+msgid "Home"
+msgstr "Haushalt"
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid "Idea parking"
+msgstr "Ideenparkplatz"
+
+msgid "Idea parking file:"
+msgstr "Ideenparkplatz-Datei:"
+
+msgid "Idea saved"
+msgstr "Idee gespeichert"
+
+msgid "Idea/task text"
+msgstr "Ideen- oder Aufgabentext"
+
+msgid "Idle AFK pause (min, 0=OFF):"
+msgstr "AFK-Inaktivitätspause (Min., 0=AUS):"
+
+msgid "Impact: {tasks} moves to tomorrow."
+msgstr "Auswirkung: {tasks} wandert auf morgen."
+
+msgid "In progress"
+msgstr "In Arbeit"
+
+msgid "Inactive"
+msgstr "Inaktiv"
+
+msgid "Inbox scanned: {n} imported."
+msgstr "Eingang gescannt: {n} importiert."
+
+msgid "Inbox skipped (modified too recently, mtime guard)."
+msgstr "Eingang übersprungen (zu frisch geändert, mtime-Schutz)."
+
+msgid "Internal timeout"
+msgstr "Interner Timeout"
+
+msgid "Invalid CalDAV URL."
+msgstr "Ungültige CalDAV-URL."
+
+msgid "Invalid Login Flow v2 response: {error}"
+msgstr "Ungültige Login-Flow-v2-Antwort: {error}"
+
+msgid "Invalid Nextcloud server URL: {url}"
+msgstr "Ungültige Nextcloud-Server-URL: {url}"
+
+msgid "Invalid credentials returned: {error}"
+msgstr "Ungültige Zugangsdaten erhalten: {error}"
+
+msgid "Isolated browser command:"
+msgstr "Befehl für isoliertes Browserfenster:"
+
+msgid "JSON output"
+msgstr "JSON-Ausgabe"
+
+msgid "Just write a line in `inbox-tasks.md` (Nextcloud Notes). ADHDesktop imports it safely into 'To triage' with no conflicts and exports a read-only `tasks-overview.md`."
+msgstr "Schreibe einfach eine Zeile in `inbox-tasks.md` (Nextcloud Notes). ADHDesktop importiert sie konfliktfrei nach „Sortieren“ und exportiert `tasks-overview.md` schreibgeschützt."
+
+msgid "Keyboard settings tool not found for this desktop."
+msgstr "Tastatureinstellungen für diesen Desktop nicht gefunden."
+
+msgid "Label: {label}"
+msgstr "Anzeige: {label}"
+
+msgid "Language:"
+msgstr "Sprache:"
+
+msgid "Last sync: never"
+msgstr "Letzte Synchronisation: nie"
+
+msgid "Last sync: {ts}"
+msgstr "Letzte Synchronisation: {ts}"
+
+msgid "Launch on session startup:"
+msgstr "Beim Anmelden starten:"
+
+msgid "Laundry"
+msgstr "Wäsche"
+
+msgid "List any pending follow-ups"
+msgstr "Offene Nachverfolgungen notieren"
+
+msgid "Load my calendars"
+msgstr "Meine Kalender laden"
+
+msgid "Loading calendar list…"
+msgstr "Kalenderliste wird geladen…"
+
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+msgid "Local mode — Nextcloud Calendar optional"
+msgstr "Lokaler Modus — Nextcloud-Kalender optional"
+
+msgid "Local mode — Nextcloud Calendar optional (`adhdesktop login` or Preferences)."
+msgstr "Lokaler Modus — Nextcloud-Kalender optional (`adhdesktop login` oder Einstellungen)."
+
+msgid "Local mode — Nextcloud is not configured."
+msgstr "Lokaler Modus — Nextcloud ist nicht konfiguriert."
+
+msgid "Minutes (default: 15)"
+msgstr "Minuten (Standard: 15)"
+
+msgid "Minutes from now (default: 20)"
+msgstr "In wie vielen Minuten (Standard: 20)"
+
+msgid "Missing Nextcloud credentials for secondary calendar."
+msgstr "Fehlende Nextcloud-Zugangsdaten für den Belegt-Kalender."
+
+msgid "Mon"
+msgstr "Mo"
+
+msgid "My email (PARTSTAT:DECLINED):"
+msgstr "Meine E-Mail (PARTSTAT:DECLINED):"
+
+msgid "Neutral summary of actual time per category"
+msgstr "Neutrale Übersicht der realen Zeit pro Kategorie"
+
+msgid "Neutral time summary (last {days} days):"
+msgstr "Neutrale Zeitübersicht (letzte {days} Tage):"
+
+msgid "Next break: {summary} on {date} (in {dur})"
+msgstr "Nächste Pause: {summary} am {date} (in {dur})"
+
+msgid "Next task not found."
+msgstr "Nächste Aufgabe nicht gefunden."
+
+msgid "Nextcloud (optional)"
+msgstr "Nextcloud (optional)"
+
+msgid "Nextcloud Notes folder:"
+msgstr "Nextcloud-Notes-Ordner:"
+
+msgid "Nextcloud is not configured yet (missing URL, username, or app password)."
+msgstr "Nextcloud ist noch nicht konfiguriert (URL, Benutzername oder App-Passwort fehlt)."
+
+msgid "Nextcloud is not configured. Open Preferences or run `adhdesktop login`."
+msgstr "Nextcloud ist nicht konfiguriert. Öffne die Einstellungen oder führe `adhdesktop login` aus."
+
+msgid "Nextcloud server rejected Login Flow v2 (HTTP {code})."
+msgstr "Nextcloud-Server hat Login Flow v2 abgelehnt (HTTP {code})."
+
+msgid "Nextcloud username:"
+msgstr "Nextcloud-Benutzername:"
+
+msgid "No active buffer."
+msgstr "Kein aktiver Puffer."
+
+msgid "No active or upcoming break window to snooze."
+msgstr "Kein aktives oder nahes Pausenfenster zum Verschieben."
+
+msgid "No active task to complete."
+msgstr "Keine aktive Aufgabe zum Abschließen."
+
+msgid "No active task to extend."
+msgstr "Keine aktive Aufgabe zum Verlängern."
+
+msgid "No active task."
+msgstr "Keine aktive Aufgabe."
+
+msgid "No break active or within the next {w} minutes."
+msgstr "Keine aktive Pause in den nächsten {w} Minuten."
+
+msgid "No break scheduled in the next 48h"
+msgstr "Keine Pause in den nächsten 48 Std. geplant"
+
+msgid "No completed tasks recorded in the last {days} days."
+msgstr "Keine abgeschlossenen Aufgaben in den letzten {days} Tagen."
+
+msgid "No paused task to resume."
+msgstr "Keine pausierte Aufgabe zum Fortsetzen."
+
+msgid "No pending AFK pause."
+msgstr "Keine ausstehende AFK-Pause."
+
+msgid "No remaining step to check."
+msgstr "Kein offener Schritt zum Abhaken."
+
+msgid "No remaining tasks to defer."
+msgstr "Keine verbleibenden Aufgaben zum Verschieben."
+
+msgid "No theme"
+msgstr "Kein Thema"
+
+msgid "No valid CalDAV URL configured in {path}. Set it in Preferences first."
+msgstr "Keine gültige CalDAV-URL in {path}. Bitte zuerst in den Einstellungen setzen."
+
+msgid "None"
+msgstr "Keine"
+
+msgid "Note: daemon is not running yet."
+msgstr "Hinweis: Der Daemon läuft noch nicht."
+
+msgid "OFF"
+msgstr "AUS"
+
+msgid "ON"
+msgstr "AN"
+
+msgid "Off-screen time"
+msgstr "Zeit abseits des Bildschirms"
+
+msgid "One-time grace"
+msgstr "Einmalige Gnadenfrist"
+
+msgid "Only {m} min left"
+msgstr "Nur noch {m} Min."
+
+msgid "Open '🌅 Evening recap…' from the tray before your evening break."
+msgstr "Öffne abends vor deiner Pause „🌅 Abend-Rückblick…“ im Tray."
+
+msgid "Open Preferences & Dashboard"
+msgstr "Einstellungen & Übersicht öffnen"
+
+msgid "Open Sas"
+msgstr "Schleuse öffnen"
+
+msgid "Open idea parking"
+msgstr "Ideenparkplatz öffnen"
+
+msgid "Open parking"
+msgstr "Parkplatz öffnen"
+
+msgid "Open quick capture in Urgent Interrupt mode"
+msgstr "Schnellerfassung im Modus Dringende Unterbrechung öffnen"
+
+msgid "Open the 1-line quick capture bar"
+msgstr "1-zeilige Schnellerfassungsleiste öffnen"
+
+msgid "Open the Backlog & Inbox window"
+msgstr "Aufgabenspeicher & Eingang öffnen"
+
+msgid "Open the Day Plan window"
+msgstr "Tagesplan-Fenster öffnen"
+
+msgid "Open the Transition Sas"
+msgstr "Übergangsschleuse öffnen"
+
+msgid "Open the evening micro-recap (30 s)"
+msgstr "Abend-Rückblick (30 s) öffnen"
+
+msgid "Open this URL manually: {url}"
+msgstr "Öffne diese URL manuell: {url}"
+
+msgid "Open your idea parking file"
+msgstr "Deine Ideenparkplatz-Datei öffnen"
+
+msgid "Opening Nextcloud browser login on {server}…"
+msgstr "Nextcloud-Browseranmeldung wird geöffnet auf {server}…"
+
+msgid "Opening Transition Sas for '{title}'."
+msgstr "Übergangsschleuse für „{title}“ wird geöffnet."
+
+msgid "Opening browser… approve access then return here."
+msgstr "Browser wird geöffnet… Zugriff bestätigen und zurückkehren."
+
+msgid "Opening {path}"
+msgstr "{path} wird geöffnet"
+
+msgid "Optional task title"
+msgstr "Optionaler Aufgabentitel"
+
+msgid "Optional — CalDAV URL for meetings/classes"
+msgstr "Optional — CalDAV-URL für Termine/Kurse"
+
+msgid "Optional — filter out declined invites"
+msgstr "Optional — abgelehnte Einladungen ausfiltern"
+
+msgid "Optional: connect Nextcloud to sync scheduled breaks and busy time automatically (2FA-friendly browser login creating a revocable app password)."
+msgstr "Optional: Verbinde Nextcloud, um Pausen und belegte Zeiten automatisch zu synchronisieren (2FA-fähige Browseranmeldung mit widerruflichem App-Passwort)."
+
+msgid "Or enter credentials manually (app password)"
+msgstr "Oder Zugangsdaten manuell eingeben (App-Passwort)"
+
+msgid "Overview already up to date: {path}"
+msgstr "Übersicht bereits aktuell: {path}"
+
+msgid "Overview updated: {path}"
+msgstr "Übersicht aktualisiert: {path}"
+
+msgid "Park or archive the rest"
+msgstr "Rest parken oder archivieren"
+
+msgid "Parking landing (min):"
+msgstr "Parkplatz-Vorlauf (Min.):"
+
+msgid "Pause kept ({m} min ignored on '{title}')."
+msgstr "Pause beibehalten ({m} Min. bei „{title}“ ignoriert)."
+
+msgid "Personal"
+msgstr "Privat"
+
+msgid "Pick a calendar:"
+msgstr "Kalender wählen:"
+
+msgid "Pick one thing worth doing next"
+msgstr "Eine sinnvolle nächste Aktion wählen"
+
+msgid "Pick the first small action"
+msgstr "Den ersten kleinen Schritt wählen"
+
+msgid "Planning & Contexts"
+msgstr "Planung & Kontexte"
+
+msgid "Pre-landing (min before):"
+msgstr "Vorlandephase (Min. vorher):"
+
+msgid "Preferences"
+msgstr "Einstellungen"
+
+msgid "Preferences & Dashboard…"
+msgstr "Einstellungen & Übersicht…"
+
+msgid "Preferences window opened."
+msgstr "Einstellungsfenster geöffnet."
+
+msgid "Prepare your stopping point."
+msgstr "Bereite deinen Stopppunkt vor."
+
+msgid "Preset '{name}' applied — click 'Save settings' to confirm."
+msgstr "Profil „{name}“ angewandt — klicke auf „Einstellungen speichern“."
+
+msgid "Process urgent emails"
+msgstr "Dringende E-Mails bearbeiten"
+
+msgid "Project Planning"
+msgstr "Projektplanung"
+
+msgid "Projected overflow of {m} min."
+msgstr "Voraussichtliche Überschreitung von {m} Min."
+
+msgid "Projects"
+msgstr "Projekte"
+
+msgid "Protect the rest of your day: open the Sas to park or finish."
+msgstr "Schütze den Rest des Tages: Öffne die Schleuse zum Parken oder Beenden."
+
+msgid "Quick Review"
+msgstr "Kurzer Rückblick"
+
+msgid "Quick break"
+msgstr "Kurzpause"
+
+msgid "Quick break scheduled"
+msgstr "Kurzpause geplant"
+
+msgid "Quick break scheduled at {start} (in {delay} min, until {end})."
+msgstr "Kurzpause geplant um {start} (in {delay} Min., bis {end})."
+
+msgid "Quick capture opened."
+msgstr "Schnellerfassung geöffnet."
+
+msgid "Quick capture — ADHDesktop"
+msgstr "Schnellerfassung — ADHDesktop"
+
+msgid "Quick timer ({m} min)"
+msgstr "Kurz-Timer ({m} Min.)"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Recommended keyboard shortcuts ({de})"
+msgstr "Empfohlene Tastenkürzel ({de})"
+
+msgid "Recommended plannable time before your break: {budget}."
+msgstr "Empfohlene planbare Zeit vor deiner Pause: {budget}."
+
+msgid "Recurrence"
+msgstr "Wiederholung"
+
+msgid "Regenerate tasks-overview.md now"
+msgstr "tasks-overview.md jetzt neu erstellen"
+
+msgid "Repeating chores pile up into guilt-inducing 'overdue' lists, and breaking down recurring work each time drains initiation energy."
+msgstr "Wiederkehrende Aufgaben türmen sich zu belastenden „Überfällig“-Listen auf, und sie jedes Mal neu aufzuteilen kostet Startenergie."
+
+msgid "Resume"
+msgstr "Wiederaufnahme"
+
+msgid "Resumed"
+msgstr "Fortgesetzt"
+
+msgid "Resumed: {title}"
+msgstr "Fortgesetzt: {title}"
+
+msgid "Review current status"
+msgstr "Aktuellen Stand prüfen"
+
+msgid "Routine"
+msgstr "Routine"
+
+msgid "Routine name or substring"
+msgstr "Name oder Teil des Routinenamens"
+
+msgid "Routine not found: {name}"
+msgstr "Routine nicht gefunden: {name}"
+
+msgid "Routine started"
+msgstr "Routine gestartet"
+
+msgid "Run `adhdesktop stats` or watch the subtle hint under the duration when adding a task."
+msgstr "Führe `adhdesktop stats` aus oder achte auf den dezenten Hinweis unter der Dauer."
+
+msgid "Run deterministic simulation without locking your session"
+msgstr "Deterministische Simulation ohne echte Sperre ausführen"
+
+msgid "Sat"
+msgstr "Sa"
+
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+msgid "Scan inbox-tasks.md now"
+msgstr "inbox-tasks.md jetzt scannen"
+
+msgid "Scan open notes and inbox"
+msgstr "Offene Notizen und Eingang prüfen"
+
+msgid "Schedule a local quick break without editing Nextcloud"
+msgstr "Lokale Kurzpause ohne Nextcloud planen"
+
+msgid "Seeing 40 tasks at once paralyzes decisions. Separating the backlog (external memory) from today's menu (3 to 5 tasks) cuts mental load."
+msgstr "40 Aufgaben gleichzeitig blockieren Entscheidungen. Den Speicher (externes Gedächtnis) vom Tagesmenü (3–5 Aufgaben) zu trennen entlastet."
+
+msgid "Send [TEST] notifications"
+msgstr "[TEST]-Benachrichtigungen senden"
+
+msgid "Server URL, username, and app password are required."
+msgstr "Server-URL, Benutzername und App-Passwort sind erforderlich."
+
+msgid "Settings saved (config.toml mode 600) and applied."
+msgstr "Einstellungen gespeichert (config.toml Modus 600) und angewandt."
+
+msgid "Show countdown horizon (h):"
+msgstr "Countdown-Horizont (Std.):"
+
+msgid "Show current status"
+msgstr "Aktuellen Status anzeigen"
+
+msgid "Show or toggle virtual workspace isolation"
+msgstr "Arbeitsflächen-Isolation anzeigen oder umschalten"
+
+msgid "Show progressive feature flags"
+msgstr "Progressive Funktionsschalter anzeigen"
+
+msgid "Simulate Backlog, Notes & Discovery"
+msgstr "Speicher, Notizen & Entdeckung simulieren"
+
+msgid "Simulate Day Plan copilot"
+msgstr "Tagesplan-Copilot simulieren"
+
+msgid "Simulate Tunnel, 5m, Urgent, Calibration & Recap"
+msgstr "Tunnel, 5m, Dringend, Kalibrierung & Rückblick simulieren"
+
+msgid "Snooze (+15 min)"
+msgstr "Verschieben (+15 Min.)"
+
+msgid "Snooze (+30 min)"
+msgstr "Verschieben (+30 Min.)"
+
+msgid "Snooze the active or upcoming break"
+msgstr "Aktive oder nächste Pause verschieben"
+
+msgid "Snoozed: '{summary}' moved to {time} (+{m} min)."
+msgstr "Verschoben: „{summary}“ auf {time} (+{m} Min.)."
+
+msgid "Snoozed: {summary} at {time}"
+msgstr "Verschoben: {summary} um {time}"
+
+msgid "Soft cap reached{extra}. Gentle reminder every 10 min."
+msgstr "Weiche Grenze erreicht{extra}. Sanfte Erinnerung alle 10 Min."
+
+msgid "Sort and start the washer"
+msgstr "Sortieren und Maschine starten"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start a bounded routine (e.g. meal, break, tidy)"
+msgstr "Begrenzte Routine starten (z. B. Essen, Pause, Aufräumen)"
+
+msgid "Start a quick task timer"
+msgstr "Schnellen Aufgaben-Timer starten"
+
+msgid "Start a task — ADHDesktop"
+msgstr "Aufgabe starten — ADHDesktop"
+
+msgid "Start immediately"
+msgstr "Sofort starten"
+
+msgid "Start the task you resist most with '🚀 Just 5 min'."
+msgstr "Starte die zäheste Aufgabe mit „🚀 Nur 5 Min.“."
+
+msgid "Start with 'Just 5 min' ignition"
+msgstr "Mit Startimpuls „Nur 5 Min.“ starten"
+
+msgid "Step checked"
+msgstr "Schritt abgehakt"
+
+msgid "Stopping without parking unfinished items leaves open loops in your head that make it hard to unwind in the evening."
+msgstr "Aufhören, ohne Offenes zu parken, lässt Gedankenschleifen offen und erschwert das Abschalten am Abend."
+
+msgid "Strict cap reached. One-time +5 min grace to wrap up or park cleanly."
+msgstr "Strikte Grenze erreicht. Einmalig +5 Min. zum sauberen Abschließen oder Parken."
+
+msgid "Sun"
+msgstr "So"
+
+msgid "Sync OK ({n} event(s) cached)."
+msgstr "Sync OK ({n} Termin(e) zwischengespeichert)."
+
+msgid "Sync calendar now"
+msgstr "Kalender jetzt synchronisieren"
+
+msgid "Sync error (48h cache kept): {error}"
+msgstr "Sync-Fehler (48h-Cache aktiv): {error}"
+
+msgid "Sync interval (min):"
+msgstr "Sync-Intervall (Min.):"
+
+msgid "System default"
+msgstr "Systemstandard"
+
+msgid "Target {date}"
+msgstr "Ziel {date}"
+
+msgid "Task"
+msgstr "Aufgabe"
+
+msgid "Task Backlog — ADHDesktop"
+msgstr "Aufgabenspeicher — ADHDesktop"
+
+msgid "Task Overview (read-only — ADHDesktop)"
+msgstr "Aufgabenübersicht (schreibgeschützt — ADHDesktop)"
+
+msgid "Task added: {title} ({m}m, {profile})."
+msgstr "Aufgabe hinzugefügt: {title} ({m}m, {profile})."
+
+msgid "Task completed"
+msgstr "Aufgabe abgeschlossen"
+
+msgid "Task not found in backlog."
+msgstr "Aufgabe im Speicher nicht gefunden."
+
+msgid "Task not found."
+msgstr "Aufgabe nicht gefunden."
+
+msgid "Task pre-alert T-X (min):"
+msgstr "Aufgaben-Vorwarnung T-X (Min.):"
+
+msgid "Task started: {title}"
+msgstr "Aufgabe gestartet: {title}"
+
+msgid "Task timer started"
+msgstr "Aufgaben-Timer gestartet"
+
+msgid "Task title"
+msgstr "Aufgabentitel"
+
+msgid "Template"
+msgstr "Vorlage"
+
+msgid "Templates pre-fill theme, duration, and 3 micro-steps. Recurrences never create duplicates and restart from the date you actually finished them."
+msgstr "Vorlagen füllen Thema, Dauer und 3 Mikroschritte vor. Wiederholungen vermeiden Duplikate und zählen ab dem echten Abschlussdatum."
+
+msgid "Test (3 s)"
+msgstr "Testen (3 s)"
+
+msgid "Test CalDAV connection"
+msgstr "CalDAV-Verbindung testen"
+
+msgid "Testing CalDAV connection…"
+msgstr "CalDAV-Verbindung wird getestet…"
+
+msgid "Text/Markdown editor:"
+msgstr "Text-/Markdown-Editor:"
+
+msgid "The 'Just 5 min' button starts a low-friction contract without changing the task estimate. After 5 minutes, a calm notification lets you continue — and with no click, the timer keeps going silently."
+msgstr "„Nur 5 Min.“ startet ein kleines Versprechen ohne die Schätzung zu ändern. Nach 5 Min. bietet eine ruhige Meldung das Weitermachen — ohne Klick läuft es leise weiter."
+
+msgid "The ADHDesktop daemon does not appear to be running (socket not found)."
+msgstr "Der ADHDesktop-Daemon scheint nicht zu laufen (Socket nicht gefunden)."
+
+msgid "The hardest part is rarely working for 45 minutes — it is getting through the first 2 minutes. Committing to a tiny block lowers avoidance."
+msgstr "Schwer sind selten 45 Minuten Arbeit, sondern die ersten 2 Minuten. Ein winziger Block senkt Vermeidung."
+
+msgid "The one-time +5 min grace extension for this deferrable task has already been used."
+msgstr "Die einmalige +5-Min.-Verlängerung für diese verschiebbare Aufgabe wurde bereits genutzt."
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "This task is already in the Day Plan."
+msgstr "Diese Aufgabe ist bereits im Tagesplan."
+
+msgid "Thought saved to your idea parking file."
+msgstr "Gedanke im Ideenparkplatz gespeichert."
+
+msgid "Thought to park before stopping (→ idea parking)"
+msgstr "Gedanke vor dem Stoppen parken (→ Ideenparkplatz)"
+
+msgid "Thu"
+msgstr "Do"
+
+msgid "Time blindness makes estimates tricky. Hints grounded in your own real durations replace guesswork without ever judging you."
+msgstr "Zeitblindheit erschwert Schätzungen. Hinweise aus deinen realen Zeiten ersetzen Raten ohne Bewertung."
+
+msgid "Timed out (5 min): connection was not approved in the browser."
+msgstr "Zeitüberschreitung (5 Min.): Anmeldung im Browser wurde nicht bestätigt."
+
+msgid "To triage (inbox)"
+msgstr "Sortieren (Eingang)"
+
+msgid "Today menu"
+msgstr "Heutiges Menü"
+
+msgid "Transition Sas"
+msgstr "Übergangsschleuse"
+
+msgid "Transition Sas opened."
+msgstr "Übergangsschleuse geöffnet."
+
+msgid "Transition Sas — ADHDesktop"
+msgstr "Übergangsschleuse — ADHDesktop"
+
+msgid "Transition buffer (min):"
+msgstr "Übergangspuffer (Min.):"
+
+msgid "Triage the rest"
+msgstr "Rest sortieren"
+
+msgid "Trigger CalDAV sync now"
+msgstr "CalDAV-Synchronisation erzwingen"
+
+msgid "Try today:"
+msgstr "Heute testen:"
+
+msgid "Tue"
+msgstr "Di"
+
+msgid "Unable to apply warm filter on {de} (check RGB gamma or display backend)."
+msgstr "Warmfilter auf {de} nicht anwendbar (RGB-Gamma oder Backend prüfen)."
+
+msgid "Unable to list calendars: {error}"
+msgstr "Kalender konnten nicht geladen werden: {error}"
+
+msgid "Unable to reach {endpoint}: {error}"
+msgstr "{endpoint} nicht erreichbar: {error}"
+
+msgid "Unexpected error while waiting for approval (HTTP {code})."
+msgstr "Unerwarteter Fehler beim Warten auf Bestätigung (HTTP {code})."
+
+msgid "Unknown command: {cmd}"
+msgstr "Unbekannter Befehl: {cmd}"
+
+msgid "Unknown feature: {key}"
+msgstr "Unbekannte Funktion: {key}"
+
+msgid "Unplanned meetings/events:"
+msgstr "Ungeplante Termine/Meetings:"
+
+msgid "Up next: {title} ({m}m)"
+msgstr "Als Nächstes: {title} ({m}m)"
+
+msgid "Upcoming breaks cached (48h + quick breaks)"
+msgstr "Nächste Pausen im Cache (48h + Kurzpausen)"
+
+msgid "Upcoming deadlines (7 days)"
+msgstr "Anstehende Fristen (7 Tage)"
+
+msgid "Updated on"
+msgstr "Aktualisiert am"
+
+msgid "Urgent interrupt"
+msgstr "Dringende Unterbrechung"
+
+msgid "Urgent interrupt now"
+msgstr "Dringende Unterbrechung jetzt"
+
+msgid "Video / call detection (Film Mode):"
+msgstr "Video-/Anruferkennung (Film-Modus):"
+
+msgid "Waiting"
+msgstr "Wartend"
+
+msgid "Waiting for approval in your browser (Ctrl+C to cancel)…"
+msgstr "Warte auf Bestätigung im Browser (Strg+C zum Abbrechen)…"
+
+msgid "Want to do a quick check-in before your break?"
+msgstr "Möchtest du vor der Pause kurz Bilanz ziehen?"
+
+msgid "Want to park this task or extend by 10 min?"
+msgstr "Aufgabe parken oder um 10 Min. verlängern?"
+
+msgid "Warm filter RGB gamma:"
+msgstr "Warmfilter RGB-Gamma:"
+
+msgid "Warm filter preview ({gamma}) for 3 seconds…"
+msgstr "Warmfilter-Vorschau ({gamma}) für 3 Sekunden…"
+
+msgid "Warm filter ramp (min, 0=instant):"
+msgstr "Warmfilter-Rampe (Min., 0=sofort):"
+
+msgid "Warm filter: {state}"
+msgstr "Warmfilter: {state}"
+
+msgid "Warm screen filter (pre-break):"
+msgstr "Warmer Bildschirmfilter (vor Pause):"
+
+msgid "Wed"
+msgstr "Mi"
+
+msgid "Weekly Admin & Inbox Reset"
+msgstr "Wöchentlicher Admin- & Eingangs-Check"
+
+msgid "Welcome back? ({m} min idle)"
+msgstr "Zurück? ({m} Min. inaktiv)"
+
+msgid "With no action, the block continues silently ({rem} min left)."
+msgstr "Ohne Aktion läuft der Block leise weiter ({rem} Min. übrig)."
+
+msgid "Work"
+msgstr "Arbeit"
+
+msgid "Work on the core block"
+msgstr "Am Kernblock arbeiten"
+
+msgid "Workdays:"
+msgstr "Arbeitstage:"
+
+msgid "Workspace isolation by default:"
+msgstr "Arbeitsflächen-Isolation standardmäßig:"
+
+msgid "Workspace isolation: {state}"
+msgstr "Arbeitsflächen-Isolation: {state}"
+
+msgid "Workspace isolation: {state}."
+msgstr "Arbeitsflächen-Isolation: {state}."
+
+msgid "Write 1 step per line. The tray shows only the active step (e.g. 1/4) with a '✅ Step done' button and syncs remaining steps back to the Backlog."
+msgstr "Schreibe 1 Schritt pro Zeile. Das Tray zeigt nur den aktiven Schritt (z. B. 1/4) mit „✅ Schritt erledigt“ und synchronisiert den Rest in den Speicher."
+
+msgid "Write a short resume note"
+msgstr "Kurze Wiedereinstiegsnotiz schreiben"
+
+msgid "Write a test line in `Notes/Tasks/inbox-tasks.md` and click 'Sync'."
+msgstr "Schreibe eine Testzeile in `Notes/Tasks/inbox-tasks.md` und klicke „Sync“."
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "application"
+msgstr "Anwendung"
+
+msgid "backlog empty"
+msgstr "Speicher leer"
+
+msgid "follow-up"
+msgstr "Nachfassen"
+
+msgid "inactive"
+msgstr "inaktiv"
+
+msgid "inbox empty"
+msgstr "Eingang leer"
+
+msgid "media playing ({player})"
+msgstr "Medienwiedergabe ({player})"
+
+msgid "median factor ×{med} (P25–P75: ×{p25}–×{p75})"
+msgstr "Medianfaktor ×{med} (P25–P75: ×{p25}–×{p75})"
+
+msgid "microphone / call active ({app})"
+msgstr "Mikrofon / Anruf aktiv ({app})"
+
+msgid "next"
+msgstr "weiter"
+
+msgid "next:"
+msgstr "als Nächstes:"
+
+msgid "no tasks planned"
+msgstr "keine Aufgaben geplant"
+
+msgid "no upcoming deadlines"
+msgstr "keine baldigen Fristen"
+
+msgid "not enough short estimates"
+msgstr "zu wenige kurze Schätzungen"
+
+msgid "notes_bridge is disabled."
+msgstr "notes_bridge ist deaktiviert."
+
+msgid "nothing waiting"
+msgstr "nichts wartet"
+
+msgid "snoozed"
+msgstr "verschoben"
+
+msgid "task(s)"
+msgstr "Aufgabe(n)"
+
+msgid "{days} active day(s) · {logs}/3 calibration logs"
+msgstr "{days} aktive Tage · {logs}/3 Kalibrierungsdaten"
+
+msgid "{emoji} +{m} min (deferrable): {title}"
+msgstr "{emoji} +{m} Min. (verschiebbar): {title}"
+
+msgid "{emoji} +{m} min on {title}{extra}"
+msgstr "{emoji} +{m} Min. auf {title}{extra}"
+
+msgid "{emoji} Time is up: {title}"
+msgstr "{emoji} Zeit abgelaufen: {title}"
+
+msgid "{emoji} {title} — ⏰ +{over}m overtime{rep} (elapsed: {elapsed}m)"
+msgstr "{emoji} {title} — ⏰ +{over}m drüber{rep} (vergangen: {elapsed}m)"
+
+msgid "{emoji} {title}{ign} — {rem}m left (elapsed: {elapsed}m)"
+msgstr "{emoji} {title}{ign} — noch {rem}m (vergangen: {elapsed}m)"
+
+msgid "{file} cleared cleanly."
+msgstr "{file} sauber geleert."
+
+msgid "{file} missing (already empty)."
+msgstr "{file} fehlt (bereits leer)."
+
+msgid "{file} was modified since the last scan — clear canceled and rescan triggered to prevent data loss."
+msgstr "{file} wurde seit dem letzten Scan geändert — Leeren abgebrochen und neu gescannt."
+
+msgid "{m} min"
+msgstr "{m} Min."
+
+msgid "{m} min block started after the buffer."
+msgstr "{m}-Min.-Block nach dem Puffer gestartet."
+
+msgid "{n} calendar(s) found."
+msgstr "{n} Kalender gefunden."
+
+msgid "{on} / {total} features enabled"
+msgstr "{on} / {total} Funktionen aktiv"
+
+msgid "{summary} at {time} — start wrapping up what you are doing."
+msgstr "{summary} um {time} — beginne langsam abzuschließen."
+
+msgid "{summary} is still active."
+msgstr "{summary} ist noch aktiv."
+
+msgid "{summary} until {end}. Relocking in {delay} min."
+msgstr "{summary} bis {end}. Neusperre in {delay} Min."
+
+msgid "{summary} — session locked. (Film Mode / Snooze available when you unlock.)"
+msgstr "{summary} — Sitzung gesperrt. (Film-Modus / Schlummern beim Entsperren verfügbar.)"
+
+msgid "{total}/{total} steps completed — what would you like to do next?"
+msgstr "{total}/{total} Schritte erledigt — was möchtest du jetzt tun?"
+
+msgid "↩ Cancel Film"
+msgstr "↩ Film beenden"
+
+msgid "↩️ Parked for later today: {title}"
+msgstr "↩️ Für später heute geparkt: {title}"
+
+msgid "↺ Reset skipped"
+msgstr "↺ Übersprungene zurücksetzen"
+
+msgid "⌨️ Open keyboard settings ({de})"
+msgstr "⌨️ Tastatureinstellungen öffnen ({de})"
+
+msgid "⏭️ Block finished (to continue): {title}"
+msgstr "⏭️ Block beendet (später weiter): {title}"
+
+msgid "⏱️ Quick task timer"
+msgstr "⏱️ Kurz-Timer"
+
+msgid "⏱️ {title} started ({m} min, profile {profile})."
+msgstr "⏱️ {title} gestartet ({m} Min., Profil {profile})."
+
+msgid "⏳ In {d} d"
+msgstr "⏳ In {d} T"
+
+msgid "⏸ Keep paused (ignore {m}m)"
+msgstr "⏸ Pause behalten ({m}m ignorieren)"
+
+msgid "▶ Continue ({m}m)"
+msgstr "▶ Weiter ({m}m)"
+
+msgid "▶ Continuing '{title}' ({m} min left)."
+msgstr "▶ Weiter mit „{title}“ ({m} Min. übrig)."
+
+msgid "▶ Let's go: {title}"
+msgstr "▶ Los geht's: {title}"
+
+msgid "☕ Break"
+msgstr "☕ Pause"
+
+msgid "☕ Buffer — next: {title}"
+msgstr "☕ Puffer — danach: {title}"
+
+msgid "☕ {m} min buffer — next: {title}"
+msgstr "☕ {m}-Min.-Puffer — danach: {title}"
+
+msgid "♻️ 1-click Templates & Singleton Recurrences"
+msgstr "♻️ 1-Klick-Vorlagen & Einzel-Wiederholungen"
+
+msgid "⚠ Break '{summary}' at {time} (in {m} min, before estimated {task} min end)."
+msgstr "⚠ Pause „{summary}“ um {time} (in {m} Min., vor geschätztem Ende nach {task} Min.)."
+
+msgid "⚠ Break '{summary}' in {m} min ({time})!"
+msgstr "⚠ Pause „{summary}“ in {m} Min. ({time})!"
+
+msgid "⚠ Offline / sync error (48h cache active):"
+msgstr "⚠ Offline / Sync-Fehler (48h-Cache aktiv):"
+
+msgid "⚠ Offline / sync error (48h cache active): {error}"
+msgstr "⚠ Offline / Sync-Fehler (48h-Cache aktiv): {error}"
+
+msgid "⚠ Offline / sync error (48h cache): {error}"
+msgstr "⚠ Offline / Sync-Fehler (48h-Cache): {error}"
+
+msgid "⚠ Secondary calendar: {error}"
+msgstr "⚠ Belegt-Kalender: {error}"
+
+msgid "⚡ Break 20m"
+msgstr "⚡ Pause 20m"
+
+msgid "⚡ Quick break (in 20 min)"
+msgstr "⚡ Kurzpause (in 20 Min.)"
+
+msgid "⚡ Quick capture & Urgent interrupt"
+msgstr "⚡ Schnellerfassung & Dringende Unterbrechung"
+
+msgid "⚡ Quick capture…"
+msgstr "⚡ Schnellerfassung…"
+
+msgid "✅ '{done}' done → next [{nidx}/{ntot}]: {nxt}"
+msgstr "✅ „{done}“ erledigt → weiter [{nidx}/{ntot}]: {nxt}"
+
+msgid "✅ Complete active task"
+msgstr "✅ Aktive Aufgabe abschließen"
+
+msgid "✅ Complete task"
+msgstr "✅ Aufgabe abschließen"
+
+msgid "✅ Completed: {title}"
+msgstr "✅ Erledigt: {title}"
+
+msgid "✅ Done"
+msgstr "✅ Erledigt"
+
+msgid "✅ Step done"
+msgstr "✅ Schritt erledigt"
+
+msgid "✅ Step {idx}/{total} checked — all steps completed!"
+msgstr "✅ Schritt {idx}/{total} abgehakt — alle Schritte erledigt!"
+
+msgid "✓ Active"
+msgstr "✓ Aktiv"
+
+msgid "✓ Connected as {user}. Config saved (mode 600)."
+msgstr "✓ Angemeldet als {user}. Konfiguration gespeichert (Modus 600)."
+
+msgid "✓ Daemon reloaded and sync triggered."
+msgstr "✓ Daemon neu geladen und Sync gestartet."
+
+msgid "✕ Hidden"
+msgstr "✕ Ausgeblendet"
+
+msgid "✨ Discovery"
+msgstr "✨ Entdeckung"
+
+msgid "✨ Enable all"
+msgstr "✨ Alle aktivieren"
+
+msgid "✨ Ready"
+msgstr "✨ Bereit"
+
+msgid "➕ Add a context"
+msgstr "➕ Kontext hinzufügen"
+
+msgid "➕ Continue"
+msgstr "➕ Weiter"
+
+msgid "➕ Start a task…"
+msgstr "➕ Aufgabe starten…"
+
+msgid "🌅 30s recap"
+msgstr "🌅 30s-Rückblick"
+
+msgid "🌅 Evening micro-recap (30 s)"
+msgstr "🌅 Abend-Rückblick (30 s)"
+
+msgid "🌅 Evening recap…"
+msgstr "🌅 Abend-Rückblick…"
+
+msgid "🌐 Connect via browser (Nextcloud)"
+msgstr "🌐 Über Browser verbinden (Nextcloud)"
+
+msgid "🌙 Break"
+msgstr "🌙 Pause"
+
+msgid "🌙 Time for a break"
+msgstr "🌙 Zeit für eine Pause"
+
+msgid "🍽️ Meal"
+msgstr "🍽️ Mahlzeit"
+
+msgid "🎬 Film Mode"
+msgstr "🎬 Film-Modus"
+
+msgid "🎯 Essential"
+msgstr "🎯 Basis"
+
+msgid "🎯 Tunnel-mode subtasks"
+msgstr "🎯 Unteraufgaben im Tunnelmodus"
+
+msgid "📅 Defer remaining"
+msgstr "📅 Rest verschieben"
+
+msgid "📅 Deferred to tomorrow: {title}"
+msgstr "📅 Auf morgen verschoben: {title}"
+
+msgid "📅 {n} task(s) deferred to tomorrow."
+msgstr "📅 {n} Aufgabe(n) auf morgen verschoben."
+
+msgid "📋 Copy"
+msgstr "📋 Kopieren"
+
+msgid "📋 Day Plan"
+msgstr "📋 Tagesplan"
+
+msgid "📋 Day Plan…"
+msgstr "📋 Tagesplan…"
+
+msgid "📋 Open Day Plan"
+msgstr "📋 Tagesplan öffnen"
+
+msgid "📏 Neutral time calibration"
+msgstr "📏 Neutrale Zeitkalibrierung"
+
+msgid "📝 Idea → idea parking"
+msgstr "📝 Idee → Ideenparkplatz"
+
+msgid "📝 Off-screen (+{m}m)"
+msgstr "📝 Abseits des Bildschirms (+{m}m)"
+
+msgid "📝 Parking"
+msgstr "📝 Ideen"
+
+msgid "📥 Nextcloud Notes bridge (mobile / away)"
+msgstr "📥 Nextcloud-Notes-Brücke (mobil / unterwegs)"
+
+msgid "🔀 Open Sas"
+msgstr "🔀 Schleuse öffnen"
+
+msgid "🔀 Transition Sas…"
+msgstr "🔀 Übergangsschleuse…"
+
+msgid "🔁 1-click Routines Bar"
+msgstr "🔁 1-Klick-Routinenleiste"
+
+msgid "🔁 Routines"
+msgstr "🔁 Routinen"
+
+msgid "🔄 Sync"
+msgstr "🔄 Sync"
+
+msgid "🔋 Free day"
+msgstr "🔋 Freier Tag"
+
+msgid "🔋 Free day active"
+msgstr "🔋 Freier Tag aktiv"
+
+msgid "🔒 Requires {dep}"
+msgstr "🔒 Benötigt {dep}"
+
+msgid "🔔 Follow-up"
+msgstr "🔔 Nachfassen"
+
+msgid "🖥️ Workspace isolation"
+msgstr "🖥️ Arbeitsflächen-Isolation"
+
+msgid "🗂️ Backlog & Inbox{badge}…"
+msgstr "🗂️ Speicher & Eingang{badge}…"
+
+msgid "🗂️ Backlog & Inbox…"
+msgstr "🗂️ Speicher & Eingang…"
+
+msgid "🗂️ Task Backlog & Suggestions View"
+msgstr "🗂️ Aufgabenspeicher & Vorschläge"
+
+msgid "🚀 'Just 5 min' Ignition"
+msgstr "🚀 Startimpuls „Nur 5 Min.“"
+
+msgid "🚀 Focus Pack"
+msgstr "🚀 Fokus-Paket"
+
+msgid "🚀 Ignition {m} min: {title}"
+msgstr "🚀 Startimpuls {m} Min.: {title}"
+
+msgid "🚀 {m} min spent on '{title}' — you're rolling!"
+msgstr "🚀 {m} Min. an „{title}“ — du bist drin!"
+
+msgid "🧹 Clear inbox-tasks.md"
+msgstr "🧹 inbox-tasks.md leeren"
+
+msgid "🧹 Quick Tidy"
+msgstr "🧹 Kurz aufräumen"

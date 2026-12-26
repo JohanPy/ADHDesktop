@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adhdesktop"
+version = "1.0.0"
+description = "ADHD-friendly focus, breaks, and day-plan companion for Linux desktops (Cinnamon, GNOME, KDE)"
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.11"
+authors = [
+    {name = "ADHDesktop Contributors"},
+]
+keywords = [
+    "adhd",
+    "linux",
+    "desktop",
+    "gnome",
+    "kde",
+    "cinnamon",
+    "productivity",
+    "caldav",
+    "nextcloud",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment :: Gnome",
+    "Topic :: Desktop Environment :: K Desktop Environment (KDE)",
+    "Topic :: Office/Business :: Scheduling",
+]
+dependencies = [
+    "caldav",
+    "icalendar",
+    "recurring-ical-events",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/adhdesktop/adhdesktop"
+Repository = "https://github.com/adhdesktop/adhdesktop"
+Issues = "https://github.com/adhdesktop/adhdesktop/issues"
+
+[project.scripts]
+adhdesktop = "adhdesktop.cli:main"
+adhdesk = "adhdesktop.cli:main"
+adhdesktop-daemon = "adhdesktop.daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["adhdesktop*"]
+
+[tool.setuptools.package-data]
+adhdesktop = ["locale/*/LC_MESSAGES/*.mo", "locale/*.pot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
