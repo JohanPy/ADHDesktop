@@ -281,6 +281,7 @@ def run_phase2_simulation(fast: bool = False, send_notifications: bool = False) 
 
         # Découverte guidée (exemple : flags à False)
         disc_feats = FeaturesConfig()
+        disc.complete_welcome(datetime(2026, 12, 26, 9, 0, tzinfo=tz))
         disc.record_active_day(datetime(2026, 12, 26, 9, 0, tzinfo=tz))
         disc.record_active_day(datetime(2026, 12, 27, 9, 0, tzinfo=tz))
         offer = disc.get_next_offer(disc_feats, now=now_ref["dt"])
