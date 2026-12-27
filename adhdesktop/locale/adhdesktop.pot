@@ -29,6 +29,9 @@ msgstr ""
 msgid " · defer #{n}"
 msgstr ""
 
+msgid " — defer #{n}"
+msgstr ""
+
 msgid " ⚠ Conflict(s): {files}"
 msgstr ""
 
@@ -41,10 +44,22 @@ msgstr ""
 msgid "+10 min"
 msgstr ""
 
+msgid "+10 min{rep}"
+msgstr ""
+
 msgid "+15 min"
 msgstr ""
 
+msgid "+15 min (elastic cap)"
+msgstr ""
+
+msgid "+5 min (one-time grace to wrap up)"
+msgstr ""
+
 msgid "+5 min (wrap up)"
+msgstr ""
+
+msgid "+7 d"
 msgstr ""
 
 msgid "+{m} min off-screen credited to '{title}'."
@@ -53,19 +68,31 @@ msgstr ""
 msgid "+{m} min on '{title}'{suffix}."
 msgstr ""
 
+msgid "1-click Templates"
+msgstr ""
+
 msgid "1-line quick capture"
 msgstr ""
 
 msgid "10s try:"
 msgstr ""
 
+msgid "1st micro-step (opt.)"
+msgstr ""
+
 msgid "5m Ignition + Tunnel subtasks + Quick capture"
+msgstr ""
+
+msgid "A break warm filter is already active."
 msgstr ""
 
 msgid "ADHDesktop — Dashboard & Preferences"
 msgstr ""
 
 msgid "ADHDesktop — starting…"
+msgstr ""
+
+msgid "Active"
 msgstr ""
 
 msgid "Active day #{d} · effective date {dt} (offset +{off}d) · {on}/{tot} enabled · {logs}/3 logs · next: {nxt}"
@@ -78,6 +105,9 @@ msgid "Active task: {title} ({profile}, {m}m left)"
 msgstr ""
 
 msgid "Active task: {title} ({profile}, ⏰ +{m}m)"
+msgstr ""
+
+msgid "Add / edit steps"
 msgstr ""
 
 msgid "Add 2 non-today tasks to the Backlog, then pull 1 in via '+ Today'."
@@ -107,10 +137,16 @@ msgstr ""
 msgid "After break '{summary}' ({time})"
 msgstr ""
 
+msgid "All"
+msgstr ""
+
 msgid "All 9 progressive options will be turned off and discovery will restart from Day 1. Your tasks, Nextcloud settings, and calendar stay untouched."
 msgstr ""
 
 msgid "All steps for '{title}' are done!"
+msgstr ""
+
+msgid "All themes"
 msgstr ""
 
 msgid "An idea or interruption during deep focus derails everything if you have to click through multiple windows to jot it down or reschedule your day."
@@ -125,16 +161,31 @@ msgstr ""
 msgid "Anti-relapse relock (min):"
 msgstr ""
 
+msgid "Any energy"
+msgstr ""
+
 msgid "App password:"
 msgstr ""
 
 msgid "Append a line to the 'To triage' inbox"
 msgstr ""
 
+msgid "Apply"
+msgstr ""
+
+msgid "Apply {m}m"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
 msgid "Archive or defer non-urgent items"
 msgstr ""
 
 msgid "Auto-detected per desktop"
+msgstr ""
+
+msgid "Available time budget"
 msgstr ""
 
 msgid "Back up and reset ALL ADHDesktop config, tasks, logs, and cache to a fresh install? [y/N] "
@@ -144,6 +195,9 @@ msgid "Back up and reset config, data, and cache to a fresh install"
 msgstr ""
 
 msgid "Backlog by theme"
+msgstr ""
+
+msgid "Backlog suggestions"
 msgstr ""
 
 msgid "Backlog window opened."
@@ -269,6 +323,9 @@ msgstr ""
 msgid "Configuration reloaded."
 msgstr ""
 
+msgid "Confirm"
+msgstr ""
+
 msgid "Connect Nextcloud via browser (Login Flow v2)"
 msgstr ""
 
@@ -287,7 +344,13 @@ msgstr ""
 msgid "Context"
 msgstr ""
 
+msgid "Context (opt.):"
+msgstr ""
+
 msgid "Context name (e.g. Deep Work)"
+msgstr ""
+
+msgid "Context: none"
 msgstr ""
 
 msgid "Contexts & virtual desktops (1-based)"
@@ -308,6 +371,12 @@ msgstr ""
 msgid "Current (do not switch)"
 msgstr ""
 
+msgid "Custom duration (minutes)"
+msgstr ""
+
+msgid "Cutoff:"
+msgstr ""
+
 msgid "Dashboard"
 msgstr ""
 
@@ -320,7 +389,13 @@ msgstr ""
 msgid "Day Plan opened."
 msgstr ""
 
+msgid "Day Plan — ADHDesktop"
+msgstr ""
+
 msgid "Day Plan: pick 1 to 5 tasks against your real free time (or start a quick timer)."
+msgstr ""
+
+msgid "Day blocked"
 msgstr ""
 
 msgid "Day buffer margin (%):"
@@ -347,6 +422,9 @@ msgstr ""
 msgid "Define 1 clear outcome"
 msgstr ""
 
+msgid "Define 1st micro-step"
+msgstr ""
+
 msgid "Delay test bar: {state}."
 msgstr ""
 
@@ -368,16 +446,40 @@ msgstr ""
 msgid "Discovery reset to Day 1."
 msgstr ""
 
+msgid "Dismiss"
+msgstr ""
+
 msgid "Dismissed and snoozed steps reset."
 msgstr ""
 
+msgid "Done"
+msgstr ""
+
+msgid "Dormant (Not before)"
+msgstr ""
+
+msgid "Due YYYY-MM-DD"
+msgstr ""
+
 msgid "Due {date}"
+msgstr ""
+
+msgid "Dump an idea quickly…"
 msgstr ""
 
 msgid "Dump loose thoughts into your idea parking file before locking ({summary})."
 msgstr ""
 
 msgid "Duration in minutes (default: 25)"
+msgstr ""
+
+msgid "Duration:"
+msgstr ""
+
+msgid "E.g. Open the file and write 3 lines"
+msgstr ""
+
+msgid "E.g. Review project specs…"
 msgstr ""
 
 msgid "E.g. Try a 15-minute focus block"
@@ -410,7 +512,13 @@ msgstr ""
 msgid "End"
 msgstr ""
 
+msgid "Energy…"
+msgstr ""
+
 msgid "Enter the CalDAV URL, username, and connect to Nextcloud first."
+msgstr ""
+
+msgid "Enter: submit · Esc: close"
 msgstr ""
 
 msgid "Error: {error}"
@@ -470,6 +578,9 @@ msgstr ""
 msgid "Focus Pack"
 msgstr ""
 
+msgid "Follow-up date YYYY-MM-DD (optional)"
+msgstr ""
+
 msgid "Fri"
 msgstr ""
 
@@ -518,6 +629,9 @@ msgstr ""
 msgid "Idea saved"
 msgstr ""
 
+msgid "Idea, task for tomorrow, or urgent interrupt…"
+msgstr ""
+
 msgid "Idea/task text"
 msgstr ""
 
@@ -527,10 +641,16 @@ msgstr ""
 msgid "Impact: {tasks} moves to tomorrow."
 msgstr ""
 
+msgid "Import"
+msgstr ""
+
 msgid "In progress"
 msgstr ""
 
 msgid "Inactive"
+msgstr ""
+
+msgid "Inbox is empty. Take a breath!"
 msgstr ""
 
 msgid "Inbox scanned: {n} imported."
@@ -540,6 +660,9 @@ msgid "Inbox skipped (modified too recently, mtime guard)."
 msgstr ""
 
 msgid "Internal timeout"
+msgstr ""
+
+msgid "Interval in days after completion"
 msgstr ""
 
 msgid "Invalid CalDAV URL."
@@ -552,6 +675,9 @@ msgid "Invalid Nextcloud server URL: {url}"
 msgstr ""
 
 msgid "Invalid credentials returned: {error}"
+msgstr ""
+
+msgid "Invalid number of days: {val}"
 msgstr ""
 
 msgid "Isolated browser command:"
@@ -608,6 +734,9 @@ msgstr ""
 msgid "Local mode — Nextcloud is not configured."
 msgstr ""
 
+msgid "Mark done"
+msgstr ""
+
 msgid "Minutes (default: 15)"
 msgstr ""
 
@@ -623,16 +752,34 @@ msgstr ""
 msgid "My email (PARTSTAT:DECLINED):"
 msgstr ""
 
+msgid "Net free:"
+msgstr ""
+
 msgid "Neutral summary of actual time per category"
 msgstr ""
 
 msgid "Neutral time summary (last {days} days):"
 msgstr ""
 
+msgid "New recurrence (after completion)…"
+msgstr ""
+
+msgid "New task in backlog…"
+msgstr ""
+
+msgid "New template…"
+msgstr ""
+
 msgid "Next break: {summary} on {date} (in {dur})"
 msgstr ""
 
+msgid "Next task"
+msgstr ""
+
 msgid "Next task not found."
+msgstr ""
+
+msgid "Next: {title}"
 msgstr ""
 
 msgid "Nextcloud (optional)"
@@ -677,6 +824,9 @@ msgstr ""
 msgid "No completed tasks recorded in the last {days} days."
 msgstr ""
 
+msgid "No other pending task in today's plan."
+msgstr ""
+
 msgid "No paused task to resume."
 msgstr ""
 
@@ -689,6 +839,18 @@ msgstr ""
 msgid "No remaining tasks to defer."
 msgstr ""
 
+msgid "No suggestions for this filter."
+msgstr ""
+
+msgid "No tasks logged today."
+msgstr ""
+
+msgid "No tasks match this filter."
+msgstr ""
+
+msgid "No tasks planned yet. Add 1 to 5 tasks below to get started."
+msgstr ""
+
 msgid "No theme"
 msgstr ""
 
@@ -698,7 +860,16 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+msgid "None (current desktop)"
+msgstr ""
+
+msgid "Not before YYYY-MM-DD"
+msgstr ""
+
 msgid "Note: daemon is not running yet."
+msgstr ""
+
+msgid "Nothing left to defer — day wrapped up cleanly."
 msgstr ""
 
 msgid "OFF"
@@ -711,6 +882,9 @@ msgid "ON"
 msgstr ""
 
 msgid "Off-screen time"
+msgstr ""
+
+msgid "One idea per line (optional: {hint})"
 msgstr ""
 
 msgid "One-line bar to park ideas, save for tomorrow, or handle urgencies."
@@ -821,6 +995,9 @@ msgstr ""
 msgid "Pick the first small action"
 msgstr ""
 
+msgid "Planned:"
+msgstr ""
+
 msgid "Planning & Contexts"
 msgstr ""
 
@@ -848,6 +1025,9 @@ msgstr ""
 msgid "Process urgent emails"
 msgstr ""
 
+msgid "Profile:"
+msgstr ""
+
 msgid "Project Planning"
 msgstr ""
 
@@ -861,6 +1041,9 @@ msgid "Protect the rest of your day: open the Sas to park or finish."
 msgstr ""
 
 msgid "Quick Review"
+msgstr ""
+
+msgid "Quick add"
 msgstr ""
 
 msgid "Quick break"
@@ -878,10 +1061,22 @@ msgstr ""
 msgid "Quick capture — ADHDesktop"
 msgstr ""
 
+msgid "Quick note on '{title}' (opt.)"
+msgstr ""
+
+msgid "Quick target:"
+msgstr ""
+
+msgid "Quick task ({m}m)"
+msgstr ""
+
 msgid "Quick timer ({m} min)"
 msgstr ""
 
 msgid "Quit"
+msgstr ""
+
+msgid "Recommended ({pct}%):"
 msgstr ""
 
 msgid "Recommended keyboard shortcuts ({de})"
@@ -894,6 +1089,9 @@ msgid "Recurrence"
 msgstr ""
 
 msgid "Regenerate tasks-overview.md now"
+msgstr ""
+
+msgid "Remaining steps: {steps}"
 msgstr ""
 
 msgid "Repeating chores pile up into guilt-inducing 'overdue' lists, and breaking down recurring work each time drains initiation energy."
@@ -938,6 +1136,9 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
+msgid "Save"
+msgstr ""
+
 msgid "Save settings"
 msgstr ""
 
@@ -948,6 +1149,9 @@ msgid "Scan open notes and inbox"
 msgstr ""
 
 msgid "Schedule a local quick break without editing Nextcloud"
+msgstr ""
+
+msgid "Search…"
 msgstr ""
 
 msgid "See only the current step in the tray — hide the rest."
@@ -963,6 +1167,12 @@ msgid "Send [TEST] notifications"
 msgstr ""
 
 msgid "Server URL, username, and app password are required."
+msgstr ""
+
+msgid "Set as waiting"
+msgstr ""
+
+msgid "Set as waiting…"
 msgstr ""
 
 msgid "Settings saved (config.toml mode 600) and applied."
@@ -995,6 +1205,9 @@ msgstr ""
 msgid "Simulated +{d} day(s) → {date} (active day #{n})."
 msgstr ""
 
+msgid "Singleton Recurrences"
+msgstr ""
+
 msgid "Skip interactive confirmation"
 msgstr ""
 
@@ -1019,6 +1232,12 @@ msgstr ""
 msgid "Sort and start the washer"
 msgstr ""
 
+msgid "Split into steps (1 per line)"
+msgstr ""
+
+msgid "Stalled (≥ 2 defers)"
+msgstr ""
+
 msgid "Start"
 msgstr ""
 
@@ -1040,10 +1259,25 @@ msgstr ""
 msgid "Start the task you resist most with '🚀 Just 5 min'."
 msgstr ""
 
+msgid "Start this task"
+msgstr ""
+
 msgid "Start with 'Just 5 min' ignition"
 msgstr ""
 
+msgid "Step 1 — Park the current task"
+msgstr ""
+
+msgid "Step 2 — Start what comes next"
+msgstr ""
+
+msgid "Step [{idx}/{total}]: {text}"
+msgstr ""
+
 msgid "Step checked"
+msgstr ""
+
+msgid "Still open today"
 msgstr ""
 
 msgid "Stopping without parking unfinished items leaves open loops in your head that make it hard to unwind in the evening."
@@ -1053,6 +1287,9 @@ msgid "Strict cap reached. One-time +5 min grace to wrap up or park cleanly."
 msgstr ""
 
 msgid "Sun"
+msgstr ""
+
+msgid "Switch profile (🔴/🟡/🟢)"
 msgstr ""
 
 msgid "Sync OK ({n} event(s) cached)."
@@ -1070,6 +1307,9 @@ msgstr ""
 msgid "System default"
 msgstr ""
 
+msgid "Target YYYY-MM-DD"
+msgstr ""
+
 msgid "Target {date}"
 msgstr ""
 
@@ -1079,6 +1319,9 @@ msgstr ""
 msgid "Task Backlog — ADHDesktop"
 msgstr ""
 
+msgid "Task Inbox"
+msgstr ""
+
 msgid "Task Overview (read-only — ADHDesktop)"
 msgstr ""
 
@@ -1086,6 +1329,9 @@ msgid "Task added: {title} ({m}m, {profile})."
 msgstr ""
 
 msgid "Task completed"
+msgstr ""
+
+msgid "Task created from template."
 msgstr ""
 
 msgid "Task not found in backlog."
@@ -1100,10 +1346,16 @@ msgstr ""
 msgid "Task started: {title}"
 msgstr ""
 
+msgid "Task steps (1 per line)"
+msgstr ""
+
 msgid "Task timer started"
 msgstr ""
 
 msgid "Task title"
+msgstr ""
+
+msgid "Task title…"
 msgstr ""
 
 msgid "Template"
@@ -1136,6 +1388,9 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+msgid "Theme…"
+msgstr ""
+
 msgid "This task is already in the Day Plan."
 msgstr ""
 
@@ -1151,13 +1406,28 @@ msgstr ""
 msgid "Time blindness makes estimates tricky. Hints grounded in your own real durations replace guesswork without ever judging you."
 msgstr ""
 
+msgid "Time logged today: {dur}"
+msgstr ""
+
 msgid "Timed out (5 min): connection was not approved in the browser."
 msgstr ""
 
 msgid "To triage (inbox)"
 msgstr ""
 
+msgid "Today"
+msgstr ""
+
 msgid "Today menu"
+msgstr ""
+
+msgid "Today's progress"
+msgstr ""
+
+msgid "Today's tasks"
+msgstr ""
+
+msgid "Tomorrow"
 msgstr ""
 
 msgid "Transition Sas"
@@ -1193,6 +1463,9 @@ msgstr ""
 msgid "Turn off progressive options and restart Day 1 onboarding"
 msgstr ""
 
+msgid "URL / file (opt.)"
+msgstr ""
+
 msgid "Unable to apply warm filter on {de} (check RGB gamma or display backend)."
 msgstr ""
 
@@ -1203,6 +1476,9 @@ msgid "Unable to reach {endpoint}: {error}"
 msgstr ""
 
 msgid "Unexpected error while waiting for approval (HTTP {code})."
+msgstr ""
+
+msgid "Unfinished yesterday (1-click import)"
 msgstr ""
 
 msgid "Unknown command: {cmd}"
@@ -1238,6 +1514,9 @@ msgstr ""
 msgid "Waiting"
 msgstr ""
 
+msgid "Waiting for (person, team, email…)"
+msgstr ""
+
 msgid "Waiting for approval in your browser (Ctrl+C to cancel)…"
 msgstr ""
 
@@ -1269,6 +1548,9 @@ msgid "Weekly Admin & Inbox Reset"
 msgstr ""
 
 msgid "Welcome back? ({m} min idle)"
+msgstr ""
+
+msgid "Where I left off / next micro-step to resume:"
 msgstr ""
 
 msgid "With no action, the block continues silently ({rem} min left)."
@@ -1308,6 +1590,21 @@ msgid "application"
 msgstr ""
 
 msgid "backlog empty"
+msgstr ""
+
+msgid "busy:"
+msgstr ""
+
+msgid "d"
+msgstr ""
+
+msgid "desktop {n}"
+msgstr ""
+
+msgid "due"
+msgstr ""
+
+msgid "every"
 msgstr ""
 
 msgid "follow-up"
@@ -1358,6 +1655,12 @@ msgstr ""
 msgid "task(s)"
 msgstr ""
 
+msgid "wake"
+msgstr ""
+
+msgid "weekly"
+msgstr ""
+
 msgid "{days} active day(s) · {logs}/3 calibration logs"
 msgstr ""
 
@@ -1385,6 +1688,9 @@ msgstr ""
 msgid "{file} was modified since the last scan — clear canceled and rescan triggered to prevent data loss."
 msgstr ""
 
+msgid "{mark} {title} — est. {est}m / actual {act}m"
+msgstr ""
+
 msgid "{m} min"
 msgstr ""
 
@@ -1394,7 +1700,13 @@ msgstr ""
 msgid "{n} calendar(s) found."
 msgstr ""
 
+msgid "{n} d after completion"
+msgstr ""
+
 msgid "{on} / {total} features enabled"
+msgstr ""
+
+msgid "{planned} / {rec} recommended"
 msgstr ""
 
 msgid "{summary} at {time} — start wrapping up what you are doing."
@@ -1439,10 +1751,19 @@ msgstr ""
 msgid "• Write 1 short step per line when adding a task.\n• The tray shows only step 1/N with a '✅ Step done' action.\n• Remaining steps sync back if you continue tomorrow."
 msgstr ""
 
+msgid "→ Tomorrow"
+msgstr ""
+
 msgid "↩ Cancel Film"
 msgstr ""
 
+msgid "↩️ Later today"
+msgstr ""
+
 msgid "↩️ Parked for later today: {title}"
+msgstr ""
+
+msgid "↩️ Resume: "
 msgstr ""
 
 msgid "↩️ Turn off"
@@ -1469,7 +1790,13 @@ msgstr ""
 msgid "⏩ +2 d"
 msgstr ""
 
+msgid "⏭️ Block done (continue later)"
+msgstr ""
+
 msgid "⏭️ Block finished (to continue): {title}"
+msgstr ""
+
+msgid "⏰ Overtime"
 msgstr ""
 
 msgid "⏱️ Quick task timer"
@@ -1484,6 +1811,15 @@ msgstr ""
 msgid "⏸ Keep paused (ignore {m}m)"
 msgstr ""
 
+msgid "⏸ Pause"
+msgstr ""
+
+msgid "⏸ Paused"
+msgstr ""
+
+msgid "▶ Add and start"
+msgstr ""
+
 msgid "▶ Continue ({m}m)"
 msgstr ""
 
@@ -1493,19 +1829,43 @@ msgstr ""
 msgid "▶ Guide"
 msgstr ""
 
+msgid "▶ In progress"
+msgstr ""
+
 msgid "▶ Let's go: {title}"
 msgstr ""
 
 msgid "▶ Quick try (1 task)"
 msgstr ""
 
+msgid "▶ Resume"
+msgstr ""
+
+msgid "▶ Start"
+msgstr ""
+
+msgid "▶ Start 1st task"
+msgstr ""
+
+msgid "▶ Start B"
+msgstr ""
+
+msgid "▶ Start now"
+msgstr ""
+
 msgid "▶ Try now"
+msgstr ""
+
+msgid "☕ 3 min buffer before B"
 msgstr ""
 
 msgid "☕ Break"
 msgstr ""
 
 msgid "☕ Buffer — next: {title}"
+msgstr ""
+
+msgid "☕ Stand up / drink water"
 msgstr ""
 
 msgid "☕ {m} min buffer — next: {title}"
@@ -1517,7 +1877,16 @@ msgstr ""
 msgid "♻️ Open Templates"
 msgstr ""
 
+msgid "♻️ Templates & Recurrences"
+msgstr ""
+
 msgid "♻️ Templates ready — create a multi-step task in 1 click from the Templates tab."
+msgstr ""
+
+msgid "⚙️ Auto"
+msgstr ""
+
+msgid "⚙️ Autopilot"
 msgstr ""
 
 msgid "⚙️ Connect Nextcloud (optional)"
@@ -1529,6 +1898,9 @@ msgstr ""
 msgid "⚠ Break '{summary}' in {m} min ({time})!"
 msgstr ""
 
+msgid "⚠ Nextcloud conflict detected: {files}"
+msgstr ""
+
 msgid "⚠ Offline / sync error (48h cache active):"
 msgstr ""
 
@@ -1536,6 +1908,9 @@ msgid "⚠ Offline / sync error (48h cache active): {error}"
 msgstr ""
 
 msgid "⚠ Offline / sync error (48h cache): {error}"
+msgstr ""
+
+msgid "⚠ Secondary calendar offline (cache kept):"
 msgstr ""
 
 msgid "⚠ Secondary calendar: {error}"
@@ -1556,7 +1931,19 @@ msgstr ""
 msgid "⚡ Quick capture…"
 msgstr ""
 
+msgid "✂️ Micro-step"
+msgstr ""
+
+msgid "✂️ Split into steps"
+msgstr ""
+
+msgid "✂️ Split into steps (1 per line, opt.)"
+msgstr ""
+
 msgid "✅ '{done}' done → next [{nidx}/{ntot}]: {nxt}"
+msgstr ""
+
+msgid "✅ Complete"
 msgstr ""
 
 msgid "✅ Complete active task"
@@ -1569,6 +1956,9 @@ msgid "✅ Completed: {title}"
 msgstr ""
 
 msgid "✅ Done"
+msgstr ""
+
+msgid "✅ Save to backlog"
 msgstr ""
 
 msgid "✅ Step done"
@@ -1619,19 +2009,43 @@ msgstr ""
 msgid "✨ Ready"
 msgstr ""
 
+msgid "➕ Add"
+msgstr ""
+
 msgid "➕ Add a context"
+msgstr ""
+
+msgid "➕ Add to plan"
 msgstr ""
 
 msgid "➕ Continue"
 msgstr ""
 
+msgid "➕ Create task"
+msgstr ""
+
+msgid "➕ Recurrence"
+msgstr ""
+
+msgid "➕ Send to today"
+msgstr ""
+
 msgid "➕ Start a task…"
+msgstr ""
+
+msgid "➕ Template"
+msgstr ""
+
+msgid "➕ Today"
 msgstr ""
 
 msgid "🌅 30s recap"
 msgstr ""
 
 msgid "🌅 Evening micro-recap (30 s)"
+msgstr ""
+
+msgid "🌅 Evening recap"
 msgstr ""
 
 msgid "🌅 Evening recap ready — offered quietly before your end-of-day break."
@@ -1664,6 +2078,9 @@ msgstr ""
 msgid "🎯 Tunnel-mode subtasks"
 msgstr ""
 
+msgid "🏁 Task finished"
+msgstr ""
+
 msgid "👁️ Preview now"
 msgstr ""
 
@@ -1682,10 +2099,25 @@ msgstr ""
 msgid "📅 +7 d"
 msgstr ""
 
+msgid "📅 All day: {titles}"
+msgstr ""
+
 msgid "📅 Defer remaining"
 msgstr ""
 
+msgid "📅 Defer remaining to tomorrow"
+msgstr ""
+
+msgid "📅 Defer {n} remaining to tomorrow"
+msgstr ""
+
 msgid "📅 Deferred to tomorrow: {title}"
+msgstr ""
+
+msgid "📅 For tomorrow"
+msgstr ""
+
+msgid "📅 Tomorrow"
 msgstr ""
 
 msgid "📅 {n} task(s) deferred to tomorrow."
@@ -1727,7 +2159,19 @@ msgstr ""
 msgid "📥 Notes bridge ready — add a line in {path}"
 msgstr ""
 
+msgid "📥 Park"
+msgstr ""
+
+msgid "📥 To triage"
+msgstr ""
+
+msgid "📥 To triage ({n})"
+msgstr ""
+
 msgid "🔀 Open Sas"
+msgstr ""
+
+msgid "🔀 Sas"
 msgstr ""
 
 msgid "🔀 Transition Sas…"
@@ -1740,6 +2184,9 @@ msgid "🔁 Routines"
 msgstr ""
 
 msgid "🔁 Routines bar visible below (also in tray) — 1 click for Meal, Break, or Tidy."
+msgstr ""
+
+msgid "🔄 Scan inbox"
 msgstr ""
 
 msgid "🔄 Sync"
@@ -1757,6 +2204,9 @@ msgstr ""
 msgid "🔔 Follow-up"
 msgstr ""
 
+msgid "🔴 Urgent"
+msgstr ""
+
 msgid "🕒 Later"
 msgstr ""
 
@@ -1767,6 +2217,9 @@ msgid "🕒 Tomorrow"
 msgstr ""
 
 msgid "🖥️ Workspace isolation"
+msgstr ""
+
+msgid "🗂️ Backlog"
 msgstr ""
 
 msgid "🗂️ Backlog & Inbox{badge}…"
@@ -1781,7 +2234,13 @@ msgstr ""
 msgid "🗂️ Open Backlog"
 msgstr ""
 
+msgid "🗂️ Open full backlog…"
+msgstr ""
+
 msgid "🗂️ Task Backlog & Suggestions View"
+msgstr ""
+
+msgid "🗑️ Delete"
 msgstr ""
 
 msgid "🚀 'Just 5 min' Ignition"
@@ -1796,7 +2255,34 @@ msgstr ""
 msgid "🚀 Ignition {m} min: {title}"
 msgstr ""
 
+msgid "🚀 Just 5 min"
+msgstr ""
+
+msgid "🚀 ignition"
+msgstr ""
+
 msgid "🚀 {m} min spent on '{title}' — you're rolling!"
+msgstr ""
+
+msgid "🚨 Launch interrupt"
+msgstr ""
+
+msgid "🚨 Urgent interrupt now"
+msgstr ""
+
+msgid "🛑 Stop without chaining"
+msgstr ""
+
+msgid "🟡 Focus"
+msgstr ""
+
+msgid "🟢 Deferrable"
+msgstr ""
+
+msgid "🧠 Fresh"
+msgstr ""
+
+msgid "🧠 Fresh mind"
 msgstr ""
 
 msgid "🧪 Delay test"

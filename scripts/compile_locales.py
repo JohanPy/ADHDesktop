@@ -184,11 +184,22 @@ def main(argv: list[str] | None = None) -> int:
         if not args.check:
             return 0
 
+    all_errors: list[str] = []
     expected: set[str] | None = None
     if POT_PATH.exists():
         expected = {mid for mid, _ in parse_po_entries(POT_PATH)}
+    if args.check:
+        ast_msgids = set(extract_msgids_from_source(SRC_DIR))
+        if expected is None:
+            all_errors.append(f"[pot] missing template: {POT_PATH}")
+        else:
+            missing_in_pot = sorted(ast_msgids - expected)
+            extra_in_pot = sorted(expected - ast_msgids)
+            for mid in missing_in_pot:
+                all_errors.append(f"[pot] msgid present in source but missing in .pot: {mid!r}")
+            for mid in extra_in_pot:
+                all_errors.append(f"[pot] obsolete msgid in .pot not present in source: {mid!r}")
 
-    all_errors: list[str] = []
     for lang in LANGUAGES:
         po_path = LOCALE_DIR / lang / "LC_MESSAGES" / "adhdesktop.po"
         mo_path = LOCALE_DIR / lang / "LC_MESSAGES" / "adhdesktop.mo"

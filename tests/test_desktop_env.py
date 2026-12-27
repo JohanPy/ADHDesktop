@@ -231,3 +231,77 @@ def test_build_dbusmenu_tree():
     for cb in cbs.values():
         cb()
     assert triggered == ["plan", "iso", "break"]
+
+
+def test_dbus_sni_get_layout_variant_valid():
+    import pytest
+
+    glib = pytest.importorskip("gi.repository.GLib")
+    from adhdesktop.tray import DbusSNITrayBackend
+
+    root, _cbs = build_dbusmenu_tree(
+        [
+            {"type": "item", "label": "Day Plan", "on_activate": lambda: None},
+            {"type": "separator"},
+            {"type": "check", "label": "Isolation", "checked": True, "on_activate": lambda: None},
+            {
+                "type": "submenu",
+                "label": "Quick",
+                "children": [{"type": "item", "label": "15m", "on_activate": lambda: None}],
+            },
+        ]
+    )
+    backend = object.__new__(DbusSNITrayBackend)
+    backend._GLib = glib
+    backend._root_node = root
+    backend._revision = 7
+
+    reply = backend._build_get_layout_reply(0, -1)
+    assert reply.get_type_string() == "(u(ia{sv}av))"
+    unpacked = reply.unpack()
+    assert unpacked[0] == 7
+    assert unpacked[1][0] == 0
+    assert len(unpacked[1][2]) == 4
+
+
+def test_warm_filter_gnome_snapshot_persists_and_recovers_after_crash(tmp_path):
+    snap_path = tmp_path / "gnome_nl_snapshot.json"
+    state = {
+        "night-light-enabled": "false",
+        "night-light-temperature": "uint32 4800",
+        "night-light-schedule-automatic": "true",
+        "night-light-schedule-from": "20.0",
+        "night-light-schedule-to": "6.0",
+    }
+    initial = dict(state)
+
+    def fake_run(cmd, **_kwargs):
+        if cmd[:2] == ["gsettings", "get"]:
+            return SimpleNamespace(returncode=0, stdout=state[cmd[3]] + "\n", stderr="")
+        if cmd[:2] == ["gsettings", "set"]:
+            state[cmd[3]] = cmd[4]
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        return SimpleNamespace(returncode=1, stdout="", stderr="")
+
+    ctrl1 = WarmFilterController(
+        desktop_info=DesktopInfo("gnome", "wayland"),
+        run=fake_run,
+        which=lambda c: "/usr/bin/gsettings" if c == "gsettings" else None,
+        env={"WAYLAND_DISPLAY": "wayland-0"},
+        snapshot_path=snap_path,
+    )
+    assert ctrl1.apply(True, target_gamma="1.0:0.86:0.72", intensity=1.0) is True
+    assert snap_path.exists()
+    assert state["night-light-enabled"] == "true"
+
+    # Simulate process crash (ctrl1 dropped without calling restore)
+    ctrl2 = WarmFilterController(
+        desktop_info=DesktopInfo("gnome", "wayland"),
+        run=fake_run,
+        which=lambda c: "/usr/bin/gsettings" if c == "gsettings" else None,
+        env={"WAYLAND_DISPLAY": "wayland-0"},
+        snapshot_path=snap_path,
+    )
+    assert ctrl2.recover_if_dirty() is True
+    assert state == initial
+    assert not snap_path.exists()

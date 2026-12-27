@@ -591,13 +591,16 @@ class DbusSNITrayBackend:
                 return found
         return None
 
+    def _build_get_layout_reply(self, parent_id: int, depth: int):
+        node = self._find_node(self._root_node, parent_id) or self._root_node
+        layout = self._node_to_variant(node, depth)
+        return self._GLib.Variant.new_tuple(self._GLib.Variant("u", self._revision), layout)
+
     def _on_menu_call(self, _conn, _sender, _path, _iface, method, params, invocation) -> None:
         GLib = self._GLib
         if method == "GetLayout":
             parent_id, depth, _prop_names = params.unpack()
-            node = self._find_node(self._root_node, parent_id) or self._root_node
-            layout = self._node_to_variant(node, depth)
-            invocation.return_value(GLib.Variant("(u(ia{sv}av))", (self._revision, layout.unpack())))
+            invocation.return_value(self._build_get_layout_reply(parent_id, depth))
             return
         if method == "GetGroupProperties":
             ids, _prop_names = params.unpack()

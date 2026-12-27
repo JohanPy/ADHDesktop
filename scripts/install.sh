@@ -47,6 +47,10 @@ if ! command -v python3 >/dev/null 2>&1; then
     echo "Error: python3 (>= 3.11) is required." >&2
     exit 1
 fi
+if ! python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)'; then
+    echo "Error: Python 3.11 or newer is required (found: $(python3 --version))." >&2
+    exit 1
+fi
 
 if ! python3 -c "import gi" >/dev/null 2>&1; then
     echo "Warning: PyGObject (gi) is not visible to python3." >&2
@@ -73,11 +77,15 @@ ln -sf "$VENV_DIR/bin/adhdesktop-daemon" "$BIN_DIR/adhdesktop-daemon"
 
 echo "==> Installing desktop entry and icon..."
 cp "$REPO_DIR/desktop/$APP_ID.svg" "$ICONS_DIR/$APP_ID.svg"
-cp "$REPO_DIR/desktop/$APP_ID.desktop" "$APPS_DIR/$APP_ID.desktop"
+sed -e "s|^Exec=.*|Exec=$BIN_DIR/adhdesktop-daemon|" \
+    -e "s|^TryExec=.*|TryExec=$BIN_DIR/adhdesktop-daemon|" \
+    "$REPO_DIR/desktop/$APP_ID.desktop" > "$APPS_DIR/$APP_ID.desktop"
 
 if [ "$WITH_AUTOSTART" -eq 1 ]; then
     mkdir -p "$AUTOSTART_DIR"
-    sed "s|^Exec=.*|Exec=$BIN_DIR/adhdesktop-daemon|" "$REPO_DIR/desktop/$APP_ID.desktop" > "$AUTOSTART_DIR/$APP_ID.desktop"
+    sed -e "s|^Exec=.*|Exec=$BIN_DIR/adhdesktop-daemon|" \
+        -e "s|^TryExec=.*|TryExec=$BIN_DIR/adhdesktop-daemon|" \
+        "$REPO_DIR/desktop/$APP_ID.desktop" > "$AUTOSTART_DIR/$APP_ID.desktop"
     echo "==> Autostart enabled at $AUTOSTART_DIR/$APP_ID.desktop"
 fi
 

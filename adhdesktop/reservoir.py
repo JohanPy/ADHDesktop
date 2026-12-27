@@ -101,7 +101,7 @@ class ReservoirTask:
         default_est = BUCKET_TO_MINUTES.get(bucket, 30) if bucket else 30
         return cls(
             id=str(data.get("id") or uuid.uuid4().hex[:8]),
-            title=str(data.get("title") or "Tâche"),
+            title=str(data.get("title") or _("Task")),
             theme=data.get("theme") or None,
             nature=str(data.get("nature") or "pro"),
             status=str(data.get("status") or "open"),
@@ -145,7 +145,7 @@ class TaskTemplate:
     def from_dict(cls, data: dict) -> "TaskTemplate":
         return cls(
             id=str(data.get("id") or uuid.uuid4().hex[:8]),
-            name=str(data.get("name") or "Modèle"),
+            name=str(data.get("name") or _("Template")),
             theme=data.get("theme") or None,
             default_profile=str(data.get("default_profile") or "focus"),
             estimated_bucket=str(data.get("estimated_bucket") or "30m"),
@@ -179,7 +179,7 @@ class RecurringRule:
     def from_dict(cls, data: dict) -> "RecurringRule":
         return cls(
             id=str(data.get("id") or uuid.uuid4().hex[:8]),
-            name=str(data.get("name") or "Récurrence"),
+            name=str(data.get("name") or _("Recurrence")),
             enabled=bool(data.get("enabled", True)),
             theme=data.get("theme") or None,
             default_profile=str(data.get("default_profile") or "reportable"),

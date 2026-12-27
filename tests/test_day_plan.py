@@ -443,3 +443,47 @@ def test_urgent_interrupt_preview_and_evening_recap():
     n2, _ = engine.defer_all_remaining_to_tomorrow()
     assert n1 == 3 and n2 == 0
     assert len(engine.state.carry_over) == 3
+
+
+def test_defer_and_rollover_no_double_deferred_days():
+    from adhdesktop.reservoir import ReservoirEngine
+
+    tz = ZoneInfo("Europe/Paris")
+    now_ref = {"dt": datetime(2026, 12, 28, 10, 0, tzinfo=tz)}
+    mono_ref = {"t": 0.0}
+    cfg = Config()
+    reservoir = ReservoirEngine(cfg, wall_clock=lambda: now_ref["dt"])
+    rt1 = reservoir.add_task("Task 1")
+    rt2 = reservoir.add_task("Task 2")
+
+    engine = DayPlanEngine(
+        config=cfg,
+        backend=FakeDayBackend(),
+        wall_clock=lambda: now_ref["dt"],
+        monotonic_clock=lambda: mono_ref["t"],
+        on_task_sync=lambda **kw: reservoir.sync_from_day_plan(**kw, now=now_ref["dt"]),
+    )
+    t1 = engine.add_task("Task 1", source_task_id=rt1.id)
+    engine.add_task("Task 2", source_task_id=rt2.id)
+
+    engine.defer_task(t1.id)
+    engine.defer_all_remaining_to_tomorrow()
+    assert reservoir.get_task(rt1.id).deferred_days == 1
+    assert reservoir.get_task(rt2.id).deferred_days == 1
+
+    # Midnight rollover must NOT increment deferred_days a second time
+    now_ref["dt"] = datetime(2026, 12, 29, 8, 30, tzinfo=tz)
+    mono_ref["t"] += 10.0
+    engine.tick()
+    assert reservoir.get_task(rt1.id).deferred_days == 1
+    assert reservoir.get_task(rt2.id).deferred_days == 1
+
+
+def test_start_task_clears_free_day_and_timer_ticks():
+    _, now_ref, mono_ref, _, engine = _make_engine()
+    engine.set_free_day(True)
+    task = engine.add_task("Quick focus", estimated_minutes=10, start_now=True)
+    assert engine.state.free_day is False
+    before = task.budget_remaining_seconds
+    _advance(engine, now_ref, mono_ref, 60.0)
+    assert task.budget_remaining_seconds < before

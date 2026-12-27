@@ -15,7 +15,7 @@ import tempfile
 from typing import Callable
 
 from adhdesktop.calendar_sync import CalendarEvent
-from adhdesktop.config import Config
+from adhdesktop.config import Config, DEFAULT_CACHE_DIR
 from adhdesktop.desktop_env import (
     DesktopInfo,
     WarmFilterController,
@@ -609,7 +609,7 @@ def is_file_already_open(path: Path) -> bool:
         return False
     try:
         proc = subprocess.run(
-            ["pgrep", "-f", path.name],
+            ["pgrep", "-f", "--", re.escape(path.name)],
             capture_output=True,
             text=True,
             timeout=3,
@@ -654,7 +654,9 @@ class SystemActions:
         self.warm_filter = WarmFilterController(
             desktop_info=self.desktop_info,
             gamma_interpolator=interpolate_gamma,
+            snapshot_path=DEFAULT_CACHE_DIR / "gnome_night_light_snapshot.json",
         )
+        self.warm_filter.recover_if_dirty()
         self._on_action = on_action
         self._notify_ready = False
         self._notify_supports_actions = False

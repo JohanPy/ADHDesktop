@@ -12,15 +12,32 @@ PlasmoidItem {
     property string trayLabel: "ADHDesktop"
     property string summaryLine: "Connecting to ADHDesktop daemon…"
     property bool daemonOnline: false
+    property bool filmActive: false
+    readonly property string statusCommand: adhCmd("status --json")
 
-    function runCmd(cmd) {
-        execSource.connectSource(cmd)
+    function adhCmd(args) {
+        return 'PATH="$HOME/.local/bin:$PATH" adhdesktop ' + args
+    }
+
+    function runCmd(args) {
+        execSource.connectSource(adhCmd(args))
+    }
+
+    function currentSubtask(active) {
+        var list = (active && Array.isArray(active.subtasks)) ? active.subtasks : []
+        for (var i = 0; i < list.length; i++) {
+            if (list[i] && !list[i].done && list[i].text) {
+                return {index: i + 1, total: list.length, text: String(list[i].text)}
+            }
+        }
+        return null
     }
 
     function updateFromJson(raw) {
         try {
             var st = JSON.parse(raw)
             root.daemonOnline = true
+            root.filmActive = Boolean(st.film_active)
             root.summaryLine = st.summary_line || "ADHDesktop"
             var dp = st.day_plan
             if (st.mode === "active" || st.mode === "film" || st.mode === "snoozed") {
@@ -31,20 +48,28 @@ PlasmoidItem {
                 var s = String(rem % 60).padStart(2, "0")
                 root.trayLabel = "☕ " + m + ":" + s
             } else if (dp && dp.active_task) {
-                var t = String(dp.active_task.title || "Task").slice(0, 16)
-                if (dp.active_task.status === "overtime") {
-                    var ov = Math.max(1, Math.floor((dp.active_task.overtime_seconds || 0) / 60))
-                    root.trayLabel = "⏰ +" + ov + "m · " + t
+                var active = dp.active_task
+                var tunnelOn = Boolean(st.features && st.features.subtasks_tunnel)
+                var step = tunnelOn ? root.currentSubtask(active) : null
+                var rawTitle = step ? step.text : String(active.title || "Task")
+                var stepTag = step ? (" " + step.index + "/" + step.total) : ""
+                var t = rawTitle.slice(0, step ? 12 : 16)
+                if (active.status === "overtime") {
+                    var ov = Math.max(1, Math.floor((active.overtime_seconds || 0) / 60))
+                    root.trayLabel = "⏰ +" + ov + "m · " + t + stepTag
+                } else if (active.ignition_active && !active.ignition_t0_notified) {
+                    var ignLeft = Math.max(1, Math.ceil((active.ignition_remaining_seconds || 0) / 60))
+                    root.trayLabel = "🚀 " + t + stepTag + " · " + ignLeft + "m"
                 } else {
-                    var left = Math.max(1, Math.ceil((dp.active_task.budget_remaining_seconds || 0) / 60))
-                    var icon = (dp.active_task.ignition_active && !dp.active_task.ignition_t0_notified) ? "🚀" : "🎯"
-                    root.trayLabel = icon + " " + t + " · " + left + "m"
+                    var left = Math.max(1, Math.ceil((active.budget_remaining_seconds || 0) / 60))
+                    root.trayLabel = "🎯 " + t + stepTag + " · " + left + "m"
                 }
             } else {
                 root.trayLabel = st.label || "ADHDesktop"
             }
         } catch (e) {
             root.daemonOnline = false
+            root.filmActive = false
             root.summaryLine = "Daemon not running"
             root.trayLabel = "ADHDesktop"
         }
@@ -56,11 +81,20 @@ PlasmoidItem {
         connectedSources: []
         onNewData: function(sourceName, data) {
             var out = data["stdout"] || ""
-            if (sourceName === "adhdesktop status --json") {
+            if (sourceName === root.statusCommand) {
                 root.updateFromJson(out)
+            } else {
+                refreshTimer.restart()
             }
             disconnectSource(sourceName)
         }
+    }
+
+    Timer {
+        id: refreshTimer
+        interval: 250
+        repeat: false
+        onTriggered: root.runCmd("status --json")
     }
 
     Timer {
@@ -68,7 +102,7 @@ PlasmoidItem {
         running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: root.runCmd("adhdesktop status --json")
+        onTriggered: root.runCmd("status --json")
     }
 
     toolTipMainText: root.trayLabel
@@ -114,22 +148,22 @@ PlasmoidItem {
         PlasmaComponents3.Button {
             Layout.fillWidth: true
             text: "📋 Day Plan…"
-            onClicked: root.runCmd("adhdesktop plan")
+            onClicked: root.runCmd("plan")
         }
         PlasmaComponents3.Button {
             Layout.fillWidth: true
             text: "🔀 Transition Sas…"
-            onClicked: root.runCmd("adhdesktop sas")
+            onClicked: root.runCmd("sas")
         }
         PlasmaComponents3.Button {
             Layout.fillWidth: true
             text: "⚡ Quick Capture…"
-            onClicked: root.runCmd("adhdesktop capture")
+            onClicked: root.runCmd("capture")
         }
         PlasmaComponents3.Button {
             Layout.fillWidth: true
             text: "✅ Step Done"
-            onClicked: root.runCmd("adhdesktop step-done")
+            onClicked: root.runCmd("step-done")
         }
 
         Kirigami.Separator { Layout.fillWidth: true }
@@ -139,19 +173,19 @@ PlasmoidItem {
             PlasmaComponents3.Button {
                 Layout.fillWidth: true
                 text: "⏸ +15m"
-                onClicked: root.runCmd("adhdesktop snooze 15")
+                onClicked: root.runCmd("snooze 15")
             }
             PlasmaComponents3.Button {
                 Layout.fillWidth: true
-                text: "🎬 Film Mode"
-                onClicked: root.runCmd("adhdesktop film")
+                text: root.filmActive ? "↩ Cancel Film" : "🎬 Film Mode"
+                onClicked: root.runCmd(root.filmActive ? "film --cancel" : "film")
             }
         }
 
         PlasmaComponents3.Button {
             Layout.fillWidth: true
             text: "⚙ Preferences…"
-            onClicked: root.runCmd("adhdesktop prefs")
+            onClicked: root.runCmd("prefs")
         }
     }
 }

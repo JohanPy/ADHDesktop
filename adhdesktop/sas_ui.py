@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Callable
 
 import gi
@@ -19,13 +18,17 @@ from adhdesktop.day_plan import (
     get_current_subtask,
     normalize_subtasks,
 )
-from adhdesktop.ui_style import add_escape_close, install_app_css, make_pill_label
+from adhdesktop.ui_style import add_escape_close, install_app_css
 
-_PROFILE_CHOICES = [
-    ("urgent", "🔴 Urgent"),
-    ("focus", "🟡 Focus"),
-    ("reportable", "🟢 Reportable"),
-]
+
+def _profile_choices() -> list[tuple[str, str]]:
+    return [
+        ("urgent", _("🔴 Urgent")),
+        ("focus", _("🟡 Focus")),
+        ("reportable", _("🟢 Deferrable")),
+    ]
+
+
 _DURATION_CHOICES = [15, 30, 45, 60, 90]
 
 
@@ -100,7 +103,7 @@ class DayPlanWindow(Gtk.Window):
         is_test_bar_visible: Callable[[], bool] | None = None,
         on_sim_action: Callable[[str], None] | None = None,
     ) -> None:
-        super().__init__(title="Plan du jour — ADHDesktop")
+        super().__init__(title=_("Day Plan — ADHDesktop"))
         self.set_default_size(720, 680)
         self.set_border_width(12)
         self.set_icon_name("view-list-symbolic")
@@ -288,13 +291,13 @@ class DayPlanWindow(Gtk.Window):
         self._hero_step_lbl = Gtk.Label(xalign=0)
         self._hero_step_lbl.set_line_wrap(True)
         hero_btns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        self._hero_step_btn = Gtk.Button(label="✅ Étape faite")
+        self._hero_step_btn = Gtk.Button(label=_("✅ Step done"))
         self._hero_step_btn.connect("clicked", self._handle_hero_step_done)
-        self._hero_pause_btn = Gtk.Button(label="⏸ Pause")
+        self._hero_pause_btn = Gtk.Button(label=_("⏸ Pause"))
         self._hero_pause_btn.connect("clicked", self._handle_hero_pause_resume)
-        self._hero_sas_btn = Gtk.Button(label="🔀 Sas")
+        self._hero_sas_btn = Gtk.Button(label=_("🔀 Sas"))
         self._hero_sas_btn.connect("clicked", lambda *_: self._on_open_sas())
-        self._hero_done_btn = Gtk.Button(label="✅ Terminer")
+        self._hero_done_btn = Gtk.Button(label=_("✅ Complete"))
         self._hero_done_btn.get_style_context().add_class("suggested-action")
         self._hero_done_btn.connect("clicked", self._handle_hero_task_done)
         for hb in (self._hero_step_btn, self._hero_pause_btn, self._hero_sas_btn, self._hero_done_btn):
@@ -309,14 +312,14 @@ class DayPlanWindow(Gtk.Window):
         self._allday_box.get_style_context().add_class("banner-allday")
         self._allday_lbl = Gtk.Label(xalign=0)
         self._allday_lbl.set_line_wrap(True)
-        self._allday_check = Gtk.CheckButton(label="Journée bloquée")
+        self._allday_check = Gtk.CheckButton(label=_("Day blocked"))
         self._allday_check.connect("toggled", self._handle_allday_toggled)
         self._allday_box.pack_start(self._allday_lbl, True, True, 0)
         self._allday_box.pack_end(self._allday_check, False, False, 0)
         root.pack_start(self._allday_box, False, False, 0)
 
         # En-tête budget temps réel
-        budget_frame = Gtk.Frame(label="Budget temps disponible")
+        budget_frame = Gtk.Frame(label=_("Available time budget"))
         b_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         b_box.set_border_width(8)
         budget_frame.add(b_box)
@@ -338,7 +341,7 @@ class DayPlanWindow(Gtk.Window):
             self._manual_btns[mins] = tb
             ctrl_row.pack_start(tb, False, False, 0)
 
-        iso_lbl = Gtk.Label(label="🖥️ Cloisonnement bureaux")
+        iso_lbl = Gtk.Label(label=_("🖥️ Workspace isolation"))
         self._iso_switch = Gtk.Switch()
         self._iso_switch.connect("state-set", self._handle_isolation_switch)
         ctrl_row.pack_end(self._iso_switch, False, False, 0)
@@ -353,7 +356,7 @@ class DayPlanWindow(Gtk.Window):
         root.pack_start(self._busy_err_lbl, False, False, 0)
 
         # Section carry_over de la veille
-        self._carry_frame = Gtk.Frame(label="Non terminé hier (importer en 1 clic)")
+        self._carry_frame = Gtk.Frame(label=_("Unfinished yesterday (1-click import)"))
         self._carry_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self._carry_list.set_border_width(6)
         self._carry_frame.add(self._carry_list)
@@ -364,20 +367,20 @@ class DayPlanWindow(Gtk.Window):
         root.pack_start(self._routines_box, False, False, 0)
 
         # Panneau Suggestions du réservoir (conditionnel : features.reservoir)
-        self._sugg_frame = Gtk.Frame(label="Suggestions du réservoir")
+        self._sugg_frame = Gtk.Frame(label=_("Backlog suggestions"))
         sugg_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         sugg_vbox.set_border_width(6)
         self._sugg_frame.add(sugg_vbox)
 
         sugg_filters = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._sugg_nat_cb = Gtk.ComboBoxText()
-        for k, lbl in (("all", "Tout"), ("pro", "Pro"), ("domestic", "Domestique")):
+        for k, lbl in (("all", _("All")), ("pro", _("Work")), ("domestic", _("Home"))):
             self._sugg_nat_cb.append(k, lbl)
         self._sugg_nat_cb.set_active_id("all")
         self._sugg_nat_cb.connect("changed", self._handle_sugg_filter)
 
         self._sugg_theme_cb = Gtk.ComboBoxText()
-        self._sugg_theme_cb.append("", "Tous thèmes")
+        self._sugg_theme_cb.append("", _("All themes"))
         if self._get_themes:
             for th in self._get_themes():
                 self._sugg_theme_cb.append(th.name, th.name)
@@ -386,12 +389,12 @@ class DayPlanWindow(Gtk.Window):
 
         self._sugg_en_cb = Gtk.ComboBoxText()
         self._sugg_en_cb.append("", "🧠/⚙️")
-        self._sugg_en_cb.append("high", "🧠 Frais")
-        self._sugg_en_cb.append("low", "⚙️ Auto")
+        self._sugg_en_cb.append("high", _("🧠 Fresh"))
+        self._sugg_en_cb.append("low", _("⚙️ Auto"))
         self._sugg_en_cb.set_active(0)
         self._sugg_en_cb.connect("changed", self._handle_sugg_filter)
 
-        btn_open_res = Gtk.Button(label="🗂️ Ouvrir tout le réservoir…")
+        btn_open_res = Gtk.Button(label=_("🗂️ Open full backlog…"))
         btn_open_res.connect("clicked", lambda *_: self._on_open_reservoir() if self._on_open_reservoir else None)
         sugg_filters.pack_start(self._sugg_nat_cb, False, False, 0)
         sugg_filters.pack_start(self._sugg_theme_cb, False, False, 0)
@@ -408,7 +411,8 @@ class DayPlanWindow(Gtk.Window):
         root.pack_start(self._sugg_frame, False, False, 0)
 
         # Liste des tâches du jour
-        list_lbl = Gtk.Label(label="<b>Tâches du jour</b>", xalign=0)
+        today_tasks_hdr = GLib.markup_escape_text(_("Today's tasks"))
+        list_lbl = Gtk.Label(label=f"<b>{today_tasks_hdr}</b>", xalign=0)
         list_lbl.set_use_markup(True)
         root.pack_start(list_lbl, False, False, 0)
 
@@ -419,19 +423,19 @@ class DayPlanWindow(Gtk.Window):
         root.pack_start(scrolled, True, True, 0)
 
         # Ajout ultra-rapide
-        add_frame = Gtk.Frame(label="Ajout rapide")
+        add_frame = Gtk.Frame(label=_("Quick add"))
         add_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         add_box.set_border_width(8)
         add_frame.add(add_box)
 
         row1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._title_entry = Gtk.Entry()
-        self._title_entry.set_placeholder_text("Ex. Corriger le TP SQL…")
+        self._title_entry.set_placeholder_text(_("E.g. Review project specs…"))
         self._title_entry.connect("activate", lambda *_: self._handle_add(start_now=False))
         row1.pack_start(self._title_entry, True, True, 0)
 
         self._prof_btns: dict[str, Gtk.ToggleButton] = {}
-        for key, txt in _PROFILE_CHOICES:
+        for key, txt in _profile_choices():
             tb = Gtk.ToggleButton(label=txt)
             tb.set_active(key == self._selected_profile)
             tb.connect("toggled", self._handle_profile_pick, key)
@@ -451,7 +455,7 @@ class DayPlanWindow(Gtk.Window):
         self._dur_spin = Gtk.SpinButton.new_with_range(5, 240, 5)
         self._dur_spin.set_value(self._selected_duration)
         self._dur_spin.set_width_chars(3)
-        self._dur_spin.set_tooltip_text("Durée personnalisée (minutes)")
+        self._dur_spin.set_tooltip_text(_("Custom duration (minutes)"))
         self._dur_spin.connect("value-changed", self._handle_dur_spin_changed)
         row2.pack_start(self._dur_spin, False, False, 0)
 
@@ -461,7 +465,7 @@ class DayPlanWindow(Gtk.Window):
         row2.pack_start(self._ctx_combo, False, False, 4)
 
         self._res_entry = Gtk.Entry()
-        self._res_entry.set_placeholder_text("URL / fichier (opt.)")
+        self._res_entry.set_placeholder_text(_("URL / file (opt.)"))
         row2.pack_start(self._res_entry, True, True, 0)
         add_box.pack_start(row2, False, False, 0)
 
@@ -469,14 +473,14 @@ class DayPlanWindow(Gtk.Window):
         self._cal_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._cal_lbl = Gtk.Label(xalign=0)
         self._cal_lbl.get_style_context().add_class("dim-label")
-        self._cal_apply_btn = Gtk.Button(label="Appliquer")
+        self._cal_apply_btn = Gtk.Button(label=_("Apply"))
         self._cal_apply_btn.connect("clicked", self._handle_apply_calibration)
         self._cal_box.pack_start(self._cal_lbl, True, True, 0)
         self._cal_box.pack_end(self._cal_apply_btn, False, False, 0)
         add_box.pack_start(self._cal_box, False, False, 0)
 
         # Champ multi-lignes repliable pour sous-tâches en tunnel (subtasks_tunnel)
-        self._steps_expander = Gtk.Expander(label="✂️ Découper en étapes (1 par ligne, opt.)")
+        self._steps_expander = Gtk.Expander(label=_("✂️ Split into steps (1 per line, opt.)"))
         self._steps_view = Gtk.TextView()
         self._steps_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         st_sc = Gtk.ScrolledWindow()
@@ -487,11 +491,11 @@ class DayPlanWindow(Gtk.Window):
         add_box.pack_start(self._steps_expander, False, False, 0)
 
         row3 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        btn_add = Gtk.Button(label="➕ Ajouter au plan")
+        btn_add = Gtk.Button(label=_("➕ Add to plan"))
         btn_add.connect("clicked", lambda *_: self._handle_add(start_now=False, ignition=False))
-        self._btn_add_ignition = Gtk.Button(label="🚀 Juste 5 min")
+        self._btn_add_ignition = Gtk.Button(label=_("🚀 Just 5 min"))
         self._btn_add_ignition.connect("clicked", lambda *_: self._handle_add(start_now=True, ignition=True))
-        btn_add_start = Gtk.Button(label="▶ Ajouter et démarrer")
+        btn_add_start = Gtk.Button(label=_("▶ Add and start"))
         btn_add_start.get_style_context().add_class("suggested-action")
         btn_add_start.connect("clicked", lambda *_: self._handle_add(start_now=True, ignition=False))
         row3.pack_end(btn_add_start, False, False, 0)
@@ -503,18 +507,18 @@ class DayPlanWindow(Gtk.Window):
 
         # Barre d'actions finale
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        self._free_btn = Gtk.ToggleButton(label="🔋 Journée libre")
+        self._free_btn = Gtk.ToggleButton(label=_("🔋 Free day"))
         self._free_btn.connect("toggled", self._handle_free_day_toggled)
-        btn_sas = Gtk.Button(label="🔀 Ouvrir Sas")
+        btn_sas = Gtk.Button(label=_("🔀 Open Sas"))
         btn_sas.connect("clicked", lambda *_: self._on_open_sas())
-        self._recap_btn = Gtk.Button(label="🌅 Bilan du soir")
+        self._recap_btn = Gtk.Button(label=_("🌅 Evening recap"))
         self._recap_btn.connect("clicked", lambda *_: self._on_open_recap() if self._on_open_recap else None)
-        self._disc_footer_btn = Gtk.Button(label="✨ Découverte")
+        self._disc_footer_btn = Gtk.Button(label=_("✨ Discovery"))
         self._disc_footer_btn.connect("clicked", lambda *_: self._on_open_discovery() if self._on_open_discovery else None)
-        self._start_next_btn = Gtk.Button(label="▶ Démarrer la 1re tâche")
+        self._start_next_btn = Gtk.Button(label=_("▶ Start 1st task"))
         self._start_next_btn.get_style_context().add_class("suggested-action")
         self._start_next_btn.connect("clicked", self._handle_start_first)
-        btn_close = Gtk.Button(label="Fermer")
+        btn_close = Gtk.Button(label=_("Close"))
         btn_close.connect("clicked", lambda *_: self.destroy())
 
         footer.pack_start(self._free_btn, False, False, 0)
@@ -531,9 +535,13 @@ class DayPlanWindow(Gtk.Window):
 
     def _populate_contexts(self) -> None:
         self._ctx_combo.remove_all()
-        self._ctx_combo.append("", "Contexte : aucun")
+        self._ctx_combo.append("", _("Context: none"))
         for ctx in self._get_contexts():
-            ws_txt = f" (bureau {ctx.workspace_index + 1})" if ctx.workspace_index is not None else ""
+            ws_txt = (
+                f" ({_('desktop {n}').format(n=ctx.workspace_index + 1)})"
+                if ctx.workspace_index is not None
+                else ""
+            )
             self._ctx_combo.append(ctx.name, f"{ctx.name}{ws_txt}")
         self._ctx_combo.set_active(0)
 
@@ -626,8 +634,8 @@ class DayPlanWindow(Gtk.Window):
             self._last_cal_minutes = None
             return
         self._last_cal_minutes = hint.suggested_minutes
-        self._cal_lbl.set_text(hint.format_neutral(cat or "Général"))
-        self._cal_apply_btn.set_label(f"Appliquer {hint.suggested_minutes}m")
+        self._cal_lbl.set_text(hint.format_neutral(cat or _("General")))
+        self._cal_apply_btn.set_label(_("Apply {m}m").format(m=hint.suggested_minutes))
         self._cal_box.set_visible(True)
 
     def _handle_add(self, start_now: bool, ignition: bool = False) -> None:
@@ -770,8 +778,8 @@ class DayPlanWindow(Gtk.Window):
     def _prompt_edit_subtasks(self, task_id: str, existing_subtasks: list) -> None:
         if self._on_set_subtasks is None:
             return
-        dlg = Gtk.Dialog(title="Étapes de la tâche (1 par ligne)", transient_for=self, flags=0)
-        dlg.add_buttons("Annuler", Gtk.ResponseType.CANCEL, "Enregistrer", Gtk.ResponseType.OK)
+        dlg = Gtk.Dialog(title=_("Task steps (1 per line)"), transient_for=self, flags=0)
+        dlg.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Save"), Gtk.ResponseType.OK)
         tv = Gtk.TextView()
         tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         tv.get_buffer().set_text(format_subtasks_text(existing_subtasks))
@@ -795,10 +803,10 @@ class DayPlanWindow(Gtk.Window):
         self._render_suggestions()
 
     def _prompt_microstep(self, task_id: str) -> None:
-        dlg = Gtk.Dialog(title="Définir 1re micro-étape", transient_for=self, flags=0)
-        dlg.add_buttons("Annuler", Gtk.ResponseType.CANCEL, "Valider", Gtk.ResponseType.OK)
+        dlg = Gtk.Dialog(title=_("Define 1st micro-step"), transient_for=self, flags=0)
+        dlg.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Confirm"), Gtk.ResponseType.OK)
         entry = Gtk.Entry()
-        entry.set_placeholder_text("Ex. Ouvrir le fichier et écrire 3 lignes")
+        entry.set_placeholder_text(_("E.g. Open the file and write 3 lines"))
         ca = dlg.get_content_area()
         ca.set_border_width(10)
         ca.pack_start(entry, False, False, 0)
@@ -834,7 +842,7 @@ class DayPlanWindow(Gtk.Window):
             self._stalled_list.remove(ch)
 
         if not suggestions:
-            lbl = Gtk.Label(label="Aucune suggestion pour ce filtre.", xalign=0)
+            lbl = Gtk.Label(label=_("No suggestions for this filter."), xalign=0)
             lbl.get_style_context().add_class("dim-label")
             self._sugg_list.pack_start(lbl, False, False, 2)
         else:
@@ -848,21 +856,21 @@ class DayPlanWindow(Gtk.Window):
                     Gtk.Label(label=f"{en}{t.title} ({item['block_minutes']}m){extra}", xalign=0),
                     True, True, 0,
                 )
-                b_pick = Gtk.Button(label="➕ Aujourd'hui")
+                b_pick = Gtk.Button(label=_("➕ Today"))
                 b_pick.connect("clicked", lambda *_, tid=t.id: self._on_pick_suggestion(tid) if self._on_pick_suggestion else None)
                 row.pack_end(b_pick, False, False, 0)
                 self._sugg_list.pack_start(row, False, False, 0)
 
         if stalled:
-            hdr = Gtk.Label(label="<b>En suspens (≥ 2 reports)</b>", xalign=0)
+            hdr = Gtk.Label(label=f"<b>{GLib.markup_escape_text(_('Stalled (≥ 2 defers)'))}</b>", xalign=0)
             hdr.set_use_markup(True)
             self._stalled_list.pack_start(hdr, False, False, 2)
             for t in stalled[:3]:
                 row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-                row.pack_start(Gtk.Label(label=f"{t.title} ({t.deferred_days}j)", xalign=0), True, True, 0)
-                b1 = Gtk.Button(label="✂️ Micro-étape")
+                row.pack_start(Gtk.Label(label=f"{t.title} ({t.deferred_days}{_('d')})", xalign=0), True, True, 0)
+                b1 = Gtk.Button(label=_("✂️ Micro-step"))
                 b1.connect("clicked", lambda *_, tid=t.id: self._prompt_microstep(tid))
-                b2 = Gtk.Button(label="📥 Parking")
+                b2 = Gtk.Button(label=_("📥 Park"))
                 b2.connect("clicked", lambda *_, tid=t.id: self._on_park_stalled(tid) if self._on_park_stalled else None)
                 b3 = Gtk.Button(label="🗑️")
                 b3.connect("clicked", lambda *_, tid=t.id: self._on_archive_stalled(tid) if self._on_archive_stalled else None)
@@ -948,28 +956,29 @@ class DayPlanWindow(Gtk.Window):
             self._active_hero_task_id = hero["id"]
             self._active_hero_is_paused = hero.get("status") == "paused"
             emoji = PROFILE_EMOJI.get(hero.get("profile", "focus"), "🟡")
-            ign_tag = " · 🚀 amorçage" if hero.get("ignition_active") else ""
-            state_lbl = "⏸ En pause" if self._active_hero_is_paused else "▶ En cours"
+            ign_tag = f" · {_('🚀 ignition')}" if hero.get("ignition_active") else ""
+            state_lbl = _("⏸ Paused") if self._active_hero_is_paused else _("▶ In progress")
             if hero.get("status") == "overtime":
-                state_lbl = "⏰ Dépassement"
+                state_lbl = _("⏰ Overtime")
                 time_txt = f"+{max(1, int(hero.get('overtime_seconds', 0) // 60))}m"
             else:
                 time_txt = _fmt_sec(hero.get("budget_remaining_seconds", 0))
             self._hero_title_lbl.set_markup(
-                f"<b>{emoji} {GLib.markup_escape_text(hero['title'])}</b> <small>({state_lbl}{ign_tag})</small>"
+                f"<b>{emoji} {GLib.markup_escape_text(hero['title'])}</b> <small>({GLib.markup_escape_text(state_lbl + ign_tag)})</small>"
             )
             self._hero_time_lbl.set_markup(f'<span size="large"><b>{time_txt}</b></span>')
             cur_step = get_current_subtask(hero)
             if cur_step is not None:
-                self._hero_step_lbl.set_markup(
-                    f"<small>Étape [{cur_step[0]}/{cur_step[1]}] : {GLib.markup_escape_text(cur_step[2]['text'])}</small>"
+                step_txt = _("Step [{idx}/{total}]: {text}").format(
+                    idx=cur_step[0], total=cur_step[1], text=cur_step[2]["text"]
                 )
+                self._hero_step_lbl.set_markup(f"<small>{GLib.markup_escape_text(step_txt)}</small>")
                 self._hero_step_lbl.set_visible(True)
                 self._hero_step_btn.set_visible(bool(feats and feats.subtasks_tunnel and self._on_step_done))
             else:
                 self._hero_step_lbl.set_visible(False)
                 self._hero_step_btn.set_visible(False)
-            self._hero_pause_btn.set_label("▶ Reprendre" if self._active_hero_is_paused else "⏸ Pause")
+            self._hero_pause_btn.set_label(_("▶ Resume") if self._active_hero_is_paused else _("⏸ Pause"))
             self._hero_pause_btn.set_visible(self._on_pause_resume is not None)
             self._hero_done_btn.set_visible(self._on_task_done is not None)
             self._hero_box.set_visible(True)
@@ -1012,8 +1021,8 @@ class DayPlanWindow(Gtk.Window):
         # All-day banner
         all_day = budget.get("all_day_events", [])
         if all_day:
-            titles = ", ".join(e.get("summary", "Événement") for e in all_day)
-            self._allday_lbl.set_text(f"📅 Journée entière : {titles}")
+            titles = ", ".join(e.get("summary", _("Event")) for e in all_day)
+            self._allday_lbl.set_text(_("📅 All day: {titles}").format(titles=titles))
             self._allday_box.set_visible(True)
         else:
             self._allday_box.set_visible(False)
@@ -1022,9 +1031,8 @@ class DayPlanWindow(Gtk.Window):
         busy_err = st.get("busy_sync_error")
         if busy_err:
             escaped = GLib.markup_escape_text(str(busy_err))
-            self._busy_err_lbl.set_markup(
-                f'<span color="#c01c28">⚠ Calendrier secondaire hors-ligne (cache conservé) : {escaped}</span>'
-            )
+            hdr_err = GLib.markup_escape_text(_("⚠ Secondary calendar offline (cache kept):"))
+            self._busy_err_lbl.set_markup(f'<span color="#c01c28">{hdr_err} {escaped}</span>')
             self._busy_err_lbl.set_visible(True)
         else:
             self._busy_err_lbl.set_visible(False)
@@ -1035,17 +1043,20 @@ class DayPlanWindow(Gtk.Window):
         planned = int(budget.get("planned_minutes", 0))
         busy = int(budget.get("merged_busy_minutes", 0)) + int(budget.get("manual_busy_minutes", 0))
         src = budget.get("day_end_source", "")
+        pct = int(round((1 - budget.get("buffer_ratio", 0.3)) * 100))
         self._budget_lbl.set_markup(
-            f"<b>Libre net :</b> {_fmt_min(net_free)} "
-            f"(occupé : {_fmt_min(busy)}) · "
-            f"<b>Conseillé ({int(round((1 - budget.get('buffer_ratio', 0.3)) * 100))}%) :</b> {_fmt_min(rec)} · "
-            f"<b>Planifié :</b> {_fmt_min(planned)}\n"
-            f"<small>Borne : {GLib.markup_escape_text(src)}</small>"
+            f"<b>{GLib.markup_escape_text(_('Net free:'))}</b> {_fmt_min(net_free)} "
+            f"({GLib.markup_escape_text(_('busy:'))} {_fmt_min(busy)}) · "
+            f"<b>{GLib.markup_escape_text(_('Recommended ({pct}%):').format(pct=pct))}</b> {_fmt_min(rec)} · "
+            f"<b>{GLib.markup_escape_text(_('Planned:'))}</b> {_fmt_min(planned)}\n"
+            f"<small>{GLib.markup_escape_text(_('Cutoff:'))} {GLib.markup_escape_text(src)}</small>"
         )
         denom = max(1, net_free if net_free > 0 else max(1, planned))
         frac = min(1.0, planned / denom) if planned > 0 else 0.0
         self._budget_bar.set_fraction(frac)
-        self._budget_bar.set_text(f"{_fmt_min(planned)} / {_fmt_min(rec)} conseillé")
+        self._budget_bar.set_text(
+            _("{planned} / {rec} recommended").format(planned=_fmt_min(planned), rec=_fmt_min(rec))
+        )
         sc = self._budget_bar.get_style_context()
         sc.remove_class("budget-ok")
         sc.remove_class("budget-warn")
@@ -1065,9 +1076,9 @@ class DayPlanWindow(Gtk.Window):
                     label=f"{emoji} {item['title']} ({item.get('estimated_minutes', 30)}m)",
                     xalign=0,
                 )
-                b_imp = Gtk.Button(label="Importer")
+                b_imp = Gtk.Button(label=_("Import"))
                 b_imp.connect("clicked", lambda *_, tid=item["id"]: self._on_import_carry(tid))
-                b_dis = Gtk.Button(label="Écarter")
+                b_dis = Gtk.Button(label=_("Dismiss"))
                 b_dis.connect("clicked", lambda *_, tid=item["id"]: self._on_dismiss_carry(tid))
                 row.pack_start(lbl, True, True, 0)
                 row.pack_end(b_dis, False, False, 0)
@@ -1107,7 +1118,7 @@ class DayPlanWindow(Gtk.Window):
                 self._tasks_box.remove(child)
             if not tasks:
                 empty = Gtk.Label(
-                    label="Aucune tâche planifiée. Ajoute 1 à 5 tâches ci-dessous pour démarrer.",
+                    label=_("No tasks planned yet. Add 1 to 5 tasks below to get started."),
                     xalign=0,
                 )
                 empty.get_style_context().add_class("dim-label")
@@ -1148,25 +1159,25 @@ class DayPlanWindow(Gtk.Window):
                     row.pack_start(title_lbl, True, True, 0)
 
                     if t.get("projected_overflow"):
-                        badge = Gtk.Label(label="→ Demain")
+                        badge = Gtk.Label(label=_("→ Tomorrow"))
                         badge.get_style_context().add_class("overflow-badge")
                         row.pack_start(badge, False, False, 4)
 
                     next_prof = {"urgent": "focus", "focus": "reportable", "reportable": "urgent"}[prof]
                     b_prof = Gtk.Button(label=emoji)
-                    b_prof.set_tooltip_text("Changer de profil (🔴/🟡/🟢)")
+                    b_prof.set_tooltip_text(_("Switch profile (🔴/🟡/🟢)"))
                     b_prof.connect("clicked", lambda *_, i=tid, np=next_prof: self._on_update_profile(i, np))
                     row.pack_start(b_prof, False, False, 0)
 
                     if tunnel_on and self._on_set_subtasks is not None and status_t not in ("done", "deferred"):
                         b_cut = Gtk.Button(label="✂️")
-                        b_cut.set_tooltip_text("Ajouter / éditer les étapes")
+                        b_cut.set_tooltip_text(_("Add / edit steps"))
                         b_cut.connect("clicked", lambda *_, i=tid, ss=norm_steps: self._prompt_edit_subtasks(i, ss))
                         row.pack_start(b_cut, False, False, 0)
 
                     if status_t not in ("done", "deferred"):
                         b_start = Gtk.Button(label="▶")
-                        b_start.set_tooltip_text("Démarrer cette tâche")
+                        b_start.set_tooltip_text(_("Start this task"))
                         b_start.connect("clicked", lambda *_, i=tid: self._on_start_task(i))
                         row.pack_start(b_start, False, False, 0)
 
@@ -1201,6 +1212,8 @@ class QuickTaskDialog(Gtk.Window):
         self.set_border_width(14)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_icon_name("media-playback-start-symbolic")
+        install_app_css()
+        add_escape_close(self)
 
         self._on_launch = on_launch
         self._on_launch_ignition = on_launch_ignition
@@ -1211,12 +1224,12 @@ class QuickTaskDialog(Gtk.Window):
         self.add(root)
 
         self._title_entry = Gtk.Entry()
-        self._title_entry.set_placeholder_text("Titre de la tâche…")
+        self._title_entry.set_placeholder_text(_("Task title…"))
         self._title_entry.connect("activate", lambda *_: self._submit())
         root.pack_start(self._title_entry, False, False, 0)
 
         dur_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        dur_row.pack_start(Gtk.Label(label="Durée :"), False, False, 0)
+        dur_row.pack_start(Gtk.Label(label=_("Duration:")), False, False, 0)
         self._dur_btns: dict[int, Gtk.ToggleButton] = {}
         for mins in _DURATION_CHOICES:
             tb = Gtk.ToggleButton(label=f"{mins}m")
@@ -1227,9 +1240,9 @@ class QuickTaskDialog(Gtk.Window):
         root.pack_start(dur_row, False, False, 0)
 
         prof_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        prof_row.pack_start(Gtk.Label(label="Profil :"), False, False, 0)
+        prof_row.pack_start(Gtk.Label(label=_("Profile:")), False, False, 0)
         self._prof_btns: dict[str, Gtk.ToggleButton] = {}
-        for key, label in _PROFILE_CHOICES:
+        for key, label in _profile_choices():
             tb = Gtk.ToggleButton(label=label)
             tb.set_active(key == self._profile)
             tb.connect("toggled", self._pick_prof, key)
@@ -1238,23 +1251,27 @@ class QuickTaskDialog(Gtk.Window):
         root.pack_start(prof_row, False, False, 0)
 
         ctx_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        ctx_row.pack_start(Gtk.Label(label="Contexte (opt.) :"), False, False, 0)
+        ctx_row.pack_start(Gtk.Label(label=_("Context (opt.):")), False, False, 0)
         self._ctx_combo = Gtk.ComboBoxText()
-        self._ctx_combo.append("", "Aucun (bureau actuel)")
+        self._ctx_combo.append("", _("None (current desktop)"))
         for ctx in contexts:
-            ws_txt = f" (bureau {ctx.workspace_index + 1})" if ctx.workspace_index is not None else ""
+            ws_txt = (
+                f" ({_('desktop {n}').format(n=ctx.workspace_index + 1)})"
+                if ctx.workspace_index is not None
+                else ""
+            )
             self._ctx_combo.append(ctx.name, f"{ctx.name}{ws_txt}")
         self._ctx_combo.set_active(0)
         ctx_row.pack_start(self._ctx_combo, True, True, 0)
         root.pack_start(ctx_row, False, False, 0)
 
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        btn_cancel = Gtk.Button(label="Annuler")
+        btn_cancel = Gtk.Button(label=_("Cancel"))
         btn_cancel.connect("clicked", lambda *_: self.destroy())
-        btn_go = Gtk.Button(label="▶ Démarrer")
+        btn_go = Gtk.Button(label=_("▶ Start"))
         btn_go.get_style_context().add_class("suggested-action")
         btn_go.connect("clicked", lambda *_: self._submit(ignition=False))
-        btn_ign = Gtk.Button(label="🚀 Juste 5 min")
+        btn_ign = Gtk.Button(label=_("🚀 Just 5 min"))
         btn_ign.connect("clicked", lambda *_: self._submit(ignition=True))
         btn_row.pack_end(btn_go, False, False, 0)
         if ignition_enabled and on_launch_ignition is not None:
@@ -1286,7 +1303,7 @@ class QuickTaskDialog(Gtk.Window):
                 other.set_active(False)
 
     def _submit(self, ignition: bool = False) -> None:
-        title = self._title_entry.get_text().strip() or f"Tâche rapide ({self._duration}m)"
+        title = self._title_entry.get_text().strip() or _("Quick task ({m}m)").format(m=self._duration)
         ctx = self._ctx_combo.get_active_id() or None
         if ignition and self._on_launch_ignition is not None:
             self._on_launch_ignition(title, self._duration, self._profile, ctx)
@@ -1321,6 +1338,7 @@ class TransitionSasWindow(Gtk.Window):
         self.set_keep_above(True)
         self.stick()
         _install_css()
+        add_escape_close(self)
 
         self._get_status = get_status
         self._get_coupure_warning = get_coupure_warning
@@ -1346,7 +1364,7 @@ class TransitionSasWindow(Gtk.Window):
 
         # ---- Vue 1 : Sas complet ----
         self._full_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        self._step1_frame = Gtk.Frame(label="Étape 1 — Garer la tâche en cours")
+        self._step1_frame = Gtk.Frame(label=_("Step 1 — Park the current task"))
         s1_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         s1_box.set_border_width(10)
         self._step1_frame.add(s1_box)
@@ -1360,7 +1378,7 @@ class TransitionSasWindow(Gtk.Window):
         self._task_a_steps_lbl.get_style_context().add_class("dim-label")
         s1_box.pack_start(self._task_a_steps_lbl, False, False, 0)
 
-        note_lbl = Gtk.Label(label="Où j'en suis / prochaine micro-étape pour reprendre :", xalign=0)
+        note_lbl = Gtk.Label(label=_("Where I left off / next micro-step to resume:"), xalign=0)
         s1_box.pack_start(note_lbl, False, False, 0)
 
         self._note_view = Gtk.TextView()
@@ -1374,10 +1392,10 @@ class TransitionSasWindow(Gtk.Window):
         self._a_action_btns: dict[str, Gtk.ToggleButton] = {}
         pill_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         for act_id, label in (
-            ("later", "↩️ Plus tard aujourd'hui"),
-            ("block_done", "⏭️ Bloc fini (à poursuivre)"),
-            ("defer", "📅 Demain"),
-            ("done", "✅ Terminé"),
+            ("later", _("↩️ Later today")),
+            ("block_done", _("⏭️ Block done (continue later)")),
+            ("defer", _("📅 Tomorrow")),
+            ("done", _("✅ Done")),
         ):
             tb = Gtk.ToggleButton(label=label)
             _disable_default_action(tb)
@@ -1387,13 +1405,13 @@ class TransitionSasWindow(Gtk.Window):
             pill_row.pack_start(tb, True, True, 0)
         s1_box.pack_start(pill_row, False, False, 0)
 
-        self._extend_btn = _disable_default_action(Gtk.Button(label="+10 min"))
+        self._extend_btn = _disable_default_action(Gtk.Button(label=_("+10 min")))
         self._extend_btn.connect("clicked", self._handle_extend_a)
         s1_box.pack_start(self._extend_btn, False, False, 0)
         self._full_box.pack_start(self._step1_frame, False, False, 0)
 
         # Étape 2 : Amorcer B
-        self._step2_frame = Gtk.Frame(label="Étape 2 — Amorcer la suite")
+        self._step2_frame = Gtk.Frame(label=_("Step 2 — Start what comes next"))
         s2_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         s2_box.set_border_width(10)
         self._step2_frame.add(s2_box)
@@ -1407,15 +1425,15 @@ class TransitionSasWindow(Gtk.Window):
         s2_box.pack_start(self._warn_lbl, False, False, 0)
 
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        self._btn_start_b = _disable_default_action(Gtk.Button(label="▶ Démarrer B"))
+        self._btn_start_b = _disable_default_action(Gtk.Button(label=_("▶ Start B")))
         self._btn_start_b.connect("clicked", self._handle_start_b)
-        self._btn_ign_b = _disable_default_action(Gtk.Button(label="🚀 Juste 5 min"))
+        self._btn_ign_b = _disable_default_action(Gtk.Button(label=_("🚀 Just 5 min")))
         self._btn_ign_b.connect("clicked", self._handle_start_b_ignition)
-        self._btn_split_b = _disable_default_action(Gtk.Button(label="✂️ Découper en étapes"))
+        self._btn_split_b = _disable_default_action(Gtk.Button(label=_("✂️ Split into steps")))
         self._btn_split_b.connect("clicked", self._handle_split_b)
-        self._btn_buffer = _disable_default_action(Gtk.Button(label="☕ Tampon 3 min avant B"))
+        self._btn_buffer = _disable_default_action(Gtk.Button(label=_("☕ 3 min buffer before B")))
         self._btn_buffer.connect("clicked", self._handle_start_buffer)
-        self._btn_stop = _disable_default_action(Gtk.Button(label="🛑 Arrêter sans enchaîner"))
+        self._btn_stop = _disable_default_action(Gtk.Button(label=_("🛑 Stop without chaining")))
         self._btn_stop.connect("clicked", self._handle_stop_all)
         btn_row.pack_start(self._btn_start_b, True, True, 0)
         btn_row.pack_start(self._btn_ign_b, False, False, 0)
@@ -1436,9 +1454,9 @@ class TransitionSasWindow(Gtk.Window):
         self._buf_box.pack_start(self._buf_title, False, False, 0)
         self._buf_box.pack_start(self._buf_countdown, False, False, 0)
         buf_btns = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        b_now = _disable_default_action(Gtk.Button(label="▶ Démarrer maintenant"))
+        b_now = _disable_default_action(Gtk.Button(label=_("▶ Start now")))
         b_now.connect("clicked", lambda *_: self._on_skip_buffer())
-        b_cancel = _disable_default_action(Gtk.Button(label="Annuler"))
+        b_cancel = _disable_default_action(Gtk.Button(label=_("Cancel")))
         b_cancel.connect("clicked", lambda *_: self._handle_cancel_buffer())
         buf_btns.pack_start(b_now, True, True, 0)
         buf_btns.pack_start(b_cancel, False, False, 0)
@@ -1495,8 +1513,8 @@ class TransitionSasWindow(Gtk.Window):
     def _handle_split_b(self, *_) -> None:
         if not self._selected_b_id or self._on_set_subtasks is None:
             return
-        dlg = Gtk.Dialog(title="Découper en étapes (1 par ligne)", transient_for=self, flags=0)
-        dlg.add_buttons("Annuler", Gtk.ResponseType.CANCEL, "Enregistrer", Gtk.ResponseType.OK)
+        dlg = Gtk.Dialog(title=_("Split into steps (1 per line)"), transient_for=self, flags=0)
+        dlg.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Save"), Gtk.ResponseType.OK)
         tv = Gtk.TextView()
         tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         sc = Gtk.ScrolledWindow()
@@ -1556,11 +1574,11 @@ class TransitionSasWindow(Gtk.Window):
         st = status or self._get_status()
         if st.get("buffer_active"):
             nxt = st.get("buffer_next_task") or {}
-            nxt_title = nxt.get("title", "Tâche suivante")
+            nxt_title = nxt.get("title", _("Next task"))
             rem = _fmt_sec(st.get("buffer_remaining_seconds", 0))
-            self._buf_title.set_markup(
-                f"<b>☕ Lève-toi / bois de l'eau</b>\nEnsuite : {GLib.markup_escape_text(nxt_title)}"
-            )
+            buf_hdr = GLib.markup_escape_text(_("☕ Stand up / drink water"))
+            buf_nxt = GLib.markup_escape_text(_("Next: {title}").format(title=nxt_title))
+            self._buf_title.set_markup(f"<b>{buf_hdr}</b>\n{buf_nxt}")
             self._buf_countdown.set_markup(f'<span size="xx-large"><b>{rem}</b></span>')
             self._stack.set_visible_child_name("buffer")
             self.resize(360, 160)
@@ -1574,7 +1592,7 @@ class TransitionSasWindow(Gtk.Window):
             prof = task_a.get("profile", "focus")
             emoji = PROFILE_EMOJI.get(prof, "🟡")
             snoozes = int(task_a.get("snooze_count", 0))
-            report_txt = f" · report #{snoozes}" if (prof == "focus" and snoozes >= 2) else ""
+            report_txt = _(" · defer #{n}").format(n=snoozes) if (prof == "focus" and snoozes >= 2) else ""
             if task_a.get("status") == "overtime":
                 over_m = max(1, int(task_a.get("overtime_seconds", 0) // 60))
                 t_info = f"⏰ +{over_m}m"
@@ -1587,7 +1605,9 @@ class TransitionSasWindow(Gtk.Window):
             if rem_steps:
                 preview = " · ".join(rem_steps[:3])
                 more = f" (+{len(rem_steps) - 3})" if len(rem_steps) > 3 else ""
-                self._task_a_steps_lbl.set_text(f"Étapes restantes : {preview}{more}")
+                self._task_a_steps_lbl.set_text(
+                    _("Remaining steps: {steps}").format(steps=f"{preview}{more}")
+                )
                 self._task_a_steps_lbl.set_visible(True)
             else:
                 self._task_a_steps_lbl.set_visible(False)
@@ -1596,21 +1616,21 @@ class TransitionSasWindow(Gtk.Window):
             if "block_done" in self._a_action_btns:
                 self._a_action_btns["block_done"].set_visible(is_multi)
             if "done" in self._a_action_btns:
-                self._a_action_btns["done"].set_label("🏁 Tâche terminée" if is_multi else "✅ Terminé")
+                self._a_action_btns["done"].set_label(_("🏁 Task finished") if is_multi else _("✅ Done"))
             if not is_multi and self._from_action == "block_done":
                 self._a_action_btns["done"].set_active(True)
             if prof == "urgent":
-                self._extend_btn.set_label("+15 min (borne élastique)")
+                self._extend_btn.set_label(_("+15 min (elastic cap)"))
                 self._extend_btn.set_visible(True)
             elif prof == "focus":
-                rep = f" — report #{snoozes + 1}" if snoozes >= 1 else ""
-                self._extend_btn.set_label(f"+10 min{rep}")
+                rep = _(" — defer #{n}").format(n=snoozes + 1) if snoozes >= 1 else ""
+                self._extend_btn.set_label(_("+10 min{rep}").format(rep=rep))
                 self._extend_btn.set_visible(True)
             else:
                 if task_a.get("reportable_grace_used"):
                     self._extend_btn.set_visible(False)
                 else:
-                    self._extend_btn.set_label("+5 min (sursis unique pour clore)")
+                    self._extend_btn.set_label(_("+5 min (one-time grace to wrap up)"))
                     self._extend_btn.set_visible(True)
         else:
             self._from_task_id = None
@@ -1642,7 +1662,7 @@ class TransitionSasWindow(Gtk.Window):
             if not pending:
                 self._selected_b_id = None
                 self._b_choices_box.pack_start(
-                    Gtk.Label(label="Aucune autre tâche en attente dans le plan du jour.", xalign=0),
+                    Gtk.Label(label=_("No other pending task in today's plan."), xalign=0),
                     False, False, 0,
                 )
                 self._btn_start_b.set_sensitive(False)
@@ -1658,7 +1678,7 @@ class TransitionSasWindow(Gtk.Window):
                 for t in pending:
                     emoji = PROFILE_EMOJI.get(t.get("profile", "focus"), "🟡")
                     est = int(t.get("estimated_minutes", 30))
-                    prefix = "↩️ Reprendre : " if t.get("id") == interrupted_id else ""
+                    prefix = _("↩️ Resume: ") if t.get("id") == interrupted_id else ""
                     rb = Gtk.RadioButton.new_with_label_from_widget(
                         group, f"{prefix}{emoji} {t['title']} ({est} min)"
                     )
@@ -1699,6 +1719,7 @@ class QuickCaptureDialog(Gtk.Window):
         self.set_keep_above(True)
         self.stick()
         _install_css()
+        add_escape_close(self)
 
         self._on_idea = on_idea
         self._on_tomorrow = on_tomorrow
@@ -1712,16 +1733,16 @@ class QuickCaptureDialog(Gtk.Window):
         self.add(root)
 
         self._entry = Gtk.Entry()
-        self._entry.set_placeholder_text("Idée, tâche pour demain ou imprévu urgent…")
+        self._entry.set_placeholder_text(_("Idea, task for tomorrow, or urgent interrupt…"))
         self._entry.connect("activate", self._handle_enter)
         root.pack_start(self._entry, False, False, 0)
 
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         b_idea = Gtk.Button(label=_("📝 Idea → idea parking"))
         b_idea.connect("clicked", lambda *_: self._submit_idea())
-        b_tmr = Gtk.Button(label="📅 Pour demain")
+        b_tmr = Gtk.Button(label=_("📅 For tomorrow"))
         b_tmr.connect("clicked", lambda *_: self._submit_tomorrow())
-        self._b_urg_toggle = Gtk.ToggleButton(label="🚨 Imprévu urgent maintenant")
+        self._b_urg_toggle = Gtk.ToggleButton(label=_("🚨 Urgent interrupt now"))
         self._b_urg_toggle.set_active(urgent_mode)
         self._b_urg_toggle.connect("toggled", self._toggle_urgent_panel)
         btn_row.pack_start(b_idea, True, True, 0)
@@ -1732,7 +1753,7 @@ class QuickCaptureDialog(Gtk.Window):
         # Panneau dépliable Imprévu urgent
         self._urg_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         dur_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        dur_row.pack_start(Gtk.Label(label="Durée :"), False, False, 0)
+        dur_row.pack_start(Gtk.Label(label=_("Duration:")), False, False, 0)
         self._dur_btns: dict[int, Gtk.ToggleButton] = {}
         for mins in (15, 30, 45, 60):
             tb = Gtk.ToggleButton(label=f"{mins}m")
@@ -1744,7 +1765,9 @@ class QuickCaptureDialog(Gtk.Window):
 
         self._note_entry = Gtk.Entry()
         if active_task_title:
-            self._note_entry.set_placeholder_text(f"Note rapide sur « {active_task_title} » (opt.)")
+            self._note_entry.set_placeholder_text(
+                _("Quick note on '{title}' (opt.)").format(title=active_task_title)
+            )
             self._urg_box.pack_start(self._note_entry, False, False, 0)
 
         self._impact_lbl = Gtk.Label(xalign=0)
@@ -1752,13 +1775,13 @@ class QuickCaptureDialog(Gtk.Window):
         self._impact_lbl.get_style_context().add_class("banner-warn")
         self._urg_box.pack_start(self._impact_lbl, False, False, 0)
 
-        b_go = Gtk.Button(label="🚨 Lancer l'imprévu")
+        b_go = Gtk.Button(label=_("🚨 Launch interrupt"))
         b_go.get_style_context().add_class("suggested-action")
         b_go.connect("clicked", lambda *_: self._submit_urgent())
         self._urg_box.pack_start(b_go, False, False, 0)
         root.pack_start(self._urg_box, False, False, 0)
 
-        hint_lbl = Gtk.Label(label="Entrée : valider · Échap : fermer", xalign=1)
+        hint_lbl = Gtk.Label(label=_("Enter: submit · Esc: close"), xalign=1)
         hint_lbl.get_style_context().add_class("kbd-hint")
         root.pack_start(hint_lbl, False, False, 0)
 
@@ -1815,7 +1838,7 @@ class QuickCaptureDialog(Gtk.Window):
         self.destroy()
 
     def _submit_urgent(self) -> None:
-        txt = self._entry.get_text().strip() or "Imprévu urgent"
+        txt = self._entry.get_text().strip() or _("Urgent interrupt")
         note = self._note_entry.get_text().strip() if self._note_entry.get_parent() else ""
         self._on_launch_urgent(txt, self._urg_minutes, note)
         self.destroy()
@@ -1834,6 +1857,8 @@ class EveningRecapWindow(Gtk.Window):
         self.set_default_size(500, 380)
         self.set_border_width(14)
         self.set_position(Gtk.WindowPosition.CENTER)
+        install_app_css()
+        add_escape_close(self)
 
         self._get_status = get_status
         self._on_defer_remaining = on_defer_remaining
@@ -1844,7 +1869,7 @@ class EveningRecapWindow(Gtk.Window):
 
         self._done_lbl = Gtk.Label(xalign=0)
         self._done_lbl.set_line_wrap(True)
-        done_frame = Gtk.Frame(label="Avancées du jour")
+        done_frame = Gtk.Frame(label=_("Today's progress"))
         done_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         done_box.set_border_width(8)
         done_box.pack_start(self._done_lbl, False, False, 0)
@@ -1853,9 +1878,9 @@ class EveningRecapWindow(Gtk.Window):
 
         self._rem_lbl = Gtk.Label(xalign=0)
         self._rem_lbl.set_line_wrap(True)
-        self._defer_btn = Gtk.Button(label="📅 Reporter les restantes à demain")
+        self._defer_btn = Gtk.Button(label=_("📅 Defer remaining to tomorrow"))
         self._defer_btn.connect("clicked", self._handle_defer)
-        rem_frame = Gtk.Frame(label="Encore ouvertes aujourd'hui")
+        rem_frame = Gtk.Frame(label=_("Still open today"))
         rem_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         rem_box.set_border_width(8)
         rem_box.pack_start(self._rem_lbl, False, False, 0)
@@ -1867,7 +1892,7 @@ class EveningRecapWindow(Gtk.Window):
         self._thought_entry = Gtk.Entry()
         self._thought_entry.set_placeholder_text(_("Thought to park before stopping (→ idea parking)"))
         self._thought_entry.connect("activate", self._handle_thought)
-        b_save = Gtk.Button(label="Poser")
+        b_save = Gtk.Button(label=_("Save"))
         b_save.connect("clicked", self._handle_thought)
         thought_row.pack_start(self._thought_entry, True, True, 0)
         thought_row.pack_start(b_save, False, False, 0)
@@ -1876,7 +1901,7 @@ class EveningRecapWindow(Gtk.Window):
         self._feedback = Gtk.Label(xalign=0)
         root.pack_start(self._feedback, False, False, 0)
 
-        b_close = Gtk.Button(label="Fermer")
+        b_close = Gtk.Button(label=_("Close"))
         b_close.connect("clicked", lambda *_: self.destroy())
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         btn_row.pack_end(b_close, False, False, 0)
@@ -1911,21 +1936,25 @@ class EveningRecapWindow(Gtk.Window):
 
         if done_or_prog:
             total_min = int(round(sum(t.get("actual_seconds", 0) for t in done_or_prog) / 60.0))
-            lines = [f"Temps enregistré aujourd'hui : {_fmt_min(total_min)}", ""]
+            lines = [_("Time logged today: {dur}").format(dur=_fmt_min(total_min)), ""]
             for t in done_or_prog:
                 est = int(t.get("estimated_minutes", 30))
                 act = int(round(t.get("actual_seconds", 0) / 60.0))
                 mark = "✅" if t.get("status") == "done" else "·"
-                lines.append(f"{mark} {t['title']} — estimé {est}m / réel {act}m")
+                lines.append(
+                    _("{mark} {title} — est. {est}m / actual {act}m").format(
+                        mark=mark, title=t["title"], est=est, act=act
+                    )
+                )
             self._done_lbl.set_text("\n".join(lines))
         else:
-            self._done_lbl.set_text("Aucune tâche enregistrée aujourd'hui.")
+            self._done_lbl.set_text(_("No tasks logged today."))
 
         if remaining:
             self._rem_lbl.set_text("\n".join(f"• {t['title']}" for t in remaining))
-            self._defer_btn.set_label(f"📅 Reporter les {len(remaining)} restante(s) à demain")
+            self._defer_btn.set_label(_("📅 Defer {n} remaining to tomorrow").format(n=len(remaining)))
             self._defer_btn.set_sensitive(True)
         else:
-            self._rem_lbl.set_text("Rien à reporter — journée clôturée proprement.")
-            self._defer_btn.set_label("📅 Reporter les restantes à demain")
+            self._rem_lbl.set_text(_("Nothing left to defer — day wrapped up cleanly."))
+            self._defer_btn.set_label(_("📅 Defer remaining to tomorrow"))
             self._defer_btn.set_sensitive(False)

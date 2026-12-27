@@ -61,6 +61,7 @@ class PreferencesWindow(Gtk.Window):
         on_reset_discovery: Callable[[], None] | None = None,
         on_guide_feature: Callable[[str], None] | None = None,
         on_restart_onboarding: Callable[[], None] | None = None,
+        warm_filter: WarmFilterController | None = None,
     ) -> None:
         super().__init__(title=_("ADHDesktop — Dashboard & Preferences"))
         self.set_default_size(720, 620)
@@ -71,7 +72,8 @@ class PreferencesWindow(Gtk.Window):
 
         self._config = config
         self._desktop_info = detect_desktop_env()
-        self._warm_preview = WarmFilterController(desktop_info=self._desktop_info)
+        self._warm_preview = warm_filter if warm_filter is not None else WarmFilterController(desktop_info=self._desktop_info)
+        self._preview_timer_id: int | None = None
         self._get_status = get_status
         self._on_save_config = on_save_config
         self._on_snooze = on_snooze
@@ -134,6 +136,23 @@ class PreferencesWindow(Gtk.Window):
     def _on_destroy(self, *_) -> None:
         if self._login_cancel is not None:
             self._login_cancel.set()
+        if self._preview_timer_id is not None:
+            GLib.source_remove(self._preview_timer_id)
+            self._preview_timer_id = None
+            if not self._get_status().get("warm_filter_active"):
+                self._warm_preview.restore()
+
+    def sync_config(self, config: Config) -> None:
+        """Synchronize live config changes (e.g. from Discovery banner or CLI) into open widgets."""
+        self._config = config
+        self._syncing_features = True
+        try:
+            self._guided_switch.set_active(bool(config.features.guided_discovery))
+            for key, sw in self._feat_switches.items():
+                sw.set_active(bool(getattr(config.features, key, False)))
+        finally:
+            self._syncing_features = False
+        self._refresh_discovery_progress()
 
     # ---------------- Onglet 1 : Tableau de bord ----------------
 
@@ -569,6 +588,12 @@ class PreferencesWindow(Gtk.Window):
         dialog.destroy()
 
     def _handle_test_gamma(self, *_) -> None:
+        if self._get_status().get("warm_filter_active"):
+            self._set_feedback(_("A break warm filter is already active."), is_error=False)
+            return
+        if self._preview_timer_id is not None:
+            GLib.source_remove(self._preview_timer_id)
+            self._preview_timer_id = None
         gamma = self._gamma_entry.get_text().strip() or "1.0:0.86:0.72"
         if not self._warm_preview.apply(True, target_gamma=gamma, intensity=1.0):
             self._set_feedback(
@@ -581,12 +606,13 @@ class PreferencesWindow(Gtk.Window):
         self._set_feedback(_("Warm filter preview ({gamma}) for 3 seconds…").format(gamma=gamma))
 
         def restore() -> bool:
+            self._preview_timer_id = None
             st = self._get_status()
             if not st.get("warm_filter_active"):
                 self._warm_preview.restore()
             return False
 
-        GLib.timeout_add(3000, restore)
+        self._preview_timer_id = GLib.timeout_add(3000, restore)
 
     # ---------------- Onglet 4 : Planification & Contextes ----------------
 
@@ -983,9 +1009,6 @@ class PreferencesWindow(Gtk.Window):
                 pill.set_text(_("Inactive"))
                 sc.add_class("badge-muted")
 
-    def _handle_enable_all_features(self, *_) -> None:
-        self._apply_feature_pack("all")
-
     # ---------------- Sauvegarde ----------------
 
     def _collect_config(self) -> Config:
@@ -1015,6 +1038,10 @@ class PreferencesWindow(Gtk.Window):
             isolation_enabled_default=self._dp_iso_default.get_active(),
             browser_new_window_cmd=cmd_parts,
             contexts=ctxs,
+            ignition_minutes=self._config.day_plan.ignition_minutes,
+            ignition_auto_continue_seconds=self._config.day_plan.ignition_auto_continue_seconds,
+            calibration_min_samples=self._config.day_plan.calibration_min_samples,
+            calibration_window_size=self._config.day_plan.calibration_window_size,
         ).normalized()
 
         features = FeaturesConfig(

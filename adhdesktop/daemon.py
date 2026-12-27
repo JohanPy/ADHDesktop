@@ -6,9 +6,7 @@ import argparse
 import atexit
 from dataclasses import asdict
 from datetime import datetime
-import fcntl
 import logging
-import os
 from pathlib import Path
 import signal
 import subprocess
@@ -68,9 +66,15 @@ from adhdesktop.day_plan import (
     parse_subtasks_text,
     upcoming_coupure_warning,
 )
-from adhdesktop.discovery import DISCOVERY_STEPS, DiscoveryEngine, load_discovery_state
-from adhdesktop.ipc import IPCServer, acquire_instance_lock, default_lock_path
-from adhdesktop.notes_bridge import append_inbox_line, clear_inbox, ensure_notes_dir, export_overview, scan_inbox
+from adhdesktop.discovery import DiscoveryEngine, load_discovery_state, serialize_progress_summary
+from adhdesktop.ipc import IPCServer, acquire_instance_lock
+from adhdesktop.notes_bridge import (
+    add_inbox_item,
+    clear_inbox,
+    ensure_notes_dir,
+    export_overview,
+    scan_inbox,
+)
 from adhdesktop.preferences_ui import PreferencesWindow
 from adhdesktop.reservoir import ReservoirEngine, load_reservoir
 from adhdesktop.reservoir_ui import ReservoirWindow
@@ -749,6 +753,8 @@ class CoupureDaemon:
         if enabled:
             self.discovery.mark_activated(key)
         save_config(self.config, DEFAULT_CONFIG_PATH)
+        if self._prefs_win is not None:
+            self._prefs_win.sync_config(self.config)
         self._refresh_ui()
         return True, _("Feature '{key}': {state}.").format(key=key, state=_("ON") if enabled else _("OFF"))
 
@@ -877,6 +883,8 @@ class CoupureDaemon:
         self.config.features = FeaturesConfig(guided_discovery=True)
         save_config(self.config, DEFAULT_CONFIG_PATH)
         self.discovery.reset_all()
+        if self._prefs_win is not None:
+            self._prefs_win.sync_config(self.config)
         self._refresh_ui()
         self._open_plan()
 
@@ -964,6 +972,9 @@ class CoupureDaemon:
             self.config.features,
             completed_logs=self.time_log.completed_count(),
         )
+
+    def _serializable_discovery_summary(self) -> dict:
+        return serialize_progress_summary(self._get_discovery_summary())
 
     def _on_reservoir_task_done_log(self, task) -> None:
         if self.dry_run or task.total_actual_seconds < 300:
@@ -1311,6 +1322,7 @@ class CoupureDaemon:
             on_reset_discovery=lambda: (self.discovery.reset_dismissed_and_snoozes(), self._refresh_ui()),
             on_guide_feature=self._guide_feature,
             on_restart_onboarding=self._reset_discovery_live,
+            warm_filter=(self.backend.warm_filter if isinstance(self.backend, SystemActions) else None),
         )
         self._prefs_win.connect("destroy", on_close)
 
@@ -1334,6 +1346,8 @@ class CoupureDaemon:
             self.reservoir.spawn_due_recurrences()
         self._schedule_sync_timer()
         self._trigger_busy_sync()
+        if self._prefs_win is not None:
+            self._prefs_win.sync_config(new_cfg)
         self._refresh_ui()
 
     def _handle_ipc_threadsafe(self, req: dict) -> dict:
@@ -1453,9 +1467,7 @@ class CoupureDaemon:
             txt = str(req.get("text", "")).strip()
             if not txt:
                 return {"ok": False, "message": _("Empty text.")}
-            if self.config.features.notes_bridge and not self.dry_run:
-                append_inbox_line(self.config, txt)
-            task = self.reservoir.add_task(title=txt, status="inbox")
+            task = add_inbox_item(self.config, self.reservoir, txt, write_note=not self.dry_run)
             self._schedule_overview_export()
             self._refresh_ui()
             return {"ok": True, "message": _("Added to 'To triage': {title}").format(title=task.title)}
@@ -1517,7 +1529,7 @@ class CoupureDaemon:
                     "message": _("Simulated +{d} day(s) → {date} (active day #{n}).").format(
                         d=days, date=info["effective_date"], n=info["active_days_count"]
                     ),
-                    "summary": self._get_discovery_summary(),
+                    "summary": self._serializable_discovery_summary(),
                 }
             if sub == "seed_logs":
                 n = self._seed_demo_logs()
@@ -1528,7 +1540,7 @@ class CoupureDaemon:
                     "message": _("Seeded {n} demo task log(s) (total: {tot}/3).").format(
                         n=n, tot=self.time_log.completed_count()
                     ),
-                    "summary": self._get_discovery_summary(),
+                    "summary": self._serializable_discovery_summary(),
                 }
             if sub == "bar":
                 self._test_discovery_bar = bool(req.get("enabled", True))
@@ -1542,8 +1554,8 @@ class CoupureDaemon:
             if sub == "reset":
                 self._reset_discovery_live()
                 return {"ok": True, "message": _("Discovery reset to Day 1.")}
-            summary = self._get_discovery_summary()
-            return {"ok": True, "summary": {k: v for k, v in summary.items() if k not in ("steps", "next_offer")}, "next_offer": summary["next_offer"].feature_key if summary["next_offer"] else None}
+            clean = self._serializable_discovery_summary()
+            return {"ok": True, "summary": clean, "next_offer": clean["next_offer"]}
         if cmd == "reset_discovery":
             self._reset_discovery_live()
             return {"ok": True, "message": _("Discovery reset to Day 1 (Day 1 welcome ready in Day Plan).")}
@@ -1563,8 +1575,12 @@ class CoupureDaemon:
         self._setup_dbus_signals()
         self.ipc.start()
 
-        signal.signal(signal.SIGTERM, lambda *_: GLib.idle_add(self.quit))
-        signal.signal(signal.SIGINT, lambda *_: GLib.idle_add(self.quit))
+        if hasattr(GLib, "unix_signal_add"):
+            GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self.quit)
+            GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGINT, self.quit)
+        else:
+            signal.signal(signal.SIGTERM, lambda *_: GLib.idle_add(self.quit))
+            signal.signal(signal.SIGINT, lambda *_: GLib.idle_add(self.quit))
 
         self._tick()
         GLib.timeout_add_seconds(10, self._tick)

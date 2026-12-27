@@ -53,7 +53,7 @@ Choisissez **Défaut système** (`auto`) ou une langue précise dans **Préfére
 
 ```bash
 git clone https://github.com/JohanPy/ADHDesktop.git
-cd adhdesktop
+cd ADHDesktop
 ./scripts/install.sh --autostart
 ```
 

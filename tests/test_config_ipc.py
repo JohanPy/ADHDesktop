@@ -181,3 +181,37 @@ def test_ipc_roundtrip(tmp_path):
     finally:
         server.stop()
     assert not sock_path.exists()
+
+
+def test_ipc_survives_non_serializable_response(tmp_path):
+    sock_path = tmp_path / "resilience.sock"
+
+    def handler(req: dict) -> dict:
+        if req.get("command") == "bad":
+            return {"ok": True, "bad": object()}
+        return {"ok": True, "pong": True}
+
+    server = IPCServer(handler, socket_path=sock_path)
+    server.start()
+    try:
+        bad_resp = send_command("bad", socket_path=sock_path)
+        assert bad_resp["ok"] is False
+        ping_resp = send_command("ping", socket_path=sock_path)
+        assert ping_resp == {"ok": True, "pong": True}
+    finally:
+        server.stop()
+
+
+def test_reset_full_with_backup_permissions_700(tmp_path):
+    from adhdesktop.config import reset_full_with_backup
+
+    cfg_dir = tmp_path / "config"
+    data_dir = tmp_path / "data"
+    cache_dir = tmp_path / "cache"
+    save_config(Config(username="alice", app_password="secret"), cfg_dir / "config.toml")
+
+    backup_dir = reset_full_with_backup(cfg_dir, data_dir, cache_dir)
+    assert stat.S_IMODE(backup_dir.parent.stat().st_mode) == 0o700
+    assert stat.S_IMODE(backup_dir.stat().st_mode) == 0o700
+    assert stat.S_IMODE((backup_dir / "config.toml").stat().st_mode) == 0o600
+    assert stat.S_IMODE((cfg_dir / "config.toml").stat().st_mode) == 0o600

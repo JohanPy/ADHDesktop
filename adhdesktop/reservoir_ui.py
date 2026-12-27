@@ -18,7 +18,8 @@ from adhdesktop.ui_style import add_escape_close, install_app_css
 _BUCKETS = ["15m", "30m", "1h", "2h+"]
 _PROFILES = [("urgent", "🔴"), ("focus", "🟡"), ("reportable", "🟢")]
 _ENERGIES = [("high", "🧠"), ("low", "⚙️")]
-_DAY_NAMES = (_("Mon"), _("Tue"), _("Wed"), _("Thu"), _("Fri"), _("Sat"), _("Sun"))
+def _day_names() -> tuple[str, ...]:
+    return (_("Mon"), _("Tue"), _("Wed"), _("Thu"), _("Fri"), _("Sat"), _("Sun"))
 
 
 class ReservoirWindow(Gtk.Window):
@@ -79,17 +80,17 @@ class ReservoirWindow(Gtk.Window):
         self._res_page = self._build_reservoir_tab()
         self._tpl_page = self._build_templates_tab()
 
-        self._inbox_tab_lbl = Gtk.Label(label="📥 À trier")
+        self._inbox_tab_lbl = Gtk.Label(label=_("📥 To triage"))
         self._notebook.append_page(self._inbox_page, self._inbox_tab_lbl)
-        self._notebook.append_page(self._res_page, Gtk.Label(label="🗂️ Réservoir"))
-        self._notebook.append_page(self._tpl_page, Gtk.Label(label="♻️ Modèles & Récurrences"))
+        self._notebook.append_page(self._res_page, Gtk.Label(label=_("🗂️ Backlog")))
+        self._notebook.append_page(self._tpl_page, Gtk.Label(label=_("♻️ Templates & Recurrences")))
 
         self._feedback = Gtk.Label(label="", xalign=0)
         self._feedback.set_line_wrap(True)
         root.pack_start(self._feedback, False, False, 0)
 
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        btn_close = Gtk.Button(label="Fermer")
+        btn_close = Gtk.Button(label=_("Close"))
         btn_close.connect("clicked", lambda *_: self.destroy())
         footer.pack_end(btn_close, False, False, 0)
         root.pack_start(footer, False, False, 0)
@@ -110,11 +111,11 @@ class ReservoirWindow(Gtk.Window):
 
         top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._inbox_entry = Gtk.Entry()
-        self._inbox_entry.set_placeholder_text("Vider une idée rapidement…")
+        self._inbox_entry.set_placeholder_text(_("Dump an idea quickly…"))
         self._inbox_entry.connect("activate", self._handle_inbox_quick_add)
-        btn_add = Gtk.Button(label="➕ Ajouter")
+        btn_add = Gtk.Button(label=_("➕ Add"))
         btn_add.connect("clicked", self._handle_inbox_quick_add)
-        btn_sync = Gtk.Button(label="🔄 Scanner inbox")
+        btn_sync = Gtk.Button(label=_("🔄 Scan inbox"))
         btn_sync.connect("clicked", lambda *_: (self._on_scan_inbox(), self.refresh()))
         btn_clear = Gtk.Button(label=_("🧹 Clear inbox-tasks.md"))
         btn_clear.connect("clicked", self._handle_clear_inbox)
@@ -156,7 +157,7 @@ class ReservoirWindow(Gtk.Window):
             self._inbox_list.remove(ch)
 
         if not items:
-            lbl = Gtk.Label(label="Boîte « À trier » vide. Respire !", xalign=0)
+            lbl = Gtk.Label(label=_("Inbox is empty. Take a breath!"), xalign=0)
             lbl.get_style_context().add_class("dim-label")
             self._inbox_list.pack_start(lbl, False, False, 6)
             self._inbox_list.show_all()
@@ -176,7 +177,7 @@ class ReservoirWindow(Gtk.Window):
 
             row1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
             theme_cb = Gtk.ComboBoxText()
-            theme_cb.append("", "Thème…")
+            theme_cb.append("", _("Theme…"))
             for th in themes:
                 theme_cb.append(th.name, th.name)
             theme_cb.set_active_id(task.theme or "")
@@ -194,7 +195,7 @@ class ReservoirWindow(Gtk.Window):
             prof_cb.set_active_id(task.default_profile or "focus")
 
             en_cb = Gtk.ComboBoxText()
-            en_cb.append("", "Énergie…")
+            en_cb.append("", _("Energy…"))
             for k, em in _ENERGIES:
                 en_cb.append(k, em)
             en_cb.set_active_id(task.energy or "")
@@ -209,16 +210,16 @@ class ReservoirWindow(Gtk.Window):
 
             row2 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
             tgt_e = Gtk.Entry()
-            tgt_e.set_placeholder_text("Souhaitée YYYY-MM-DD")
+            tgt_e.set_placeholder_text(_("Target YYYY-MM-DD"))
             tgt_e.set_width_chars(14)
             due_e = Gtk.Entry()
-            due_e.set_placeholder_text("Limite YYYY-MM-DD")
+            due_e.set_placeholder_text(_("Due YYYY-MM-DD"))
             due_e.set_width_chars(14)
             nb_e = Gtk.Entry()
-            nb_e.set_placeholder_text("Pas avant YYYY-MM-DD")
+            nb_e.set_placeholder_text(_("Not before YYYY-MM-DD"))
             nb_e.set_width_chars(14)
             step_e = Gtk.Entry()
-            step_e.set_placeholder_text("1re micro-étape (opt.)")
+            step_e.set_placeholder_text(_("1st micro-step (opt.)"))
             row2.pack_start(tgt_e, False, False, 0)
             row2.pack_start(due_e, False, False, 0)
             row2.pack_start(nb_e, False, False, 0)
@@ -227,8 +228,8 @@ class ReservoirWindow(Gtk.Window):
 
             today = self._reservoir._today()
             qdate_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-            qdate_row.pack_start(Gtk.Label(label="Souhaitée rapide :", xalign=0), False, False, 0)
-            for lbl_d, days_off in (("Aujourd'hui", 0), ("Demain", 1), ("+7 j", 7)):
+            qdate_row.pack_start(Gtk.Label(label=_("Quick target:"), xalign=0), False, False, 0)
+            for lbl_d, days_off in ((_("Today"), 0), (_("Tomorrow"), 1), (_("+7 d"), 7)):
                 target_iso = (today + timedelta(days=days_off)).isoformat()
                 bd = Gtk.Button(label=lbl_d)
                 bd.connect("clicked", lambda *_, e=tgt_e, d=target_iso: e.set_text(d))
@@ -255,12 +256,12 @@ class ReservoirWindow(Gtk.Window):
                 self._on_changed()
                 self.refresh()
 
-            b_val = Gtk.Button(label="✅ Valider dans réservoir")
+            b_val = Gtk.Button(label=_("✅ Save to backlog"))
             b_val.connect("clicked", lambda *_, fn=_promote: fn(False))
-            b_tod = Gtk.Button(label="➕ Envoyer dans aujourd'hui")
+            b_tod = Gtk.Button(label=_("➕ Send to today"))
             b_tod.get_style_context().add_class("suggested-action")
             b_tod.connect("clicked", lambda *_, fn=_promote: fn(True))
-            b_del = Gtk.Button(label="🗑️ Supprimer")
+            b_del = Gtk.Button(label=_("🗑️ Delete"))
             b_del.connect("clicked", lambda *_, i=tid: (self._reservoir.delete_task(i), self._on_changed(), self.refresh()))
             row3.pack_start(b_val, False, False, 0)
             row3.pack_start(b_tod, False, False, 0)
@@ -294,31 +295,31 @@ class ReservoirWindow(Gtk.Window):
         filters = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._res_status_cb = Gtk.ComboBoxText()
         for k, lbl in (
-            ("active", "Actives"),
-            ("waiting", "En attente"),
-            ("dormant", "Dormantes (Pas avant)"),
-            ("done", "Terminées"),
+            ("active", _("Active")),
+            ("waiting", _("Waiting")),
+            ("dormant", _("Dormant (Not before)")),
+            ("done", _("Done")),
         ):
             self._res_status_cb.append(k, lbl)
         self._res_status_cb.set_active_id("active")
         self._res_status_cb.connect("changed", self._handle_res_filter)
 
         self._res_theme_cb = Gtk.ComboBoxText()
-        self._res_theme_cb.append("", "Tous les thèmes")
+        self._res_theme_cb.append("", _("All themes"))
         for th in self._get_themes():
             self._res_theme_cb.append(th.name, th.name)
         self._res_theme_cb.set_active(0)
         self._res_theme_cb.connect("changed", self._handle_res_filter)
 
         self._res_en_cb = Gtk.ComboBoxText()
-        self._res_en_cb.append("", "Toute énergie")
-        self._res_en_cb.append("high", "🧠 Cerveau frais")
-        self._res_en_cb.append("low", "⚙️ Pilote auto")
+        self._res_en_cb.append("", _("Any energy"))
+        self._res_en_cb.append("high", _("🧠 Fresh mind"))
+        self._res_en_cb.append("low", _("⚙️ Autopilot"))
         self._res_en_cb.set_active(0)
         self._res_en_cb.connect("changed", self._handle_res_filter)
 
         self._res_search_entry = Gtk.SearchEntry()
-        self._res_search_entry.set_placeholder_text("Rechercher…")
+        self._res_search_entry.set_placeholder_text(_("Search…"))
         self._res_search_entry.connect("search-changed", self._handle_res_filter)
 
         filters.pack_start(self._res_status_cb, False, False, 0)
@@ -330,10 +331,10 @@ class ReservoirWindow(Gtk.Window):
         # Ajout rapide au réservoir
         add_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._res_add_entry = Gtk.Entry()
-        self._res_add_entry.set_placeholder_text("Nouvelle tâche dans le réservoir…")
+        self._res_add_entry.set_placeholder_text(_("New task in backlog…"))
         self._res_add_entry.connect("activate", self._handle_res_add)
         self._res_add_theme = Gtk.ComboBoxText()
-        self._res_add_theme.append("", "Thème…")
+        self._res_add_theme.append("", _("Theme…"))
         for th in self._get_themes():
             self._res_add_theme.append(th.name, th.name)
         self._res_add_theme.set_active(0)
@@ -343,7 +344,7 @@ class ReservoirWindow(Gtk.Window):
         self._res_add_dur.set_active_id("30m")
         self._res_add_theme.connect("changed", lambda *_: self._refresh_cal_hint())
         self._res_add_dur.connect("changed", lambda *_: self._refresh_cal_hint())
-        btn_add = Gtk.Button(label="➕ Ajouter")
+        btn_add = Gtk.Button(label=_("➕ Add"))
         btn_add.connect("clicked", self._handle_res_add)
         add_row.pack_start(self._res_add_entry, True, True, 0)
         add_row.pack_start(self._res_add_theme, False, False, 0)
@@ -393,18 +394,18 @@ class ReservoirWindow(Gtk.Window):
             self.refresh()
 
     def _prompt_waiting(self, task_id: str) -> None:
-        dlg = Gtk.Dialog(title="Mettre en attente", transient_for=self, flags=0)
-        dlg.add_buttons("Annuler", Gtk.ResponseType.CANCEL, "Valider", Gtk.ResponseType.OK)
+        dlg = Gtk.Dialog(title=_("Set as waiting"), transient_for=self, flags=0)
+        dlg.add_buttons(_("Cancel"), Gtk.ResponseType.CANCEL, _("Confirm"), Gtk.ResponseType.OK)
         ca = dlg.get_content_area()
         ca.set_spacing(6)
         ca.set_border_width(10)
         who_e = Gtk.Entry()
-        who_e.set_placeholder_text("En attente de (personne, service, mail…)")
+        who_e.set_placeholder_text(_("Waiting for (person, team, email…)"))
         fw_e = Gtk.Entry()
-        fw_e.set_placeholder_text("Date de relance YYYY-MM-DD (optionnel)")
+        fw_e.set_placeholder_text(_("Follow-up date YYYY-MM-DD (optional)"))
         q_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
         today = self._reservoir._today()
-        for lbl_d, days_off in (("Aujourd'hui", 0), ("Demain", 1), ("+7 j", 7)):
+        for lbl_d, days_off in ((_("Today"), 0), (_("Tomorrow"), 1), (_("+7 d"), 7)):
             iso = (today + timedelta(days=days_off)).isoformat()
             bd = Gtk.Button(label=lbl_d)
             bd.connect("clicked", lambda *_, e=fw_e, d=iso: e.set_text(d))
@@ -465,7 +466,7 @@ class ReservoirWindow(Gtk.Window):
             self._res_list.remove(ch)
 
         if not shown:
-            lbl = Gtk.Label(label="Aucune tâche pour ce filtre.", xalign=0)
+            lbl = Gtk.Label(label=_("No tasks match this filter."), xalign=0)
             lbl.get_style_context().add_class("dim-label")
             self._res_list.pack_start(lbl, False, False, 6)
             self._res_list.show_all()
@@ -478,32 +479,32 @@ class ReservoirWindow(Gtk.Window):
             dur = t.estimated_bucket or f"{t.estimated_minutes}m"
             extra = ""
             if t.status == "waiting":
-                extra = f" · ⏳ {t.waiting_for or '?'}" + (f" (rel. {t.waiting_followup_date})" if t.waiting_followup_date else "")
+                extra = f" · ⏳ {t.waiting_for or '?'}" + (f" ({_('follow-up')} {t.waiting_followup_date})" if t.waiting_followup_date else "")
             elif t.due_date:
-                extra = f" · lim. {t.due_date}"
+                extra = f" · {_('due')} {t.due_date}"
             elif t.not_before and t.not_before > today_str:
-                extra = f" · réveil {t.not_before}"
+                extra = f" · {_('wake')} {t.not_before}"
             if t.next_subtasks:
-                extra += f" · suite: {t.next_subtasks[0]}"
+                extra += f" · {_('next:')} {t.next_subtasks[0]}"
             lbl = Gtk.Label(label=f"{en}{th}{t.title} ({dur}){extra}", xalign=0)
             lbl.set_line_wrap(True)
             row.pack_start(lbl, True, True, 0)
 
             tid = t.id
             if t.status != "done":
-                b_tod = Gtk.Button(label="➕ Aujourd'hui")
+                b_tod = Gtk.Button(label=_("➕ Today"))
                 b_tod.connect("clicked", lambda *_, i=tid: (self._on_send_to_today(i), self._on_changed(), self.refresh()))
                 b_wait = Gtk.Button(label="⏳")
-                b_wait.set_tooltip_text("Mettre en attente de…")
+                b_wait.set_tooltip_text(_("Set as waiting…"))
                 b_wait.connect("clicked", lambda *_, i=tid: self._prompt_waiting(i))
                 b_done = Gtk.Button(label="✅")
-                b_done.set_tooltip_text("Marquer terminée")
+                b_done.set_tooltip_text(_("Mark done"))
                 b_done.connect("clicked", lambda *_, i=tid: self._handle_mark_done(i))
                 row.pack_start(b_tod, False, False, 0)
                 row.pack_start(b_wait, False, False, 0)
                 row.pack_start(b_done, False, False, 0)
             b_arch = Gtk.Button(label="🗑️")
-            b_arch.set_tooltip_text("Archiver")
+            b_arch.set_tooltip_text(_("Archive"))
             b_arch.connect("clicked", lambda *_, i=tid: (self._reservoir.archive_task(i), self._on_changed(), self.refresh()))
             row.pack_start(b_arch, False, False, 0)
             self._res_list.pack_start(row, False, False, 0)
@@ -516,7 +517,7 @@ class ReservoirWindow(Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         box.set_border_width(10)
 
-        tpl_hdr = Gtk.Label(label="<b>Modèles 1-clic</b>", xalign=0)
+        tpl_hdr = Gtk.Label(label=f"<b>{GLib.markup_escape_text(_('1-click Templates'))}</b>", xalign=0)
         tpl_hdr.set_use_markup(True)
         box.pack_start(tpl_hdr, False, False, 0)
 
@@ -526,9 +527,9 @@ class ReservoirWindow(Gtk.Window):
         # Ajout rapide de modèle
         tpl_add = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._new_tpl_name = Gtk.Entry()
-        self._new_tpl_name.set_placeholder_text("Nouveau modèle…")
+        self._new_tpl_name.set_placeholder_text(_("New template…"))
         self._new_tpl_theme = Gtk.ComboBoxText()
-        self._new_tpl_theme.append("", "Thème…")
+        self._new_tpl_theme.append("", _("Theme…"))
         for th in self._get_themes():
             self._new_tpl_theme.append(th.name, th.name)
         self._new_tpl_theme.set_active(0)
@@ -536,7 +537,7 @@ class ReservoirWindow(Gtk.Window):
         for b in _BUCKETS:
             self._new_tpl_dur.append(b, b)
         self._new_tpl_dur.set_active_id("30m")
-        b_add_tpl = Gtk.Button(label="➕ Modèle")
+        b_add_tpl = Gtk.Button(label=_("➕ Template"))
         b_add_tpl.connect("clicked", self._handle_add_template)
         tpl_add.pack_start(self._new_tpl_name, True, True, 0)
         tpl_add.pack_start(self._new_tpl_theme, False, False, 0)
@@ -544,7 +545,7 @@ class ReservoirWindow(Gtk.Window):
         tpl_add.pack_start(b_add_tpl, False, False, 0)
         box.pack_start(tpl_add, False, False, 0)
 
-        rec_hdr = Gtk.Label(label="<b>Récurrences singleton</b>", xalign=0)
+        rec_hdr = Gtk.Label(label=f"<b>{GLib.markup_escape_text(_('Singleton Recurrences'))}</b>", xalign=0)
         rec_hdr.set_use_markup(True)
         box.pack_start(rec_hdr, False, False, 4)
 
@@ -554,16 +555,16 @@ class ReservoirWindow(Gtk.Window):
         # Ajout rapide de récurrence after_completion
         rec_add = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         self._new_rec_name = Gtk.Entry()
-        self._new_rec_name.set_placeholder_text("Nouvelle récurrence (après réalisation)…")
+        self._new_rec_name.set_placeholder_text(_("New recurrence (after completion)…"))
         self._new_rec_days = Gtk.SpinButton.new_with_range(1, 90, 1)
         self._new_rec_days.set_value(7)
-        self._new_rec_days.set_tooltip_text("Intervalle en jours après réalisation")
-        b_add_rec = Gtk.Button(label="➕ Récurrence")
+        self._new_rec_days.set_tooltip_text(_("Interval in days after completion"))
+        b_add_rec = Gtk.Button(label=_("➕ Recurrence"))
         b_add_rec.connect("clicked", self._handle_add_recurrence)
         rec_add.pack_start(self._new_rec_name, True, True, 0)
-        rec_add.pack_start(Gtk.Label(label="tous les"), False, False, 0)
+        rec_add.pack_start(Gtk.Label(label=_("every")), False, False, 0)
         rec_add.pack_start(self._new_rec_days, False, False, 0)
-        rec_add.pack_start(Gtk.Label(label="j"), False, False, 0)
+        rec_add.pack_start(Gtk.Label(label=_("d")), False, False, 0)
         rec_add.pack_start(b_add_rec, False, False, 0)
         box.pack_start(rec_add, False, False, 0)
 
@@ -612,13 +613,13 @@ class ReservoirWindow(Gtk.Window):
                 label=f"{tpl.name} [{tpl.theme or '—'}] · {tpl.estimated_bucket}",
                 xalign=0,
             )
-            b_use = Gtk.Button(label="➕ Créer la tâche")
+            b_use = Gtk.Button(label=_("➕ Create task"))
             b_use.connect(
                 "clicked",
                 lambda *_, tid=tpl.id: (
                     self._reservoir.create_task_from_template(tid),
                     self._on_changed(),
-                    self._set_feedback("Tâche créée depuis le modèle."),
+                    self._set_feedback(_("Task created from template.")),
                     self.refresh(),
                 ),
             )
@@ -635,13 +636,14 @@ class ReservoirWindow(Gtk.Window):
 
         for ch in self._rec_box.get_children():
             self._rec_box.remove(ch)
+        day_names = _day_names()
         for rec in self._reservoir.state.recurrences:
             row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
             if rec.mode == "after_completion":
-                sched = f"{rec.interval_days or 1} j après réalisation"
+                sched = _("{n} d after completion").format(n=rec.interval_days or 1)
             else:
-                sched = ", ".join(_DAY_NAMES[d] for d in rec.weekdays) or "hebdo"
-            nxt = f" · prochaine : {rec.next_spawn_date}" if rec.next_spawn_date else ""
+                sched = ", ".join(day_names[d] for d in rec.weekdays) or _("weekly")
+            nxt = f" · {_('next:')} {rec.next_spawn_date}" if rec.next_spawn_date else ""
             lbl = Gtk.Label(label=f"{rec.name} ({sched}){nxt}", xalign=0)
             sw = Gtk.Switch()
             sw.set_active(rec.enabled)
@@ -663,15 +665,18 @@ class ReservoirWindow(Gtk.Window):
     def refresh(self) -> None:
         feats = self._get_features()
         inbox_count = sum(1 for t in self._reservoir.state.tasks if t.status == "inbox")
-        self._inbox_tab_lbl.set_text(f"📥 À trier ({inbox_count})" if inbox_count > 0 else "📥 À trier")
+        self._inbox_tab_lbl.set_text(
+            _("📥 To triage ({n})").format(n=inbox_count) if inbox_count > 0 else _("📥 To triage")
+        )
         self._inbox_page.set_visible(feats.notes_bridge or inbox_count > 0)
         self._tpl_page.set_visible(feats.templates_recurrences)
 
         conflicts = self._get_conflicts()
         if conflicts:
-            self._conflict_lbl.set_markup(
-                f'<span color="#c01c28">⚠ Conflit Nextcloud détecté : {GLib.markup_escape_text(", ".join(conflicts))}</span>'
+            msg = GLib.markup_escape_text(
+                _("⚠ Nextcloud conflict detected: {files}").format(files=", ".join(conflicts))
             )
+            self._conflict_lbl.set_markup(f'<span color="#c01c28">{msg}</span>')
             self._conflict_lbl.set_visible(True)
         else:
             self._conflict_lbl.set_visible(False)
@@ -693,5 +698,5 @@ class ReservoirWindow(Gtk.Window):
         if hint is None or bucket == "2h+":
             self._res_cal_lbl.set_visible(False)
             return
-        self._res_cal_lbl.set_text(hint.format_neutral(th or "Général"))
+        self._res_cal_lbl.set_text(hint.format_neutral(th or _("General")))
         self._res_cal_lbl.set_visible(True)

@@ -6,7 +6,7 @@ Thank you for helping make Linux desktops calmer and more ADHD-friendly!
 
 ```bash
 git clone https://github.com/JohanPy/ADHDesktop.git
-cd adhdesktop
+cd ADHDesktop
 python3 -m venv --system-site-packages .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -e . pytest

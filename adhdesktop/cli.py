@@ -312,7 +312,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.action in ("+1d", "+2d", "+7d"):
             payload = {"action": "advance", "days": int(args.action[1:-1])}
         elif args.action == "advance":
-            payload = {"action": "advance", "days": int(args.value or 2)}
+            try:
+                days = int(args.value or 2)
+            except ValueError:
+                print(
+                    _("Invalid number of days: {val}").format(val=args.value),
+                    file=sys.stderr,
+                )
+                return 2
+            payload = {"action": "advance", "days": days}
         elif args.action == "seed-logs":
             payload = {"action": "seed_logs"}
         elif args.action == "bar":

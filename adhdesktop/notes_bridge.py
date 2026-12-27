@@ -18,12 +18,18 @@ from adhdesktop.reservoir import BUCKET_TO_MINUTES, ReservoirEngine, ReservoirSt
 
 logger = logging.getLogger(__name__)
 
-_INBOX_HEADER = (
-    "# Task Inbox\n\n"
-    "<!-- One idea per line (optional: #work #projects #admin #personal #home, 15m/30m/1h/2h+) -->\n\n"
-)
-_OVERVIEW_TITLE = "# Task Overview (read-only — ADHDesktop)"
 _DURATION_RE = re.compile(r"(?<!\w)(15m|30m|1h|2h\+)(?!\w)", flags=re.IGNORECASE)
+
+
+def _render_inbox_header(config: Config) -> str:
+    tags = " ".join(
+        f"#{_strip_accents(t.name).replace(' ', '-')}"
+        for t in config.reservoir.themes[:5]
+        if t.name.strip()
+    )
+    hint = f"{tags}, 15m/30m/1h/2h+" if tags else "15m/30m/1h/2h+"
+    comment = _("One idea per line (optional: {hint})").format(hint=hint)
+    return f"# {_('Task Inbox')}\n\n<!-- {comment} -->\n\n"
 _TAG_RE = re.compile(r"(?<!\S)#([A-Za-zÀ-ÖØ-öø-ÿ0-9_-]+)")
 _CHECKED_RE = re.compile(r"^\s*[-*]\s*\[[xX]\]\s*")
 _BULLET_RE = re.compile(r"^\s*(?:[-*]\s*\[\s\]\s*|[-*]\s+)")
@@ -57,7 +63,7 @@ def ensure_notes_dir(config: Config) -> Path:
     notes_dir.mkdir(parents=True, exist_ok=True)
     inbox_path = notes_dir / config.reservoir.inbox_filename
     if not inbox_path.exists():
-        _atomic_write(inbox_path, _INBOX_HEADER)
+        _atomic_write(inbox_path, _render_inbox_header(config))
     return notes_dir
 
 
@@ -179,10 +185,41 @@ def append_inbox_line(config: Config, line: str) -> Path:
     clean = line.strip()
     if not clean:
         return inbox_path
-    existing = inbox_path.read_text(encoding="utf-8") if inbox_path.exists() else _INBOX_HEADER
+    existing = inbox_path.read_text(encoding="utf-8") if inbox_path.exists() else _render_inbox_header(config)
     sep = "" if existing.endswith("\n") else "\n"
     _atomic_write(inbox_path, existing + sep + f"- {clean}\n")
     return inbox_path
+
+
+def add_inbox_item(
+    config: Config,
+    reservoir: ReservoirEngine,
+    raw_text: str,
+    write_note: bool = True,
+):
+    """Parse, optionally append to inbox-tasks.md, record hash, and add to reservoir inbox."""
+    clean = " ".join((raw_text or "").strip().splitlines()).strip()
+    parsed = parse_inbox_line(f"- {clean}", config.reservoir.themes)
+    if parsed is None:
+        parsed = {
+            "hash": _line_hash(f"- {clean}"),
+            "title": clean,
+            "theme": None,
+            "estimated_bucket": None,
+        }
+    if write_note and config.features.notes_bridge:
+        append_inbox_line(config, clean)
+        known = set(reservoir.state.active_inbox_hashes)
+        known.add(parsed["hash"])
+        reservoir.state.active_inbox_hashes = sorted(known)
+    bucket = parsed["estimated_bucket"]
+    return reservoir.add_task(
+        title=parsed["title"],
+        theme=parsed["theme"],
+        status="inbox",
+        estimated_bucket=bucket,
+        estimated_minutes=BUCKET_TO_MINUTES.get(bucket, 30) if bucket else 30,
+    )
 
 
 def clear_inbox(
@@ -207,7 +244,7 @@ def clear_inbox(
             "{file} was modified since the last scan — clear canceled and rescan triggered to prevent data loss."
         ).format(file=config.reservoir.inbox_filename)
 
-    _atomic_write(inbox_path, _INBOX_HEADER)
+    _atomic_write(inbox_path, _render_inbox_header(config))
     reservoir.state.active_inbox_hashes = []
     reservoir.state.last_inbox_mtime = inbox_path.stat().st_mtime
     reservoir._persist()

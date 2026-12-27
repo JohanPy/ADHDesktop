@@ -88,6 +88,7 @@ class IPCServer:
             except OSError:
                 break
             with conn:
+                conn.settimeout(2.0)
                 try:
                     data = b""
                     while not data.endswith(b"\n") and len(data) < 65536:
@@ -99,11 +100,12 @@ class IPCServer:
                         continue
                     request = json.loads(data.decode("utf-8"))
                     response = self.handler(request)
+                    raw_resp = (json.dumps(response, ensure_ascii=False) + "\n").encode("utf-8")
                 except Exception as exc:
                     logger.warning("IPC request error: %s", exc)
-                    response = {"ok": False, "message": str(exc)}
+                    raw_resp = (json.dumps({"ok": False, "message": str(exc)}, ensure_ascii=False) + "\n").encode("utf-8")
                 try:
-                    conn.sendall((json.dumps(response, ensure_ascii=False) + "\n").encode("utf-8"))
+                    conn.sendall(raw_resp)
                 except OSError:
                     pass
 

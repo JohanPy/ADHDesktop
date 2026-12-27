@@ -108,3 +108,25 @@ def test_export_overview_idempotent_ignoring_timestamp(tmp_path):
     res.add_task("Nouvelle idée", theme="Ménage")
     wrote3, _ = export_overview(cfg, dp_status, res.state, now=t2)
     assert wrote3 is True
+
+
+def test_add_inbox_item_parses_and_does_not_duplicate_on_scan(tmp_path):
+    from adhdesktop.notes_bridge import add_inbox_item
+
+    notes_dir = tmp_path / "Notes" / "Tasks"
+    cfg = _make_cfg(str(notes_dir), enabled=True, min_age=0)
+    res = ReservoirEngine(cfg)
+
+    task = add_inbox_item(cfg, res, "Buy milk #home 15m")
+    assert task.title == "Buy milk"
+    assert task.theme == "Home"
+    assert task.estimated_bucket == "15m"
+    inbox_path = notes_dir / cfg.reservoir.inbox_filename
+    assert inbox_path.exists()
+    assert "Buy milk #home 15m" in inbox_path.read_text(encoding="utf-8")
+
+    # Rescanning immediately must not import a duplicate
+    scan_res = scan_inbox(cfg, res, now_ts=time.time() + 10)
+    assert scan_res["imported_count"] == 0
+    inbox_tasks = [t for t in res.state.tasks if t.status == "inbox"]
+    assert len(inbox_tasks) == 1

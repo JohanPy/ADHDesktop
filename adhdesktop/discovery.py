@@ -321,6 +321,16 @@ def load_discovery_state(path: Path = DISCOVERY_STATE_PATH) -> DiscoveryState:
         return DiscoveryState()
 
 
+def serialize_progress_summary(summary: dict) -> dict:
+    """Return a JSON-serializable copy of DiscoveryEngine.get_progress_summary()."""
+    next_offer = summary.get("next_offer")
+    clean = {k: v for k, v in summary.items() if k not in ("steps", "next_offer")}
+    clean["next_offer"] = (
+        next_offer.feature_key if hasattr(next_offer, "feature_key") else next_offer
+    )
+    return clean
+
+
 def _parse_iso_date(raw: str | None) -> date | None:
     if not raw:
         return None

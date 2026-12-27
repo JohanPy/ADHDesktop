@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import logging
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from typing import Callable, Mapping
 
 logger = logging.getLogger(__name__)
@@ -228,6 +231,7 @@ class WarmFilterController:
         env: Mapping[str, str] | None = None,
         session_bus_factory: Callable = _default_dbus_session_bus,
         gamma_interpolator: Callable[[str, float], str] | None = None,
+        snapshot_path: Path | None = None,
     ) -> None:
         self.desktop_info = desktop_info or detect_desktop_env(env)
         self._run = run
@@ -235,6 +239,7 @@ class WarmFilterController:
         self._env = env if env is not None else os.environ
         self._session_bus_factory = session_bus_factory
         self._gamma_interpolator = gamma_interpolator
+        self._snapshot_path = snapshot_path
         self._gnome_snapshot: dict[str, str] | None = None
         self._kde_preview_active = False
         self._last_backend: str | None = None
@@ -329,16 +334,71 @@ class WarmFilterController:
         except OSError:
             return False
 
+    def _save_gnome_snapshot(self, snap: dict[str, str]) -> None:
+        if self._snapshot_path is None:
+            return
+        try:
+            self._snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp_name = tempfile.mkstemp(
+                prefix=".gnome-nl-",
+                suffix=".json.tmp",
+                dir=str(self._snapshot_path.parent),
+            )
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    json.dump(snap, fh, ensure_ascii=False, indent=2)
+                os.replace(tmp_name, self._snapshot_path)
+            except Exception:
+                if os.path.exists(tmp_name):
+                    os.unlink(tmp_name)
+                raise
+        except OSError as exc:
+            logger.warning("Unable to persist GNOME Night Light snapshot: %s", exc)
+
+    def _load_gnome_snapshot(self) -> dict[str, str] | None:
+        if self._snapshot_path is None or not self._snapshot_path.exists():
+            return None
+        try:
+            raw = json.loads(self._snapshot_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                return {str(k): str(v) for k, v in raw.items() if k in self.GNOME_KEYS}
+        except Exception as exc:
+            logger.warning("Unable to read GNOME Night Light snapshot: %s", exc)
+        return None
+
+    def _clear_gnome_snapshot(self) -> None:
+        if self._snapshot_path is None:
+            return
+        try:
+            if self._snapshot_path.exists():
+                self._snapshot_path.unlink()
+        except OSError as exc:
+            logger.warning("Unable to remove GNOME Night Light snapshot: %s", exc)
+
+    def recover_if_dirty(self) -> bool:
+        """Restore persisted GNOME Night Light settings if a prior session crashed."""
+        snap = self._load_gnome_snapshot()
+        if not snap:
+            return False
+        self._gnome_snapshot = snap
+        ok = self._gnome_restore()
+        if ok:
+            logger.info("Recovered GNOME Night Light settings from persisted snapshot.")
+        return ok
+
     def _gnome_apply(self, temperature: int) -> bool:
         if not self._which("gsettings"):
             return False
         if self._gnome_snapshot is None:
-            snap: dict[str, str] = {}
-            for key in self.GNOME_KEYS:
-                val = self._gnome_read_key(key)
-                if val is None:
-                    return False
-                snap[key] = val
+            snap = self._load_gnome_snapshot()
+            if snap is None:
+                snap = {}
+                for key in self.GNOME_KEYS:
+                    val = self._gnome_read_key(key)
+                    if val is None:
+                        return False
+                    snap[key] = val
+                self._save_gnome_snapshot(snap)
             self._gnome_snapshot = snap
 
         temp_clamped = max(1700, min(6500, int(temperature)))
@@ -352,13 +412,17 @@ class WarmFilterController:
 
     def _gnome_restore(self) -> bool:
         if self._gnome_snapshot is None:
+            self._gnome_snapshot = self._load_gnome_snapshot()
+        if self._gnome_snapshot is None:
             return True
         if not self._which("gsettings"):
             return False
         ok = True
         for key, value in self._gnome_snapshot.items():
             ok = self._gnome_write_key(key, value) and ok
-        self._gnome_snapshot = None
+        if ok:
+            self._gnome_snapshot = None
+            self._clear_gnome_snapshot()
         return ok
 
     def _kde_apply(self, temperature: int) -> bool:

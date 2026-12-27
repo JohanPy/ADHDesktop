@@ -19,23 +19,27 @@ logger = logging.getLogger(__name__)
 APP_SLUG = "adhdesktop"
 APP_ID = "org.adhdesktop.ADHDesktop"
 
-DEFAULT_CONFIG_DIR = Path.home() / ".config" / APP_SLUG
+_XDG_CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME") or (Path.home() / ".config"))
+_XDG_CACHE_HOME = Path(os.environ.get("XDG_CACHE_HOME") or (Path.home() / ".cache"))
+_XDG_DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
+
+DEFAULT_CONFIG_DIR = _XDG_CONFIG_HOME / APP_SLUG
 DEFAULT_CONFIG_PATH = DEFAULT_CONFIG_DIR / "config.toml"
-DEFAULT_CACHE_DIR = Path.home() / ".cache" / APP_SLUG
+DEFAULT_CACHE_DIR = _XDG_CACHE_HOME / APP_SLUG
 EVENTS_CACHE_PATH = DEFAULT_CACHE_DIR / "events.json"
 STATE_CACHE_PATH = DEFAULT_CACHE_DIR / "state.json"
 BUSY_EVENTS_CACHE_PATH = DEFAULT_CACHE_DIR / "busy_events.json"
 DAY_PLAN_CACHE_PATH = DEFAULT_CACHE_DIR / "day_plan.json"
-DEFAULT_DATA_DIR = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local" / "share"))) / APP_SLUG
+DEFAULT_DATA_DIR = _XDG_DATA_HOME / APP_SLUG
 TASKS_DATA_PATH = DEFAULT_DATA_DIR / "tasks.json"
 DISCOVERY_STATE_PATH = DEFAULT_DATA_DIR / "discovery_state.json"
 TIME_LOG_PATH = DEFAULT_DATA_DIR / "time_log.jsonl"
-AUTOSTART_DIR = Path.home() / ".config" / "autostart"
+AUTOSTART_DIR = _XDG_CONFIG_HOME / "autostart"
 AUTOSTART_PATH = AUTOSTART_DIR / f"{APP_ID}.desktop"
 
-LEGACY_CONFIG_DIR = Path.home() / ".config" / "coupure"
-LEGACY_DATA_DIR = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local" / "share"))) / "coupure"
-LEGACY_CACHE_DIR = Path.home() / ".cache" / "coupure"
+LEGACY_CONFIG_DIR = _XDG_CONFIG_HOME / "coupure"
+LEGACY_DATA_DIR = _XDG_DATA_HOME / "coupure"
+LEGACY_CACHE_DIR = _XDG_CACHE_HOME / "coupure"
 
 DEFAULT_CALDAV_URL = ""
 DEFAULT_USERNAME = ""
@@ -657,6 +661,8 @@ def reset_full_with_backup(
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     backup_dir = data_dir / "backups" / f"reset-{stamp}"
     backup_dir.mkdir(parents=True, exist_ok=True)
+    os.chmod(backup_dir.parent, 0o700)
+    os.chmod(backup_dir, 0o700)
 
     targets = [
         config_dir / "config.toml",

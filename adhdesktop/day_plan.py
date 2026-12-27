@@ -192,7 +192,7 @@ class TaskItem:
         est = max(1, int(self.estimated_minutes))
         return TaskItem(
             id=self.id or uuid.uuid4().hex[:8],
-            title=self.title.strip() or "Tâche",
+            title=self.title.strip() or _("Task"),
             profile=prof,
             estimated_minutes=est,
             context_name=self.context_name.strip() if self.context_name else None,
@@ -241,7 +241,7 @@ class TaskItem:
         est = max(1, int(data.get("estimated_minutes", 30)))
         return cls(
             id=str(data.get("id") or uuid.uuid4().hex[:8]),
-            title=str(data.get("title") or "Tâche"),
+            title=str(data.get("title") or _("Task")),
             profile=str(data.get("profile") or "focus"),
             estimated_minutes=est,
             context_name=data.get("context_name") or None,
@@ -591,12 +591,13 @@ class DayPlanEngine:
             if task.is_quick_timer:
                 continue
             if task.status in ("pending", "active", "paused", "overtime", "deferred"):
+                already_deferred = task.status == "deferred"
                 if task.source_task_id:
                     self._sync_task_to_reservoir(
                         task,
                         outcome="rollover",
                         resume_note=task.resume_note,
-                        increment_deferred=True,
+                        increment_deferred=not already_deferred,
                     )
                 if task.id in existing_carry_ids:
                     continue
@@ -880,6 +881,7 @@ class DayPlanEngine:
 
         if self.state.interrupted_task_id == target.id:
             self.state.interrupted_task_id = None
+        self.state.free_day = False
         self.state.pause_reason = None
         self.state.paused_task_id = None
         self._last_mono = self.monotonic_clock()
@@ -1218,6 +1220,7 @@ class DayPlanEngine:
         target.last_overtime_reminder_sec = 0.0
         target.snooze_count += 1
         target.status = "active"
+        self.state.free_day = False
         self.state.pause_reason = None
         self.state.paused_task_id = None
         self._last_mono = self.monotonic_clock()
